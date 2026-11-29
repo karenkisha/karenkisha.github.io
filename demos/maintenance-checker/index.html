@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintenance Repeat-Issue Checker · Maple Grove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F2EA;--card:#EFE9DC;--ink:#2B2A26;--mute:#514E46;--line:#DCD3C0;--green:#5F6B4B;--amber:#7E6A4A;--red:#9C5A41;--blue:#514E46;--grey:#6F6B60;--btn:#9C5A41;--btnink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root{--bg:#22211E;--card:#2B2A26;--ink:#F6F2EA;--mute:#C9C3B4;--line:#423F38;--green:#A3B07F;--amber:#CDB48A;--red:#D98E70;--blue:#D9D2C2;--grey:#A39F94;--btn:#D98E70;--btnink:#2B2A26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+h1{font:700 26px/1.2 Georgia,"Times New Roman",serif;margin:0}
+.sub{color:var(--mute);margin:2px 0 16px}
+.summary{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ink);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.summary p{margin:0 0 10px;font-size:17px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 12px;min-height:40px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--btn);color:var(--btnink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-bottom:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--grey);border-radius:10px;padding:8px 10px}
+.chip b{display:block;font-size:26px;line-height:1.1}
+.chip span{font-size:13px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:14px}
+.cap{width:190px}
+details.add{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
+details.add summary{cursor:pointer;padding:12px 14px;font-weight:600}
+.form{padding:0 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+@media (max-width:560px){.form{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:40px}
+.err{color:var(--red);font-size:13px;margin-top:2px}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--grey);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.item.esc{border-left-color:var(--red)}.item.appr{border-left-color:var(--amber)}.item.follow{border-left-color:var(--amber)}.item.rep{border-left-color:var(--blue)}.item.ver{border-left-color:var(--green)}.item.done{opacity:.75}
+.item h3{margin:0;font-size:18px}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:1px 7px}
+.t-green{color:var(--green)}.t-amber{color:var(--amber)}.t-red{color:var(--red)}.t-blue{color:var(--blue)}.t-grey{color:var(--grey)}
+.said{font-style:italic;margin:0 0 8px}
+.vend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.log{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:20px;text-align:center;color:var(--mute)}
+.label{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px;color:var(--mute)}
+footer{margin-top:24px;color:var(--mute);font-size:14px;text-align:center}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.tag,.chip span,footer{font-family:'IBM Plex Mono',ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Maintenance Repeat-Issue Checker</h1>
+  <p class="sub">Maple Grove Apartments · checks each request against 60 days of unit history</p>
+  <div class="label"><i>Portfolio Demonstration: Simulated Maple Grove Apartments scenario. Created for training and process demonstration; no paid client history or results observed.</i></div>
+
+  <div class="summary">
+    <p id="summaryText"></p>
+    <button class="primary" id="copyBtn" type="button">Copy summary</button>
+    <span id="copyMsg" aria-live="polite"></span>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="summary" id="weeklyBox">
+    <b>Weekly status report</b> <span style="color:var(--mute)">(last 7 days)</span>
+    <p id="weeklyText" style="white-space:pre-line;font-size:15px;margin:6px 0 10px"></p>
+    <button class="primary" id="copyWeekly" type="button">Copy weekly report</button>
+    <span id="copyWMsg" aria-live="polite"></span>
+  </div>
+
+  <div class="bar">
+    <button type="button" id="sampleBtn">Load sample data</button>
+    <button type="button" id="clearBtn">Clear all data</button>
+    <button type="button" id="csvBtn">Export CSV</button>
+    <div class="cap"><label for="cap">Manager’s spending cap ($)</label><input type="number" id="cap" min="0" inputmode="numeric"></div>
+  </div>
+  <div class="err" id="e-cap"></div>
+
+  <details class="add">
+    <summary>Log a request</summary>
+    <div class="form">
+      <div><label for="f-unit">Unit</label><input id="f-unit" placeholder="e.g. 104" autocomplete="off"><div class="err" id="e-unit"></div></div>
+      <div><label for="f-tenant">Tenant ID (fictional)</label><input id="f-tenant" placeholder="e.g. T-104" autocomplete="off"></div>
+      <div><label for="f-cat">Category</label><select id="f-cat"><option>Plumbing / leak</option><option>HVAC</option><option>Electrical</option><option>Appliance</option><option>Pest</option><option>Other</option></select></div>
+      <div><label for="f-cost">Estimated cost ($, blank = unknown)</label><input type="number" id="f-cost" min="0" inputmode="decimal"><div class="err" id="e-cost"></div></div>
+      <div class="full"><label for="f-reported">Date and time reported</label><input type="datetime-local" id="f-reported"><div class="err" id="e-reported"></div></div>
+      <div class="full"><label for="f-said">What the tenant reported</label><textarea id="f-said" rows="2"></textarea><div class="err" id="e-said"></div></div>
+      <div class="full"><button type="button" class="primary" id="addBtn">Save request</button></div>
+    </div>
+  </details>
+
+  <div id="list"></div>
+  <footer>Practice project · fictional data · built by Kisha with Claude</footer>
+</div>
+
+<script>
+"use strict";
+var KEY = "maintenance-repeat-checker-v1", CAPKEY = "maintenance-repeat-cap-v1";
+var DAY = 86400000;
+var URGENT_HOURS = 4; // urgent requests should be dispatched within this many hours
+function normUnit(u){ return String(u||"").toLowerCase().replace(/^(unit|apt|apartment|#)\s*/,"").replace(/\s+/g,""); }
+var items = load(KEY, []);
+var cap = load(CAPKEY, 250);
+document.getElementById("cap").value = cap;
+
+function load(k, d){ try{ var r = localStorage.getItem(k); return r ? JSON.parse(r) : d; }catch(e){ return d; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(CAPKEY, JSON.stringify(cap)); }catch(e){} }
+
+/* ---------- ALL BUSINESS RULES LIVE HERE ---------- */
+function applyRepairRules(it, all, nowMs){
+  var r = {};
+
+  // RULE 1 (first): Safety words. Gas, fire, flooding, sparks and similar go to the manager right away.
+  // The VA does not dispatch these on her own. Whole words only, so “gasket” or “fireplace” do not trigger it.
+  r.emergency = /\b(gas|smoke|smoking|fire|flood(ing|ed)?|burst|spark(s|ing)?|sewage|carbon monoxide|no heat|break-in|broken lock)\b/i.test(it.said || "");
+
+  // RULE 2: Repeat check. Count reports for the same unit and same category in the 60 days up to this report (this one included).
+  // Two or more reports = a repeat, so ask for a root-cause inspection instead of another quick fix.
+  r.count = all.filter(function(o){
+    return normUnit(o.unit) === normUnit(it.unit) && o.cat === it.cat && o.reported <= it.reported && o.reported >= it.reported - 60*DAY;
+  }).length;
+  r.repeat = r.count >= 2;
+
+  // RULE 3: Spending cap. An estimate above the manager’s cap needs written approval before any dispatch.
+  r.overCap = it.cost !== null && it.cost > cap;
+
+  // RULE 4: Vendor follow-up. Dispatched, not finished, and no contact for 24 hours (counted from dispatch or the last follow-up) = follow up with the vendor.
+  // Two follow-ups with no reply = the vendor is not responding, so the manager decides what happens next.
+  var lastTouch = it.lastFollowUp || it.dispatched;
+  r.nextFollowUp = (it.status === "Dispatched" && lastTouch) ? lastTouch + DAY : null;
+  r.followUp = r.nextFollowUp !== null && nowMs > r.nextFollowUp;
+  r.vendorSilent = it.status === "Dispatched" && (it.followUps || 0) >= 2;
+
+  // RULE 5: What to do next. Emergency first, then approval, then dispatch, then follow-up, then tenant check.
+  // An unknown cost can’t be checked against the cap, so the next step asks for an estimate.
+  // A request is never closed until the tenant confirms the fix.
+  if(it.status === "Closed"){ r.next = "CLOSED"; r.rank = 6; }
+  else if(r.emergency && !it.approved){ r.next = "ESCALATE TO MANAGER NOW"; r.rank = 0; }
+  else if(r.overCap && !it.approved){ r.next = "SEND TO MANAGER FOR APPROVAL"; r.rank = 1; }
+  else if(r.vendorSilent){ r.next = "ESCALATE TO MANAGER: VENDOR NOT RESPONDING"; r.rank = 1; }
+  else if(it.status === "New"){ r.next = (r.repeat ? "DISPATCH + REQUEST ROOT-CAUSE INSPECTION" : "DISPATCH VENDOR") + (it.cost === null ? " (ESTIMATE NEEDED: cost unknown)" : " (within cap)"); r.rank = r.repeat ? 3 : 5; }
+  else if(it.status === "Dispatched"){ r.next = r.followUp ? "VENDOR FOLLOW-UP DUE" : "WAIT FOR VENDOR"; r.rank = r.followUp ? 2 : 5; }
+  else { r.next = "VERIFY WITH TENANT BEFORE CLOSING"; r.rank = 4; }
+
+  // RULE 6: Priority (from the PM course notes). URGENT = affects safety, security, or basic living conditions. Respond the same day.
+  // Examples: no electricity, major leak or flooding, gas smell, broken front-door lock, no heat in winter, AC failure in extreme heat, sewage backup.
+  // NOT URGENT = everything else. Schedule within 2-5 business days. Closed requests are never urgent. The manager can always overrule this label.
+  r.urgentWhy = "";
+  if(r.emergency) r.urgentWhy = "safety";
+  else if(/\b(no (electricity|power|water|hot water|heat)|power (is )?out|flooding|major leak|leaking everywhere|ceiling is leaking|locked out|door lock|lock (is )?broken|sewage|sewer|backs? up|(ac|a\/c|air conditioner).*(stopped|not working|broken|is out))/i.test(it.said || "")) r.urgentWhy = "basic living or security";
+  r.urgent = it.status !== "Closed" && r.urgentWhy !== "";
+
+  // RULE 7: Same-day check. Urgent and still not dispatched after 4 hours = flag it so “same day” does not slip.
+  r.urgentLate = r.urgent && it.status === "New" && (nowMs - it.reported) > URGENT_HOURS*3600000;
+  return r;
+}
+
+/* ---------- rendering ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+function fmt(ms){ return new Date(ms).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}); }
+
+function copyText(text, done){
+  function fallback(){
+    var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+    var ok = false; try{ ok = document.execCommand("copy"); }catch(e){} document.body.removeChild(t); done(ok);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); }
+  else{ fallback(); }
+}
+// Why this request may need the manager: safety words, cost above the cap, or a silent vendor.
+function approvalReason(i, r){
+  if(i.status === "Closed") return "";
+  if(r.emergency && !i.approved) return "safety words were reported";
+  if(r.overCap && !i.approved) return "the estimate ($" + i.cost + ") is above your $" + cap + " cap";
+  if(r.vendorSilent) return "the vendor has not replied after 2 follow-ups";
+  return "";
+}
+// Status update for one request, written in a proactive voice for the property manager.
+function statusText(i, r){
+  var cur, next, why = approvalReason(i, r);
+  if(i.status === "New") cur = "logged and not yet dispatched";
+  else if(i.status === "Dispatched") cur = "dispatched to " + i.vendor + " on " + fmt(i.dispatched) + (i.followUps ? ". I’ve followed up with the vendor " + i.followUps + (i.followUps === 1 ? " time" : " times") + " so far" : "");
+  else if(i.status === "Completed") cur = "the vendor has finished the work";
+  else cur = "closed after the tenant confirmed the fix";
+  if(i.status === "Closed") next = "No further action needed";
+  else if(r.emergency && !i.approved) next = "Please review this now. I have not dispatched anyone";
+  else if(r.overCap && !i.approved) next = "I’ll hold the dispatch until you approve the cost";
+  else if(r.vendorSilent) next = "Please decide whether to use another vendor";
+  else if(i.status === "New") next = (r.repeat ? "I’ll dispatch a vendor and request a root-cause inspection" : "I’ll dispatch a vendor") + (i.cost === null ? " once I have a cost estimate" : "");
+  else if(i.status === "Dispatched") next = r.followUp ? "I’ll follow up with the vendor today" : "I’ll wait for the vendor. The next follow-up is due " + fmt(r.nextFollowUp);
+  else next = "I’ll confirm with the tenant that the fix worked before closing";
+  var parts = ["Unit " + i.unit + ", " + i.cat + "." + (i.status === "Closed" ? "" : (r.urgent ? " Priority: urgent (same day)." : " Priority: not urgent.")) + (r.repeat ? " This is report " + r.count + " for this issue in the last 60 days." : "")];
+  parts.push("The current status is: " + cur + ".");
+  parts.push("The next step is: " + next + ".");
+  if(why) parts.push("This may require your approval because " + why + ".");
+  if(i.status !== "Closed") parts.push("I’ll monitor this and update you.");
+  return parts.join("\n");
+}
+function addLog(it, text){ it.log = it.log || []; it.log.push({t:Date.now(), text:text}); }
+function vendorBlock(i, r){
+  if(i.status === "New"){
+    return '<div class="vend"><div><label for="vn-'+i.uid+'">Vendor name</label><input id="vn-'+i.uid+'" autocomplete="off" placeholder="e.g. Cruz Plumbing"></div>'+
+      '<div><label for="vp-'+i.uid+'">Vendor phone</label><input id="vp-'+i.uid+'" autocomplete="off" inputmode="tel"></div></div><div class="err" id="ve-'+i.uid+'"></div>';
+  }
+  if(!i.vendor) return "";
+  var t = "Vendor: " + esc(i.vendor) + (i.vendorPhone ? " · " + esc(i.vendorPhone) : "");
+  if(i.status === "Dispatched"){
+    t += " · Follow-ups logged: " + (i.followUps||0) + (r.nextFollowUp ? " · Next follow-up due: " + fmt(r.nextFollowUp) : "");
+  }
+  return '<div class="meta">' + t + '</div>';
+}
+function logBlock(i){
+  var l = i.log || [];
+  if(!l.length) return "";
+  return '<details style="margin-top:8px"><summary>Activity log (' + l.length + ')</summary><ul class="log">' +
+    l.slice().reverse().map(function(e){ return "<li>" + fmt(e.t) + ": " + esc(e.text) + "</li>"; }).join("") + "</ul></details>";
+}
+
+function render(){
+  var nowMs = Date.now();
+  var rows = items.map(function(i){ return {i:i, r:applyRepairRules(i, items, nowMs)}; });
+  rows.sort(function(a,b){ return (b.r.urgent?1:0) - (a.r.urgent?1:0) || a.r.rank - b.r.rank || b.i.reported - a.i.reported; });
+
+  var c = {vend:0,late:0,urg:0,esc:0,appr:0,rep:0,fol:0,ver:0,open:0};
+  rows.forEach(function(x){
+    if(x.i.status==="Closed") return;
+    c.open++;
+    if(x.r.urgent) c.urg++;
+    if(x.r.urgentLate) c.late++;
+    if(x.r.next==="ESCALATE TO MANAGER NOW") c.esc++;
+    if(x.r.next==="SEND TO MANAGER FOR APPROVAL") c.appr++;
+    if(x.r.repeat) c.rep++;
+    if(x.r.followUp) c.fol++;
+    if(x.r.vendorSilent) c.vend++;
+    if(x.r.next==="VERIFY WITH TENANT BEFORE CLOSING") c.ver++;
+  });
+
+  var chips = [["Urgent",c.urg,"var(--red)"],["Urgent, not dispatched",c.late,"var(--red)"],["Escalate now",c.esc,"var(--red)"],["Needs your approval",c.appr,"var(--amber)"],["Repeat issues",c.rep,"var(--blue)"],["Vendor follow-up due",c.fol,"var(--amber)"],["Vendor not responding",c.vend,"var(--red)"],["Verify before closing",c.ver,"var(--green)"]];
+  document.getElementById("chips").innerHTML = chips.map(function(k){
+    return "<div class=\"chip\" style=\"border-top-color:"+k[2]+"\"><b>"+k[1]+"</b><span>"+k[0]+"</span></div>";
+  }).join("");
+  document.getElementById("summaryText").textContent =
+    "Today: " + c.urg + " urgent (" + c.late + " not dispatched after " + URGENT_HOURS + " hours) and " + (c.open - c.urg) + " not urgent open requests. Of these, " + c.esc + " to escalate to you, " + c.appr + " waiting on your approval, " + c.rep +
+    " repeat issues needing a root-cause inspection, " + c.fol + " vendor follow-ups due, " + c.vend + " vendors not responding, " + c.ver + " waiting on a tenant check before closing.";
+
+  var wk = nowMs - 7*DAY, opened = 0, closedWk = 0, asks = [];
+  rows.forEach(function(x){
+    if(x.i.reported >= wk) opened++;
+    if(x.i.closedAt && x.i.closedAt >= wk) closedWk++;
+    var why = approvalReason(x.i, x.r);
+    if(why) asks.push("Unit " + x.i.unit + ": " + why);
+  });
+  document.getElementById("weeklyText").textContent =
+    "Weekly maintenance report (simulated Maple Grove data)\n" +
+    "Opened this week: " + opened + "\nClosed this week: " + closedWk + "\nStill open: " + c.open + " (" + c.urg + " urgent)\n" +
+    "Repeat issues needing a root-cause inspection: " + c.rep + "\nUrgent requests not dispatched after " + URGENT_HOURS + " hours: " + c.late + "\nVendors not responding: " + c.vend + "\n" +
+    (asks.length ? "Needs your decision:\n- " + asks.join("\n- ") : "Nothing needs your decision right now.");
+
+  var list = document.getElementById("list");
+  if(!rows.length){ list.innerHTML = "<div class=\"empty\">No requests yet. Log a request above or choose Load sample data.</div>"; return; }
+
+  list.innerHTML = rows.map(function(x){
+    var i = x.i, r = x.r, cls = "item", tags = [];
+    if(r.next==="CLOSED") cls += " done";
+    else if(r.next==="ESCALATE TO MANAGER NOW") cls += " esc";
+    else if(r.next==="SEND TO MANAGER FOR APPROVAL") cls += " appr";
+    else if(r.vendorSilent) cls += " esc";
+    else if(r.followUp) cls += " follow";
+    else if(r.repeat) cls += " rep";
+    else if(r.next.indexOf("VERIFY")===0) cls += " ver";
+
+    tags.push("<span class=\"tag "+(r.rank<=1?"t-red":(r.rank<=2?"t-amber":(r.rank===3?"t-blue":(r.rank===4?"t-green":"t-grey"))))+"\">"+r.next+"</span>");
+    if(i.status!=="Closed") tags.push("<span class=\"tag "+(r.urgent?"t-red":"t-grey")+"\">"+(r.urgent?"URGENT (same day): "+r.urgentWhy:"Not urgent (2–5 business days)")+"</span>");
+    if(r.urgentLate) tags.push("<span class=\"tag t-red\">URGENT: NOT DISPATCHED AFTER "+URGENT_HOURS+" HRS</span>");
+    if(r.repeat) tags.push("<span class=\"tag t-blue\">REPEAT: "+r.count+" reports in 60 days</span>");
+    if(r.emergency) tags.push("<span class=\"tag t-red\">SAFETY WORDS FOUND</span>");
+    if(r.overCap) tags.push("<span class=\"tag t-amber\">OVER CAP ($"+i.cost+" vs $"+cap+")</span>");
+    if(i.approved) tags.push("<span class=\"tag t-green\">Manager approved</span>");
+
+    var id = "data-id=\""+i.uid+"\"";
+    return "<div class=\""+cls+"\"><h3>Unit "+esc(i.unit)+" · "+esc(i.cat)+"</h3>"+
+      "<div class=\"meta\">"+esc(i.tenant||"No tenant ID")+" · Reported "+fmt(i.reported)+" · Status: "+esc(i.status)+(i.cost!==null?" · Est. $"+i.cost:" · Cost unknown")+"</div>"+
+      "<div class=\"tags\">"+tags.join("")+"</div>"+
+      "<p class=\"said\">“"+esc(i.said)+"”</p>"+vendorBlock(i, r)+
+      "<button type=\"button\" data-act=\"approve\" "+id+((i.approved||(!r.emergency&&!r.overCap)||i.status==="Closed")?" disabled":"")+">Manager approved</button> "+
+      "<button type=\"button\" data-act=\"dispatch\" "+id+((i.status!=="New"||r.rank<=1)?" disabled":"")+">Mark dispatched now</button> "+
+      "<button type=\"button\" data-act=\"followup\" "+id+(i.status!=="Dispatched"?" disabled":"")+">Log vendor follow-up</button> "+
+      "<button type=\"button\" data-act=\"reply\" "+id+(i.status!=="Dispatched"?" disabled":"")+">Vendor replied</button> "+
+      "<button type=\"button\" data-act=\"complete\" "+id+(i.status!=="Dispatched"?" disabled":"")+">Vendor finished</button> "+
+      "<button type=\"button\" data-act=\"close\" "+id+(i.status!=="Completed"?" disabled":"")+">Tenant confirmed, close</button> "+
+      "<button type=\"button\" data-act=\"copystatus\" "+id+">Copy status update</button>"+logBlock(i)+"</div>";
+  }).join("");
+}
+
+/* ---------- actions ---------- */
+document.getElementById("list").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-act]"); if(!b) return;
+  var it = items.filter(function(o){ return String(o.uid)===b.getAttribute("data-id"); })[0]; if(!it) return;
+  var a = b.getAttribute("data-act");
+  if(a === "copystatus"){
+    copyText(statusText(it, applyRepairRules(it, items, Date.now())), function(ok){
+      b.textContent = ok ? "Copied" : "Copy failed";
+      setTimeout(function(){ b.textContent = "Copy status update"; }, 2000);
+    });
+    return;
+  }
+  if(a==="approve"){ it.approved = true; addLog(it, "Manager approved"); }
+  if(a==="dispatch"){
+    var vn = document.getElementById("vn-"+it.uid), vp = document.getElementById("vp-"+it.uid), ve = document.getElementById("ve-"+it.uid);
+    var vname = vn ? vn.value.trim() : "";
+    if(!vname){ if(ve) ve.textContent = "Enter the vendor’s name before dispatching."; return; }
+    it.vendor = vname; it.vendorPhone = vp ? vp.value.trim() : "";
+    it.status = "Dispatched"; it.dispatched = Date.now(); it.followUps = 0; it.lastFollowUp = null;
+    addLog(it, "Dispatched to " + vname + (it.vendorPhone ? " (" + it.vendorPhone + ")" : ""));
+  }
+  if(a==="followup"){ it.followUps = (it.followUps||0) + 1; it.lastFollowUp = Date.now(); addLog(it, "Followed up with vendor (follow-up " + it.followUps + ")"); }
+  if(a==="reply"){ it.followUps = 0; it.lastFollowUp = Date.now(); addLog(it, "Vendor replied"); }
+  if(a==="complete"){ it.status = "Completed"; addLog(it, "Vendor finished the work"); }
+  if(a==="close"){ it.status = "Closed"; it.closedAt = Date.now(); addLog(it, "Tenant confirmed the fix. Request closed"); }
+  save(); render();
+});
+
+document.getElementById("cap").addEventListener("input", function(){
+  var v = this.value.trim(), msg = document.getElementById("e-cap");
+  if(v==="" || isNaN(Number(v)) || Number(v) < 0){ msg.textContent = "Enter 0 or a positive dollar amount for the spending cap."; return; }
+  msg.textContent = ""; cap = Number(v); save(); render();
+});
+
+function setErr(id, m){ document.getElementById("e-"+id).textContent = m; return !m; }
+function val(id){ return document.getElementById("f-"+id).value; }
+
+document.getElementById("addBtn").addEventListener("click", function(){
+  var reported = val("reported") ? new Date(val("reported")).getTime() : null;
+  var costRaw = val("cost").trim(), ok = true;
+  ok = setErr("unit", val("unit").trim() ? "" : "Enter the unit number.") && ok;
+  ok = setErr("said", val("said").trim() ? "" : "Write what the tenant reported.") && ok;
+  var rm = "";
+  if(reported===null) rm = "Enter the date and time the request was reported.";
+  else if(reported > Date.now()) rm = "The report can’t be in the future. Check the date and time.";
+  ok = setErr("reported", rm) && ok;
+  ok = setErr("cost", (costRaw!=="" && (isNaN(Number(costRaw)) || Number(costRaw)<0)) ? "Enter 0 or a positive amount, or leave it blank." : "") && ok;
+  if(!ok) return;
+  items.push({uid:Date.now()+Math.floor(Math.random()*1000), unit:val("unit").trim(), tenant:val("tenant").trim(), cat:val("cat"), said:val("said").trim(), reported:reported, cost:costRaw===""?null:Number(costRaw), status:"New", dispatched:null, approved:false, vendor:"", vendorPhone:"", followUps:0, lastFollowUp:null, log:[{t:Date.now(), text:"Request logged"}]});
+  save();
+  ["unit","tenant","cost","reported","said"].forEach(function(id){ document.getElementById("f-"+id).value = ""; });
+  render();
+});
+
+/* ---------- sample data (fictional Maple Grove) ---------- */
+function ago(days, hrs){ return Date.now() - days*DAY - (hrs||0)*3600000; }
+document.getElementById("sampleBtn").addEventListener("click", function(){
+  var u = Date.now(), n = 0;
+  function M(o){
+    o.uid = u + (n++); o.approved = !!o.approved; if(o.dispatched===undefined) o.dispatched = null;
+    o.vendor = o.vendor||""; o.vendorPhone = o.vendorPhone||""; o.followUps = o.followUps||0; o.lastFollowUp = o.lastFollowUp||null; o.closedAt = o.closedAt||null;
+    o.log = [{t:o.reported, text:"Request logged"}];
+    if(o.dispatched) o.log.push({t:o.dispatched, text:"Dispatched to " + o.vendor});
+    if(o.followUps) o.log.push({t:o.lastFollowUp, text:"Followed up with vendor (" + o.followUps + " so far)"});
+    if(o.closedAt) o.log.push({t:o.closedAt, text:"Tenant confirmed the fix. Request closed"});
+    return o;
+  }
+  items = [
+    M({unit:"104",tenant:"T-104",cat:"Plumbing / leak",said:"Leak under the kitchen sink again.",reported:ago(41),cost:120,status:"Closed",dispatched:ago(40),vendor:"Cruz Plumbing",vendorPhone:"555-0142"}),
+    M({unit:"104",tenant:"T-104",cat:"Plumbing / leak",said:"Water stain on ceiling below the bathroom.",reported:ago(18),cost:180,status:"Closed",dispatched:ago(17),vendor:"Cruz Plumbing",vendorPhone:"555-0142"}),
+    M({unit:"104",tenant:"T-104",cat:"Plumbing / leak",said:"Kitchen sink is leaking again.",reported:ago(0,2),cost:150,status:"New"}),
+    M({unit:"107",tenant:"T-107",cat:"HVAC",said:"AC blows warm air. Is replacing it worth it?",reported:ago(3),cost:2400,status:"New"}),
+    M({unit:"203",tenant:"T-203",cat:"Electrical",said:"I smell gas near the stove.",reported:ago(0,1),cost:null,status:"New"}),
+    M({unit:"210",tenant:"T-210",cat:"Appliance",said:"Dishwasher won’t drain.",reported:ago(2),cost:90,status:"Dispatched",dispatched:ago(1,6),vendor:"Reyes Appliance Repair",vendorPhone:"555-0178"}),
+    M({unit:"305",tenant:"T-305",cat:"Pest",said:"Ants in the kitchen.",reported:ago(5),cost:70,status:"Completed",dispatched:ago(4),vendor:"Pest Pros",vendorPhone:"555-0199"}),
+    M({unit:"112",tenant:"T-112",cat:"Other",said:"Hallway light flickers.",reported:ago(0,5),cost:40,status:"New"}),
+    M({unit:"118",tenant:"T-118",cat:"Plumbing / leak",said:"No hot water since last night.",reported:ago(0,5),cost:200,status:"New"}),
+    M({unit:"215",tenant:"T-215",cat:"Plumbing / leak",said:"Bathroom sink is draining very slowly.",reported:ago(4),cost:110,status:"Dispatched",dispatched:ago(3),vendor:"Cruz Plumbing",vendorPhone:"555-0142",followUps:2,lastFollowUp:ago(1,2)}),
+    M({unit:"120",tenant:"T-120",cat:"Appliance",said:"Fridge is not cooling well.",reported:ago(6),cost:80,status:"Closed",dispatched:ago(5),closedAt:ago(2),vendor:"Reyes Appliance Repair",vendorPhone:"555-0178"})
+  ];
+  save(); render();
+});
+
+/* ---------- copy summary ---------- */
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var text = document.getElementById("summaryText").textContent, msg = document.getElementById("copyMsg");
+  function done(ok){ msg.textContent = ok ? " Copied." : " Copy failed. Select the text and copy it by hand."; setTimeout(function(){ msg.textContent=""; }, 2500); }
+  function fallback(){
+    var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+    var ok = false; try{ ok = document.execCommand("copy"); }catch(e){} document.body.removeChild(t); done(ok);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); }
+  else{ fallback(); }
+});
+
+document.getElementById("copyWeekly").addEventListener("click", function(){
+  var msg = document.getElementById("copyWMsg");
+  copyText(document.getElementById("weeklyText").textContent, function(ok){
+    msg.textContent = ok ? " Copied." : " Copy failed. Select the text and copy it by hand.";
+    setTimeout(function(){ msg.textContent = ""; }, 2500);
+  });
+});
+
+/* ---------- clear all data ---------- */
+document.getElementById("clearBtn").addEventListener("click", function(){
+  if(!window.confirm("Clear all requests from this browser? This cannot be undone. You can load the sample data again afterwards.")) return;
+  items = []; save(); render();
+});
+
+/* ---------- export CSV ---------- */
+document.getElementById("csvBtn").addEventListener("click", function(){
+  var nowMs = Date.now();
+  var head = ["unit","tenant_id","category","reported","what_tenant_reported","estimated_cost","status","dispatched","manager_approved","reports_in_60_days","repeat","over_cap","vendor_follow_up_due","next_step","priority","vendor","vendor_phone","follow_ups_logged","last_follow_up"];
+  function q(v){ var t = String(v==null?"":v); if(/^[=+\-@]/.test(t)) t = "'" + t; return "\"" + t.replace(/"/g,"\"\"") + "\""; }
+  var lines = [head.join(",")];
+  items.forEach(function(i){
+    var r = applyRepairRules(i, items, nowMs);
+    lines.push([i.unit,i.tenant,i.cat,new Date(i.reported).toISOString(),i.said,i.cost,i.status,i.dispatched?new Date(i.dispatched).toISOString():"",i.approved?"Yes":"No",r.count,r.repeat?"Yes":"No",r.overCap?"Yes":"No",r.followUp?"Yes":"No",r.next,r.urgent?"URGENT":"Not urgent",i.vendor||"",i.vendorPhone||"",i.followUps||0,i.lastFollowUp?new Date(i.lastFollowUp).toISOString():""].map(q).join(","));
+  });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\n")], {type:"text/csv;charset=utf-8"}));
+  a.download = "maintenance-requests.csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+});
+
+render();
+setInterval(function(){ var a = document.activeElement; if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && document.getElementById("list").contains(a)) return; render(); }, 60000); // keep the 24-hour follow-up rule current
+</script>
+</body>
+</html>
