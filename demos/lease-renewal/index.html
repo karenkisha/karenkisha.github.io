@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lease Renewal Window Tracker · Maple Grove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F2EA;--card:#EFE9DC;--ink:#2B2A26;--mute:#514E46;--line:#DCD3C0;--green:#5F6B4B;--amber:#7E6A4A;--red:#9C5A41;--blue:#514E46;--grey:#6F6B60;--btn:#9C5A41;--btnink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root{--bg:#22211E;--card:#2B2A26;--ink:#F6F2EA;--mute:#C9C3B4;--line:#423F38;--green:#A3B07F;--amber:#CDB48A;--red:#D98E70;--blue:#D9D2C2;--grey:#A39F94;--btn:#D98E70;--btnink:#2B2A26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h1{font-size:28px;line-height:1.2;margin:0}
+.sub{color:var(--mute);margin:2px 0 12px}
+.label{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px;color:var(--mute)}
+.summary{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ink);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.summary p{margin:0 0 10px;font-size:17px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 12px;min-height:40px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-bottom:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--grey);border-radius:10px;padding:8px 10px}
+.chip b{display:block;font-size:26px;line-height:1.1}
+.chip span{font:400 12.5px 'IBM Plex Mono',ui-monospace,monospace;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+details.add{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
+details.add summary{cursor:pointer;padding:12px 14px;font-weight:600}
+.form{padding:0 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+@media (max-width:560px){.form{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:3px}
+input,select{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:40px}
+.err{color:var(--red);font-size:13px;margin-top:2px}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--grey);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.item.r0,.item.r1{border-left-color:var(--red)}.item.r2{border-left-color:var(--amber)}.item.r5{border-left-color:var(--green)}.item.r6{opacity:.75;border-left-color:var(--green)}
+.item h3{margin:0;font-size:18px}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font:600 12.5px 'IBM Plex Mono',ui-monospace,monospace;border:1px solid currentColor;border-radius:4px;padding:1px 7px}
+.t-green{color:var(--green)}.t-amber{color:var(--amber)}.t-red{color:var(--red)}.t-grey{color:var(--grey)}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 8px}
+@media (max-width:480px){.sel{grid-template-columns:1fr}}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:20px;text-align:center;color:var(--mute)}
+footer{margin-top:24px;color:var(--mute);font:400 14px 'IBM Plex Mono',ui-monospace,monospace;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Lease Renewal Window Tracker</h1>
+  <p class="sub">Maple Grove Apartments · 90, 60, and 30-day renewal windows</p>
+  <div class="label"><i>Portfolio Demonstration: Simulated Maple Grove Apartments scenario. Created for training and process demonstration; no paid client history or results observed.</i></div>
+
+  <div class="summary">
+    <p id="summaryText"></p>
+    <button class="primary" id="copyBtn" type="button">Copy summary</button>
+    <span id="copyMsg" aria-live="polite"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+
+  <div class="bar">
+    <button type="button" id="sampleBtn">Load sample data</button>
+    <button type="button" id="clearBtn">Clear all data</button>
+    <button type="button" id="csvBtn">Export CSV</button>
+  </div>
+
+  <details class="add">
+    <summary>Add a lease</summary>
+    <div class="form">
+      <div><label for="f-unit">Unit</label><input id="f-unit" placeholder="e.g. 104" autocomplete="off"><div class="err" id="e-unit"></div></div>
+      <div><label for="f-tenant">Tenant ID (fictional)</label><input id="f-tenant" placeholder="e.g. T-104" autocomplete="off"></div>
+      <div><label for="f-end">Lease end date</label><input type="date" id="f-end"><div class="err" id="e-end"></div></div>
+      <div><label for="f-owner">Owner’s renewal decision</label><select id="f-owner"><option>Not decided</option><option>Renew</option><option>Do not renew</option></select></div>
+      <div class="full"><button type="button" class="primary" id="addBtn">Save lease</button></div>
+    </div>
+  </details>
+
+  <div id="list"></div>
+  <footer>Practice project · fictional data · built by Kisha with Claude</footer>
+</div>
+
+<script>
+"use strict";
+var KEY = "lease-renewal-tracker-v1";
+var OWNER = ["Not decided","Renew","Do not renew"];
+var TENANT = ["No response yet","Accepted","Negotiating","Declined"];
+var REPLY_DAYS = 7; // days to wait for a tenant reply before following up
+var leases = load();
+
+function load(){ try{ var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : []; }catch(e){ return []; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(leases)); }catch(e){} }
+
+/* ---------- date helpers ---------- */
+function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dnum(s){ var p = s.split("-"); return Date.UTC(+p[0], +p[1]-1, +p[2]); }
+function diffDays(a, b){ return Math.round((dnum(a) - dnum(b)) / 86400000); }
+function addDays(n){ var d = new Date(); d.setDate(d.getDate()+n); return ymd(d); }
+function nice(s){ return new Date(dnum(s)).toLocaleDateString([], {month:"short", day:"numeric", year:"numeric", timeZone:"UTC"}); }
+
+/* ---------- ALL BUSINESS RULES LIVE HERE ---------- */
+function applyRenewalRules(l, today){
+  var r = {};
+
+  // RULE 1: Days left. Lease end date minus today. Negative means the lease has already ended.
+  r.days = diffDays(l.end, today);
+
+  // RULE 2: Renewal window. 90, 60, and 30 days before the end date.
+  r.window = r.days < 0 ? "EXPIRED" : r.days <= 30 ? "30-day window" : r.days <= 60 ? "60-day window" : r.days <= 90 ? "90-day window" : "Not yet";
+
+  // RULE 3: Finished states. Renewed = owner said renew, tenant accepted, paperwork signed.
+  // Moving out = tenant declined, or the owner chose not to renew and the notice was sent.
+  r.done = l.owner === "Renew" && l.tenant === "Accepted" && !!l.signed;
+  r.moveOut = !r.done && (l.tenant === "Declined" || (l.owner === "Do not renew" && !!l.offerSent));
+  r.open = !r.done && !r.moveOut;
+
+  // RULE 4: Escalation. Still open with 30 days or fewer left (or already ended) goes to the manager.
+  r.expiredAlert = r.open && r.days < 0;
+  r.escalate = r.open && r.days <= 30;
+
+  // RULE 5: Next step. One clear action. Lease terms, rent changes, and notices are the manager’s decisions.
+  var sentDays = l.offerSent ? diffDays(today, l.offerSent) : null;
+  r.silent = r.open && l.owner === "Renew" && !!l.offerSent && l.tenant === "No response yet" && sentDays > REPLY_DAYS;
+  if(r.done){ r.next = "RENEWED: update the records"; r.rank = 6; }
+  else if(r.moveOut){ r.next = "MOVE-OUT PATH: manager plans the move-out and vacancy steps"; r.rank = 2; }
+  else if(r.days < 0){ r.next = "ESCALATE NOW: lease ended with no renewal on file"; r.rank = 0; }
+  else if(l.owner === "Not decided"){ r.next = r.days <= 90 ? "ASK OWNER FOR RENEWAL DECISION" : "NOT YET (owner decision due at 90 days)"; }
+  else if(l.owner === "Renew"){
+    if(!l.offerSent){ r.next = r.days <= 60 ? "SEND RENEWAL TERMS (manager approves the terms first)" : "NOT YET (send terms by 60 days)"; }
+    else if(l.tenant === "Negotiating"){ r.next = "TENANT IS NEGOTIATING: send the request to the manager"; }
+    else if(l.tenant === "No response yet"){ r.next = r.silent ? "FOLLOW UP WITH TENANT (no reply after " + sentDays + " days)" : "WAIT FOR TENANT (offer sent " + sentDays + " days ago)"; }
+    else { r.next = "CONFIRM PAPERWORK IS SIGNED"; }
+  }else{
+    r.next = r.days <= 60 ? "SEND NON-RENEWAL NOTICE (manager approves it and checks local notice rules)" : "NOT YET (notice due by 60 days)";
+  }
+
+  // RULE 6: Sort order. Expired, escalate, action due, waiting, not yet, then finished.
+  if(r.rank === undefined){
+    if(r.escalate) r.rank = 1;
+    else if(r.next.indexOf("NOT YET") === 0) r.rank = 4;
+    else if(r.next.indexOf("WAIT") === 0) r.rank = 3;
+    else r.rank = 2;
+  }
+  return r;
+}
+
+/* ---------- status text ---------- */
+function approvalReason(l, r){
+  if(r.done) return "";
+  if(r.expiredAlert) return "the lease has ended with no renewal on file";
+  if(r.next.indexOf("SEND RENEWAL TERMS") === 0) return "lease terms and rent changes are your decision";
+  if(r.next.indexOf("SEND NON-RENEWAL") === 0) return "a non-renewal notice needs your approval, and local notice rules apply";
+  if(r.next.indexOf("TENANT IS NEGOTIATING") === 0) return "the tenant is asking for changes to the terms";
+  if(r.escalate) return "the lease ends in " + r.days + " days with no signed renewal";
+  return "";
+}
+function statusText(l, r){
+  var cur;
+  if(r.done) cur = "renewed, with the paperwork signed";
+  else if(r.moveOut) cur = l.tenant === "Declined" ? "the tenant has declined to renew" : "the non-renewal notice has been sent";
+  else if(l.owner === "Not decided") cur = "waiting on the owner’s renewal decision";
+  else if(l.owner === "Do not renew") cur = "the owner has decided not to renew";
+  else if(!l.offerSent) cur = "the owner will renew, and the renewal terms have not been sent";
+  else cur = "renewal terms sent on " + nice(l.offerSent) + "; tenant response: " + l.tenant.toLowerCase();
+  var ends = r.days < 0 ? "ended " + (-r.days) + " days ago" : "ends " + nice(l.end) + " (" + r.days + " days)";
+  var why = approvalReason(l, r);
+  var p = ["Unit " + l.unit + ", lease " + ends + ".", "The current status is: " + cur + ".", "The next step is: " + r.next.charAt(0) + r.next.slice(1).toLowerCase() + "."];
+  if(why) p.push("This may require your approval because " + why + ".");
+  if(!r.done) p.push("I’ll monitor this and update you.");
+  return p.join("\n");
+}
+
+/* ---------- rendering ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+function opts(list, val){ return list.map(function(o){ return "<option" + (o===val?" selected":"") + ">" + o + "</option>"; }).join(""); }
+
+function render(){
+  var today = ymd(new Date());
+  var rows = leases.map(function(l){ return {l:l, r:applyRenewalRules(l, today)}; });
+  rows.sort(function(a,b){ return a.r.rank - b.r.rank || a.r.days - b.r.days; });
+
+  var c = {exp:0, esc:0, w60:0, w90:0, owner:0, tenant:0, done:0};
+  rows.forEach(function(x){
+    var r = x.r;
+    if(r.expiredAlert) c.exp++;
+    if(r.escalate && !r.expiredAlert) c.esc++;
+    if(r.open && r.window === "60-day window") c.w60++;
+    if(r.open && r.window === "90-day window") c.w90++;
+    if(r.open && r.next.indexOf("ASK OWNER") === 0) c.owner++;
+    if(r.open && x.l.offerSent && x.l.tenant === "No response yet") c.tenant++;
+    if(r.done) c.done++;
+  });
+  var chips = [["Expired, no renewal",c.exp,"var(--red)"],["30 days or less, open",c.esc,"var(--red)"],["In 60-day window",c.w60,"var(--amber)"],["In 90-day window",c.w90,"var(--amber)"],["Need owner decision",c.owner,"var(--grey)"],["Waiting on tenant",c.tenant,"var(--grey)"],["Renewed",c.done,"var(--green)"]];
+  document.getElementById("chips").innerHTML = chips.map(function(k){ return "<div class=\"chip\" style=\"border-top-color:"+k[2]+"\"><b>"+k[1]+"</b><span>"+k[0]+"</span></div>"; }).join("");
+  document.getElementById("summaryText").textContent =
+    "Today: " + c.exp + " expired with no renewal, " + c.esc + " open with 30 days or less, " + c.w60 + " in the 60-day window, " + c.w90 +
+    " in the 90-day window. " + c.owner + " need an owner decision, " + c.tenant + " are waiting on a tenant reply, " + c.done + " renewed.";
+
+  var list = document.getElementById("list");
+  if(!rows.length){ list.innerHTML = "<div class=\"empty\">No leases yet. Add a lease above or choose Load sample data.</div>"; return; }
+  list.innerHTML = rows.map(function(x){
+    var l = x.l, r = x.r, id = "data-id=\"" + l.uid + "\"";
+    var tags = ["<span class=\"tag " + (r.rank<=1?"t-red":(r.rank===2?"t-amber":(r.rank===6?"t-green":"t-grey"))) + "\">" + esc(r.next) + "</span>"];
+    tags.push("<span class=\"tag " + (r.window==="EXPIRED"?"t-red":(r.window==="Not yet"?"t-grey":"t-amber")) + "\">" + r.window + "</span>");
+    if(r.escalate) tags.push("<span class=\"tag t-red\">ESCALATE TO MANAGER</span>");
+    if(r.silent) tags.push("<span class=\"tag t-amber\">NO TENANT REPLY</span>");
+    var ends = r.days < 0 ? "ended " + (-r.days) + " days ago" : r.days + " days left";
+    return "<div class=\"item r" + r.rank + "\"><h3>Unit " + esc(l.unit) + "</h3>" +
+      "<div class=\"meta\">" + esc(l.tenantId || "No tenant ID") + " · Lease ends " + nice(l.end) + " (" + ends + ")</div>" +
+      "<div class=\"tags\">" + tags.join("") + "</div>" +
+      "<div class=\"sel\"><div><label for=\"o-" + l.uid + "\">Owner’s decision</label><select id=\"o-" + l.uid + "\" data-field=\"owner\" " + id + ">" + opts(OWNER, l.owner) + "</select></div>" +
+      "<div><label for=\"t-" + l.uid + "\">Tenant response</label><select id=\"t-" + l.uid + "\" data-field=\"tenant\" " + id + ">" + opts(TENANT, l.tenant) + "</select></div></div>" +
+      "<div class=\"meta\">" + (l.owner==="Do not renew" ? "Notice" : "Offer") + " sent: " + (l.offerSent ? nice(l.offerSent) : "not yet") + " · Paperwork signed: " + (l.signed ? "Yes" : "No") + "</div>" +
+      "<button type=\"button\" data-act=\"sent\" " + id + (l.offerSent || l.owner==="Not decided" ? " disabled" : "") + ">Mark " + (l.owner==="Do not renew" ? "notice" : "offer") + " sent today</button> " +
+      "<button type=\"button\" data-act=\"signed\" " + id + (l.signed || l.tenant!=="Accepted" ? " disabled" : "") + ">Paperwork signed</button> " +
+      "<button type=\"button\" data-act=\"copystatus\" " + id + ">Copy status update</button></div>";
+  }).join("");
+}
+
+/* ---------- actions ---------- */
+function find(id){ return leases.filter(function(l){ return String(l.uid) === id; })[0]; }
+function copyText(text, done){
+  function fallback(){ var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); var ok = false; try{ ok = document.execCommand("copy"); }catch(e){} document.body.removeChild(t); done(ok); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); } else { fallback(); }
+}
+document.getElementById("list").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-act]"); if(!b) return;
+  var l = find(b.getAttribute("data-id")); if(!l) return;
+  var a = b.getAttribute("data-act");
+  if(a === "copystatus"){
+    copyText(statusText(l, applyRenewalRules(l, ymd(new Date()))), function(ok){
+      b.textContent = ok ? "Copied" : "Copy failed"; setTimeout(function(){ b.textContent = "Copy status update"; }, 2000);
+    });
+    return;
+  }
+  if(a === "sent") l.offerSent = ymd(new Date());
+  if(a === "signed") l.signed = true;
+  save(); render();
+});
+document.getElementById("list").addEventListener("change", function(e){
+  var s = e.target.closest("select[data-field]"); if(!s) return;
+  var l = find(s.getAttribute("data-id")); if(!l) return;
+  l[s.getAttribute("data-field")] = s.value;
+  save(); render();
+});
+
+function setErr(id, m){ document.getElementById("e-"+id).textContent = m; return !m; }
+function val(id){ return document.getElementById("f-"+id).value; }
+document.getElementById("addBtn").addEventListener("click", function(){
+  var ok = true;
+  ok = setErr("unit", val("unit").trim() ? "" : "Enter the unit number.") && ok;
+  ok = setErr("end", /^\d{4}-\d{2}-\d{2}$/.test(val("end")) ? "" : "Enter the lease end date.") && ok;
+  if(!ok) return;
+  leases.push({uid:Date.now()+Math.floor(Math.random()*1000), unit:val("unit").trim(), tenantId:val("tenant").trim(), end:val("end"), owner:val("owner"), offerSent:null, tenant:"No response yet", signed:false});
+  save();
+  ["unit","tenant","end"].forEach(function(id){ document.getElementById("f-"+id).value = ""; });
+  render();
+});
+
+/* ---------- sample data (fictional) ---------- */
+document.getElementById("sampleBtn").addEventListener("click", function(){
+  var u = Date.now(), n = 0;
+  function L(unit, endOffset, owner, sentOffset, tenant, signed){
+    return {uid:u+(n++), unit:unit, tenantId:"T-"+unit, end:addDays(endOffset), owner:owner, offerSent:sentOffset===null?null:addDays(sentOffset), tenant:tenant, signed:!!signed};
+  }
+  leases = [
+    L("104", 8,   "Renew",        -12, "No response yet", false),
+    L("110", 25,  "Renew",        null, "No response yet", false),
+    L("120", 20,  "Renew",        -15, "Accepted", false),
+    L("118", 28,  "Do not renew", null, "No response yet", false),
+    L("105", 40,  "Renew",        -5,  "Negotiating", false),
+    L("107", 55,  "Renew",        null, "No response yet", false),
+    L("115", 45,  "Not decided",  null, "No response yet", false),
+    L("112", 75,  "Not decided",  null, "No response yet", false),
+    L("109", 35,  "Renew",        -20, "Accepted", true),
+    L("116", -4,  "Renew",        -30, "No response yet", false),
+    L("103", 150, "Not decided",  null, "No response yet", false)
+  ];
+  save(); render();
+});
+
+/* ---------- clear all data ---------- */
+document.getElementById("clearBtn").addEventListener("click", function(){
+  if(!window.confirm("Clear all leases from this browser? This cannot be undone. You can load the sample data again afterwards.")) return;
+  leases = []; save(); render();
+});
+
+/* ---------- copy summary and CSV ---------- */
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var msg = document.getElementById("copyMsg");
+  copyText(document.getElementById("summaryText").textContent, function(ok){
+    msg.textContent = ok ? " Copied." : " Copy failed. Select the text and copy it by hand.";
+    setTimeout(function(){ msg.textContent = ""; }, 2500);
+  });
+});
+document.getElementById("csvBtn").addEventListener("click", function(){
+  var today = ymd(new Date());
+  var head = ["unit","tenant_id","lease_end","days_left","window","owner_decision","offer_or_notice_sent","tenant_response","paperwork_signed","next_step","escalate_to_manager"];
+  function q(v){ var t = String(v==null?"":v); if(/^[=+\-@]/.test(t)) t = "'" + t; return "\"" + t.replace(/"/g,"\"\"") + "\""; }
+  var lines = [head.join(",")];
+  leases.forEach(function(l){
+    var r = applyRenewalRules(l, today);
+    lines.push([l.unit,l.tenantId,l.end,r.days,r.window,l.owner,l.offerSent||"",l.tenant,l.signed?"Yes":"No",r.next,r.escalate?"Yes":"No"].map(q).join(","));
+  });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\n")], {type:"text/csv;charset=utf-8"}));
+  a.download = "lease-renewals.csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+});
+
+render();
+setInterval(function(){ var a = document.activeElement; if(a && /^(INPUT|SELECT)$/.test(a.tagName) && document.getElementById("list").contains(a)) return; render(); }, 60000);
+</script>
+</body>
+</html>
