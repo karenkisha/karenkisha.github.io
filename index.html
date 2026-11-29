@@ -488,6 +488,21 @@
     .deck-foot{padding:16px 22px 22px;flex-wrap:wrap;}
     .deck-stamp{float:none;display:inline-flex;margin:0 0 16px;}
   }
+/* ===== WORKING DEMOS (paste right before </style>) ===== */
+section.demos{padding:20px 0 96px;}
+.demos-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.demo-card{background:var(--ivory-deep);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;}
+.demo-card.flagship{border-color:var(--sage-deep);box-shadow:0 0 0 1px var(--sage-deep);}
+.demo-shot{aspect-ratio:16/10;background:var(--beige);display:flex;align-items:center;justify-content:center;color:var(--charcoal-soft);font-size:13px;text-align:center;padding:12px;}
+.demo-shot img{width:100%;height:100%;object-fit:cover;}
+.demo-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.demo-body h3{font-size:21px;line-height:1.25;}
+.demo-body p{margin:0;font-size:15px;color:var(--charcoal-soft);}
+.demo-tests{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--sage-deep);}
+.demo-label{font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.5;color:var(--charcoal-soft);border-top:1px solid var(--line);padding-top:10px;}
+.demo-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px;}
+.demo-btns .btn{padding:11px 18px;font-size:14px;}
+.demos-foot{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--charcoal-soft);margin-top:22px;}
 </style>
 </head>
 <body>
@@ -504,6 +519,7 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#how">How I Work</a></li>
       <li><a href="#proof">Portfolio</a></li>
+      <li><a href="#demos">Demos</a></li>
       <li><a href="#workflows">Workflows</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -2204,6 +2220,70 @@ Avoids: Manually re-typing dates across six tabs</div>
 
     </div>
     <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--charcoal-soft);margin-top:8px;">A short intro video is also in the works, more on who I am and how I work, once these four are complete.</p>
+  </div>
+</section>
+
+<!-- ===== WORKING DEMOS (paste right after the proof section's </section>, before <section class="how" id="workflows">) ===== -->
+<section class="demos" id="demos">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="eyebrow">Working Demos</span>
+      <h2>Three small tools, tested and documented.</h2>
+      <p>Built on the Maple Grove practice scenario. Fictional data. Each one has a live demo and a full case study.</p>
+    </div>
+
+    <div class="demos-grid">
+
+      <article class="demo-card flagship reveal">
+        <div class="demo-shot">
+          <img src="demos/maintenance-checker/screenshots/01-repeat-flag.png" alt="Unit 104 request flagged as a repeat" onerror="this.replaceWith(document.createTextNode('Add screenshot: 01-repeat-flag.png'))">
+        </div>
+        <div class="demo-body">
+          <h3>Maintenance Repeat-Issue Checker</h3>
+          <p>Same repair, paid three times? This demo checks 60 days of unit history, flags repeats, and sends safety issues and over-cap spending to the manager.</p>
+          <div class="demo-tests">22 of 22 test cases passed</div>
+          <div class="demo-label">Portfolio Demonstration: Simulated Maple Grove Apartments scenario. No paid client history.</div>
+          <div class="demo-btns">
+            <a class="btn solid" href="demos/maintenance-checker/index.html">Live demo</a>
+            <a class="btn line" href="demos/maintenance-checker/case-study.html">Case study</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="demo-card reveal">
+        <div class="demo-shot">
+          <img src="demos/rent-followup/screenshots/01-escalate-day-15.png" alt="Unit 116 escalated at Day 15" onerror="this.replaceWith(document.createTextNode('Add screenshot: 01-escalate-day-15.png'))">
+        </div>
+        <div class="demo-body">
+          <h3>Rent Follow-Up Tracker</h3>
+          <p>Late rent gets forgotten when it lives in memory. This demo shows the one next step due: Day 1, 3, 7, or 15. Payment decisions go to the manager.</p>
+          <div class="demo-tests">21 of 21 test cases passed</div>
+          <div class="demo-label">Portfolio Demonstration: Simulated Maple Grove Apartments scenario. No paid client history.</div>
+          <div class="demo-btns">
+            <a class="btn solid" href="demos/rent-followup/index.html">Live demo</a>
+            <a class="btn line" href="demos/rent-followup/case-study.html">Case study</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="demo-card reveal">
+        <div class="demo-shot">
+          <img src="demos/lease-renewal/screenshots/01-escalate-30-days.png" alt="Unit 104 escalated with 8 days left" onerror="this.replaceWith(document.createTextNode('Add screenshot: 01-escalate-30-days.png'))">
+        </div>
+        <div class="demo-body">
+          <h3>Lease Renewal Window Tracker</h3>
+          <p>Missed renewal windows cost time. This demo tracks the 90, 60, and 30-day windows. Lease terms and rent stay with the manager.</p>
+          <div class="demo-tests">19 of 19 test cases passed</div>
+          <div class="demo-label">Portfolio Demonstration: Simulated Maple Grove Apartments scenario. No paid client history.</div>
+          <div class="demo-btns">
+            <a class="btn solid" href="demos/lease-renewal/index.html">Live demo</a>
+            <a class="btn line" href="demos/lease-renewal/case-study.html">Case study</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="demos-foot">Not connected to AppFolio. Built to show my process. I'd start with one slice of your real portfolio.</p>
   </div>
 </section>
 
