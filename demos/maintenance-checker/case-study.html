@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study: Maintenance Repeat-Issue Checker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F2EA;--card:#EFE9DC;--ink:#2B2A26;--mute:#514E46;--line:#DCD3C0;--green:#5F6B4B;--red:#9C5A41;--blue:#514E46}
+@media (prefers-color-scheme:dark){:root{--bg:#22211E;--card:#2B2A26;--ink:#F6F2EA;--mute:#C9C3B4;--line:#423F38;--green:#A3B07F;--red:#D98E70;--blue:#D9D2C2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:22px 16px 48px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h1{font-size:30px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:22px;line-height:1.3;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h2 span{font:400 13px 'IBM Plex Mono',ui-monospace,monospace;color:var(--mute);margin-right:8px}
+.prov{font:500 14px 'IBM Plex Mono',ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sub{color:var(--mute);margin:0 0 12px}
+.label{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:400 13.5px 'IBM Plex Mono',ui-monospace,monospace;color:var(--mute);margin:12px 0}
+.quote{border-left:4px solid var(--red);padding:4px 14px;font-style:italic;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.box.mono{font:400 14px 'IBM Plex Mono',ui-monospace,monospace;white-space:pre-line}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-family:'IBM Plex Mono',ui-monospace,monospace}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+figure{margin:14px 0}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:14px;color:var(--mute);margin-top:4px}
+.todo{border:2px dashed var(--red);border-radius:10px;padding:14px;font:400 13.5px 'IBM Plex Mono',ui-monospace,monospace;color:var(--red)}
+a{color:var(--red)}
+footer{margin-top:32px;color:var(--mute);font:400 14px 'IBM Plex Mono',ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="prov">Practice project · fictional data · built by Kisha with Claude</div>
+<div class="label"><i>Portfolio Demonstration: Simulated Maple Grove Apartments scenario. Created for training and process demonstration; no paid client history or results observed.</i></div>
+
+<h2 style="border-top:none;margin-top:12px"><span>1</span>Project title</h2>
+<h1>Maintenance Repeat-Issue Checker</h1>
+<p class="sub">Flags repeat repairs, sends spending decisions to the manager, and writes the status update, for an independent property manager on AppFolio.</p>
+
+<h2><span>2</span>Business context</h2>
+<p>This is a fictional scenario. The business is a small independent property management company with about 75 doors on AppFolio. The property is Maple Grove Apartments in Sacramento, CA. Tenants report repairs by portal, email, and text, and one assistant logs each request. Nobody checks the unit’s repair history before a vendor is sent.</p>
+
+<h2><span>3</span>Problem statement</h2>
+<div class="quote">“I paid for the same sink leak three times before anyone found the real problem. And when a vendor goes quiet, I only notice when the tenant complains.”</div>
+<p>Fictional manager, written for this demonstration. The problem is lost money and time: repeat repairs with no diagnosis, urgent requests that wait, and vendors nobody chases.</p>
+
+<h2><span>4</span>Proposed solution</h2>
+<p>The app checks each request against 60 days of history for the same unit and issue, flags repeats, and sorts urgent from not urgent. It sends anything above the manager’s spending cap, and any safety issue, to the manager, and it tracks vendor follow-ups until the tenant confirms the fix.</p>
+
+<h2><span>5</span>Live demo and screenshots</h2>
+<p><a href="maintenance-repeat-issue-checker.html">Open the working demo</a>. Click Load sample data to see the Unit 104 story. <b>Live link:</b> [add your Netlify link here, tested in a private window]</p>
+<figure><img src="screenshots/01-repeat-flag.png" alt="Unit 104 request flagged as a repeat" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="todo" style="display:none">Add screenshot: screenshots/01-repeat-flag.png<br>Load sample data. Capture the Unit 104 card with the blue REPEAT tag.</div><figcaption>Decision 1: the app flags a third leak report on Unit 104 as a repeat and asks for a root-cause inspection.</figcaption></figure><figure><img src="screenshots/02-gas-escalation.png" alt="Gas smell escalated to the manager" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="todo" style="display:none">Add screenshot: screenshots/02-gas-escalation.png<br>Capture the Unit 203 card with ESCALATE TO MANAGER NOW.</div><figcaption>Decision 2: a gas smell goes to the manager right away. No dispatch.</figcaption></figure><figure><img src="screenshots/03-over-cap.png" alt="Estimate above the cap sent for approval" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="todo" style="display:none">Add screenshot: screenshots/03-over-cap.png<br>Capture the Unit 107 card with SEND TO MANAGER FOR APPROVAL.</div><figcaption>Decision 3: a $2,400 AC estimate goes to the manager for approval before any dispatch.</figcaption></figure>
+
+<h2><span>6</span>Main functionality</h2>
+<ul>
+<li>Checks the unit’s 60-day history and flags a repeat after 2 or more reports, then asks for a root-cause inspection.</li>
+<li>Sends safety words (gas, fire, flood) and any estimate above the cap to the manager. The VA does not dispatch these alone.</li>
+<li>Labels each request urgent (same day) or not urgent (2 to 5 business days) and flags urgent requests not dispatched after 4 hours.</li>
+<li>Tracks vendor follow-ups: a follow-up is due after 24 hours, and two with no reply go to the manager.</li>
+<li>Writes a status update for the manager, a weekly report, and a CSV export. A request closes only after the tenant confirms the fix.</li>
+</ul>
+
+<h2><span>7</span>Sample input and output</h2>
+<div class="box mono">INPUT (one row)
+Unit 104 · Plumbing / leak · “Kitchen sink is leaking again.” · estimate $150 · reported today
+
+THE WORKING
+1. Safety words? None found. Not an emergency.
+2. History for Unit 104, plumbing, last 60 days: reports 41 days ago and 18 days ago, plus today = 3 reports.
+3. 3 is 2 or more, so this is a repeat.
+4. Estimate $150 is not above the $250 demo cap, so no approval is needed.
+
+OUTPUT (one decision)
+DISPATCH + REQUEST ROOT-CAUSE INSPECTION (within cap). Repeat: 3 reports in 60 days.</div>
+<p>The manager still approves any spending above the cap and decides anything about safety.</p>
+
+<h2><span>8</span>Testing performed</h2>
+<p>I wrote the expected result for each case first, then ran the case against the app’s rule function and compared it to the actual result. 22 of 22 passed. This includes boundary cases, such as a cost exactly at the cap and a report exactly 60 days old. The tests only cover the rules I wrote. They prove the rules work as written, not that the app is perfect.</p>
+<div class="todo">Before publishing: re-run three of these cases by hand in the app (gas smell, $2,400 AC, third leak on Unit 104). Then delete this note.</div>
+<div class="scroll"><table>
+<tr><th>#</th><th>Test case</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+<tr><td>1</td><td>Same leak reported 3 times in 41 days (Unit 104)</td><td>Repeat flagged, 3 reports, dispatch with root-cause inspection</td><td>DISPATCH + REQUEST ROOT-CAUSE INSPECTION (within cap) | repeat: yes (3) | not urgent</td><td class="ok">Pass</td></tr><tr><td>2</td><td>Earlier report is 61 days old</td><td>Not a repeat</td><td>DISPATCH VENDOR (within cap) | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>3</td><td>Boundary: earlier report is exactly 60 days old</td><td>Counts as a repeat (60 days is inside the window)</td><td>DISPATCH + REQUEST ROOT-CAUSE INSPECTION (within cap) | repeat: yes (2) | not urgent</td><td class="ok">Pass</td></tr><tr><td>4</td><td>Unit typed as “Unit 104” once and “104” once</td><td>Counted as the same unit, repeat flagged</td><td>DISPATCH + REQUEST ROOT-CAUSE INSPECTION (within cap) | repeat: yes (2) | not urgent</td><td class="ok">Pass</td></tr><tr><td>5</td><td>Tenant writes “I smell gas near the stove”</td><td>Escalate to manager now, no dispatch</td><td>ESCALATE TO MANAGER NOW | repeat: no | urgent</td><td class="ok">Pass</td></tr><tr><td>6</td><td>Tenant writes “Faucet gasket is loose”</td><td>No safety escalation (whole-word matching)</td><td>DISPATCH VENDOR (within cap) | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>7</td><td>HVAC estimate $2,400 against a $250 cap</td><td>Send to manager for approval</td><td>SEND TO MANAGER FOR APPROVAL | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>8</td><td>Boundary: estimate is exactly $250</td><td>Within the cap, dispatch allowed</td><td>DISPATCH VENDOR (within cap) | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>9</td><td>Boundary: estimate is $251</td><td>Over the cap, send to manager</td><td>SEND TO MANAGER FOR APPROVAL | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>10</td><td>Same $2,400 estimate after the manager approves</td><td>Dispatch is allowed</td><td>DISPATCH VENDOR (within cap) | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>11</td><td>Cost is unknown</td><td>Asks for an estimate, does not say “within cap”</td><td>DISPATCH VENDOR (ESTIMATE NEEDED: cost unknown) | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>12</td><td>“No hot water since last night”, reported 5 hours ago, not dispatched</td><td>Urgent, flagged as not dispatched after 4 hours</td><td>DISPATCH VENDOR (within cap) | repeat: no | urgent | not dispatched after 4 hrs</td><td class="ok">Pass</td></tr><tr><td>13</td><td>Boundary: urgent request exactly 4 hours old, not dispatched</td><td>Urgent, not yet flagged late</td><td>DISPATCH VENDOR (within cap) | repeat: no | urgent</td><td class="ok">Pass</td></tr><tr><td>14</td><td>Boundary: urgent request 4 hours and 1 minute old</td><td>Urgent, flagged late</td><td>DISPATCH VENDOR (within cap) | repeat: no | urgent | not dispatched after 4 hrs</td><td class="ok">Pass</td></tr><tr><td>15</td><td>“Cabinet hinge is loose”</td><td>Not urgent (schedule within 2 to 5 business days)</td><td>DISPATCH VENDOR (within cap) | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>16</td><td>Dispatched 30 hours ago, no follow-up logged</td><td>Vendor follow-up due</td><td>VENDOR FOLLOW-UP DUE | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>17</td><td>Boundary: dispatched exactly 24 hours ago</td><td>No follow-up due yet</td><td>WAIT FOR VENDOR | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>18</td><td>Boundary: dispatched 24 hours and 1 minute ago</td><td>Follow-up due</td><td>VENDOR FOLLOW-UP DUE | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>19</td><td>Two vendor follow-ups logged, no reply</td><td>Escalate to manager: vendor not responding</td><td>ESCALATE TO MANAGER: VENDOR NOT RESPONDING | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>20</td><td>Vendor replied, clock restarted 1 hour ago</td><td>Wait for vendor, no follow-up due</td><td>WAIT FOR VENDOR | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>21</td><td>Vendor says the work is finished</td><td>Verify with tenant before closing</td><td>VERIFY WITH TENANT BEFORE CLOSING | repeat: no | not urgent</td><td class="ok">Pass</td></tr><tr><td>22</td><td>Closed request that mentions “no hot water”</td><td>Closed, never shown as urgent</td><td>CLOSED | repeat: no | priority n/a</td><td class="ok">Pass</td></tr>
+</table></div>
+
+<h2><span>9</span>Limitations</h2>
+<ul>
+<li><b>Not connected to AppFolio.</b> Requests are entered by hand.</li>
+<li><b>Keyword rules.</b> The rules can miss wording they were not written for, so a person reviews every result. The app is a documented rule set, not AI.</li>
+<li><b>Fictional data only.</b> I tested 11 sample requests and the test table. I cannot claim it works at 50 to 100 doors, and I would start with one slice of a real portfolio.</li>
+<li><b>Demo numbers.</b> The $250 cap, the 4-hour urgent check, and the 24-hour follow-up are examples. Each client sets their own.</li>
+<li><b>Not tested in the table:</b> form validation and how the pages look on different phones.</li>
+<li><b>Not my decisions:</b> spending above the cap, vendor contracts, safety and emergency calls, and what happens when a vendor is silent. Those belong to the manager. Local law and lease terms also vary.</li>
+</ul>
+
+<h2><span>10</span>Skills demonstrated</h2>
+<div class="scroll"><table>
+<tr><th>Skill shown in the app</th><th>Where I learned it</th></tr>
+<tr><td>Logging each request with address and unit, issue, vendor, and status</td><td>PM101, Maintenance coordination (intro)</td></tr>
+<tr><td>Sorting urgent from not urgent, and the same-day response</td><td>PM101, Not all maintenance requests are equal</td></tr>
+<tr><td>Escalating to the manager instead of deciding</td><td>PM101 urgent response protocol, and Portfolio Asset #2 escalation matrix</td></tr>
+<tr><td>Vendor follow-up and verifying with the tenant before closing</td><td>Portfolio Asset #2, Maintenance Coordination Solution</td></tr>
+<tr><td>Input, validation, business logic, output, and human decision</td><td>Tiny Apps Lab 13.1, How apps work</td></tr>
+<tr><td>Writing status updates in a proactive voice</td><td>My client communication practice</td></tr>
+</table></div>
+
+<h2><span>11</span>Business value</h2>
+<p>If a property manager used this, it <i>could</i> help them catch repeat repairs earlier. It <i>could</i> make sure urgent requests and silent vendors are noticed the same day, and give them one clear status update instead of scattered messages. These are possibilities. I have not measured any result with a real manager.</p>
+
+<footer>Practice project · fictional data · built by Karen Kisha with Claude</footer>
+</div>
+</body>
+</html>
