@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent Monitoring and Overdue Follow-Up · Maple Grove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F2EA;--card:#EFE9DC;--ink:#2B2A26;--mute:#514E46;--line:#DCD3C0;--green:#5F6B4B;--amber:#7E6A4A;--red:#9C5A41;--blue:#514E46;--grey:#6F6B60;--btn:#9C5A41;--btnink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root{--bg:#22211E;--card:#2B2A26;--ink:#F6F2EA;--mute:#C9C3B4;--line:#423F38;--green:#A3B07F;--amber:#CDB48A;--red:#D98E70;--blue:#D9D2C2;--grey:#A39F94;--btn:#D98E70;--btnink:#2B2A26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h1{font-size:28px;line-height:1.2;margin:0}
+.sub{color:var(--mute);margin:2px 0 12px}
+.label{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px;color:var(--mute)}
+.summary{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ink);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.summary p{margin:0 0 10px;font-size:17px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 12px;min-height:40px;margin:0 4px 6px 0}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-bottom:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--grey);border-radius:10px;padding:8px 10px}
+.chip b{display:block;font-size:26px;line-height:1.1}
+.chip span{font:400 12.5px 'IBM Plex Mono',ui-monospace,monospace;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bar button{margin:0}
+details.add{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
+details.add summary{cursor:pointer;padding:12px 14px;font-weight:600}
+.form{padding:0 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+@media (max-width:560px){.form{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:40px}
+.err{color:var(--red);font-size:13px;margin-top:2px}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--grey);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.item.r0{border-left-color:var(--red)}.item.r1,.item.r2{border-left-color:var(--amber)}.item.r6{opacity:.75;border-left-color:var(--green)}
+.item h3{margin:0;font-size:18px}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.said{font-style:italic;margin:0 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font:600 12.5px 'IBM Plex Mono',ui-monospace,monospace;border:1px solid currentColor;border-radius:4px;padding:1px 7px}
+.t-green{color:var(--green)}.t-amber{color:var(--amber)}.t-red{color:var(--red)}.t-grey{color:var(--grey)}
+.dec{max-width:260px;margin:0 0 8px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:20px;text-align:center;color:var(--mute)}
+footer{margin-top:24px;color:var(--mute);font:400 14px 'IBM Plex Mono',ui-monospace,monospace;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Rent Monitoring and Overdue Follow-Up</h1>
+  <p class="sub">Maple Grove Apartments · Day 1, Day 3 to 5, Day 7 to 10, Day 15+ follow-up rhythm</p>
+  <div class="label"><i>Portfolio Demonstration: Simulated Maple Grove Apartments scenario. Created for training and process demonstration; no paid client history or results observed.</i></div>
+
+  <div class="summary">
+    <p id="summaryText"></p>
+    <button class="primary" id="copyBtn" type="button">Copy summary</button>
+    <span id="copyMsg" aria-live="polite"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+
+  <div class="bar">
+    <button type="button" id="sampleBtn">Load sample data</button>
+    <button type="button" id="clearBtn">Clear all data</button>
+    <button type="button" id="csvBtn">Export CSV</button>
+  </div>
+
+  <details class="add">
+    <summary>Add a rent account</summary>
+    <div class="form">
+      <div><label for="f-unit">Unit</label><input id="f-unit" placeholder="e.g. 104" autocomplete="off"><div class="err" id="e-unit"></div></div>
+      <div><label for="f-tenant">Tenant ID (fictional)</label><input id="f-tenant" placeholder="e.g. T-104" autocomplete="off"></div>
+      <div><label for="f-due">Rent due date</label><input type="date" id="f-due"><div class="err" id="e-due"></div></div>
+      <div><label for="f-amount">Amount owed ($)</label><input type="number" id="f-amount" min="0" step="0.01" inputmode="decimal"><div class="err" id="e-amount"></div></div>
+      <div><label for="f-grace">Grace period in days (from the lease)</label><input type="number" id="f-grace" min="0" step="1" value="0" inputmode="numeric"><div class="err" id="e-grace"></div></div>
+      <div><label for="f-ref">Lease reference (clause and page)</label><input id="f-ref" placeholder="e.g. Section 5, page 3" autocomplete="off"></div>
+      <div class="full"><label for="f-note">Note (what the tenant said)</label><textarea id="f-note" rows="2"></textarea></div>
+      <div class="full"><button type="button" class="primary" id="addBtn">Save account</button></div>
+    </div>
+  </details>
+
+  <div id="list"></div>
+  <footer>Practice project · fictional data · built by Kisha with Claude</footer>
+</div>
+
+<script>
+"use strict";
+var KEY = "rent-followup-tracker-v1";
+var accounts = load();
+
+function load(){ try{ var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : []; }catch(e){ return []; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(accounts)); }catch(e){} }
+
+/* ---------- date helpers ---------- */
+function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dnum(s){ var p = s.split("-"); return Date.UTC(+p[0], +p[1]-1, +p[2]); }
+function diffDays(a, b){ return Math.round((dnum(a) - dnum(b)) / 86400000); }
+function addDays(n){ var d = new Date(); d.setDate(d.getDate()+n); return ymd(d); }
+function nice(s){ return new Date(dnum(s)).toLocaleDateString([], {month:"short", day:"numeric", year:"numeric", timeZone:"UTC"}); }
+function dayWord(n){ return n + (n === 1 ? " day" : " days"); }
+function money(n){ return "$" + Number(n).toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2}); }
+
+/* The follow-up rhythm from the PM101 notes. "at" is the day late the step becomes due. */
+var STAGES = [
+  {key:"flagged",   at:1,  name:"LOG THE LATE FLAG (Day 1)"},
+  {key:"reminded",  at:3,  name:"SEND A POLITE REMINDER (Day 3 to 5)"},
+  {key:"checkedIn", at:7,  name:"CHECK IN WITH THE TENANT (Day 7 to 10)"},
+  {key:"escalated", at:15, name:"ESCALATE TO THE MANAGER (Day 15+)"}
+];
+
+/* ---------- ALL BUSINESS RULES LIVE HERE ---------- */
+function applyRentRules(a, today){
+  var r = {};
+
+  // RULE 1: Paid in full ends the follow-up.
+  r.paid = !!a.paidOn;
+
+  // RULE 2: Days late. Count from the rent due date PLUS the lease’s grace period. Day 1 is the first day after that.
+  r.fromDue = diffDays(today, a.due);
+  r.late = r.fromDue - (a.grace || 0);
+
+  // RULE 3: Next action. Steps become due on Day 1, 3, 7, and 15. The next action is the first due step not yet logged.
+  // If every due step is logged, wait for the next one. The VA logs and reminds. The manager decides everything else.
+  r.stage = null;
+  if(r.paid){ r.next = "PAID: no action needed"; r.rank = 6; }
+  else if(r.late <= 0){
+    r.next = r.fromDue < 0 ? "NOT DUE YET (due in " + dayWord(-r.fromDue) + ")" : r.late < 0 ? "IN GRACE PERIOD (" + dayWord(-r.late) + " left)" : "LAST DAY OF GRACE PERIOD (late flag starts tomorrow)";
+    r.rank = 5;
+  }else{
+    var missing = null, upcoming = null;
+    STAGES.forEach(function(s){
+      if(s.at <= r.late && !a[s.key] && !missing) missing = s;
+      if(s.at > r.late && !upcoming) upcoming = s;
+    });
+    if(missing){ r.stage = missing.key; r.next = "DO NOW: " + missing.name; r.rank = missing.key === "escalated" ? 0 : 2; }
+    else if(a.escalated){
+      r.next = a.decision === "Payment plan" ? "MANAGER CHOSE A PAYMENT PLAN: track each payment" :
+               a.decision === "Legal notice" ? "MANAGER IS HANDLING THE LEGAL NOTICE: keep records only" : "WAITING ON THE MANAGER’S DECISION";
+      r.rank = 3;
+    }else{
+      r.next = "WAIT " + dayWord(upcoming.at - r.late) + ", then " + upcoming.name.toLowerCase(); r.rank = 4;
+    }
+  }
+
+  // RULE 4: Payment talk goes to the manager. Payment plans, extensions, and fees are not the VA’s call.
+  r.route = !r.paid && /payment plan|extension|can.t pay|cannot pay|short this month|lost my job|hardship|late fee|waive/i.test(a.note || "");
+  if(r.route && r.rank > 1) r.rank = 1;
+
+  // RULE 5: A lease clause must be on file. Late payment, grace period, and default terms come from this lease.
+  r.noRef = !String(a.ref || "").trim();
+
+  // RULE 6: Never keep bank or card details in a note.
+  r.bank = /\b(wire|wiring|routing number|account number|bank details|bank account|card number)\b/i.test(a.note || "");
+  return r;
+}
+
+/* ---------- status text ---------- */
+function statusText(a, r){
+  var done = [];
+  if(a.flagged) done.push("logged the late flag on " + nice(a.flagged));
+  if(a.reminded) done.push("sent a reminder on " + nice(a.reminded));
+  if(a.checkedIn) done.push("checked in with the tenant on " + nice(a.checkedIn));
+  if(a.escalated) done.push("escalated it to you on " + nice(a.escalated));
+  var cur = r.paid ? "paid in full on " + nice(a.paidOn) :
+            r.late <= 0 ? "not late yet" :
+            dayWord(r.late) + " late (after the grace period). I’ve " + (done.length ? done.join(", then ") : "not logged any follow-up yet");
+  var why = "";
+  if(!r.paid && r.stage === "escalated") why = "late fees, payment plans, and notices are your decision";
+  else if(r.route) why = "the tenant raised a payment issue, which is your decision";
+  var p = ["Unit " + a.unit + ", " + money(a.amount) + " was due " + nice(a.due) + (a.grace ? " (" + a.grace + "-day grace period)" : "") + ".",
+           "The current status is: " + cur + ".",
+           "The next step is: " + r.next.charAt(0) + r.next.slice(1).toLowerCase() + "."];
+  if(why) p.push("This may require your approval because " + why + (a.ref ? ". The lease clause to check is " + a.ref : ". I still need the lease clause for late payments") + ".");
+  if(!r.paid) p.push("I’ll monitor this and update you.");
+  return p.join("\n");
+}
+
+/* ---------- rendering ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+function opts(list, val){ return list.map(function(o){ return "<option" + (o===val?" selected":"") + ">" + o + "</option>"; }).join(""); }
+
+function render(){
+  var today = ymd(new Date());
+  var rows = accounts.map(function(a){ return {a:a, r:applyRentRules(a, today)}; });
+  rows.sort(function(x,y){ return x.r.rank - y.r.rank || y.r.late - x.r.late; });
+
+  var c = {esc:0, chk:0, rem:0, flag:0, route:0, paid:0, owed:0};
+  rows.forEach(function(x){
+    if(x.r.stage === "escalated") c.esc++;
+    if(x.r.stage === "checkedIn") c.chk++;
+    if(x.r.stage === "reminded") c.rem++;
+    if(x.r.stage === "flagged") c.flag++;
+    if(x.r.route) c.route++;
+    if(x.r.paid) c.paid++;
+    if(!x.r.paid && x.r.late >= 1) c.owed += Number(x.a.amount) || 0;
+  });
+  var chips = [["Escalate to manager",c.esc,"var(--red)"],["Check-ins due",c.chk,"var(--amber)"],["Reminders due",c.rem,"var(--amber)"],["Flags to log",c.flag,"var(--amber)"],["Tenant raised payment issue",c.route,"var(--blue)"],["Paid",c.paid,"var(--green)"],["Late and unpaid",money(c.owed),"var(--ink)"]];
+  document.getElementById("chips").innerHTML = chips.map(function(k){ return "<div class=\"chip\" style=\"border-top-color:"+k[2]+"\"><b>"+k[1]+"</b><span>"+k[0]+"</span></div>"; }).join("");
+  var lateCount = rows.filter(function(x){ return !x.r.paid && x.r.late >= 1; }).length;
+  document.getElementById("summaryText").textContent =
+    "Today: " + lateCount + " accounts late, " + money(c.owed) + " unpaid. " + c.esc + " to escalate to you, " + c.chk + " check-ins due, " + c.rem +
+    " reminders due, " + c.flag + " late flags to log. " + c.route + " tenants raised a payment issue for your decision.";
+
+  var list = document.getElementById("list");
+  if(!rows.length){ list.innerHTML = "<div class=\"empty\">No accounts yet. Add a rent account above or choose Load sample data.</div>"; return; }
+  list.innerHTML = rows.map(function(x){
+    var a = x.a, r = x.r, id = "data-id=\"" + a.uid + "\"";
+    var tags = ["<span class=\"tag " + (r.rank===0?"t-red":(r.rank<=2?"t-amber":(r.rank===6?"t-green":"t-grey"))) + "\">" + esc(r.next) + "</span>"];
+    if(!r.paid && r.late >= 1) tags.push("<span class=\"tag t-amber\">" + dayWord(r.late).toUpperCase() + " LATE</span>");
+    if(r.route) tags.push("<span class=\"tag t-red\">ROUTE TO MANAGER</span>");
+    if(r.noRef) tags.push("<span class=\"tag t-amber\">ADD LEASE REFERENCE</span>");
+    if(r.bank) tags.push("<span class=\"tag t-red\">REMOVE BANK DETAILS</span>");
+    var logged = [["Flag",a.flagged],["Reminder",a.reminded],["Check-in",a.checkedIn],["Escalated",a.escalated]].map(function(p){ return p[0] + ": " + (p[1] ? nice(p[1]) : "not yet"); }).join(" · ");
+    return "<div class=\"item r" + r.rank + "\"><h3>Unit " + esc(a.unit) + " · " + money(a.amount) + "</h3>" +
+      "<div class=\"meta\">" + esc(a.tenantId || "No tenant ID") + " · Due " + nice(a.due) + " · Grace " + (a.grace || 0) + " days · Lease: " + esc(a.ref || "not on file") + "</div>" +
+      "<div class=\"tags\">" + tags.join("") + "</div>" +
+      (a.note ? "<p class=\"said\">“" + esc(a.note) + "”</p>" : "") +
+      "<div class=\"meta\">" + logged + (r.paid ? " · Paid: " + nice(a.paidOn) : "") + "</div>" +
+      (a.escalated && !r.paid ? "<div class=\"dec\"><label for=\"d-" + a.uid + "\">Manager’s decision</label><select id=\"d-" + a.uid + "\" data-id=\"" + a.uid + "\">" + opts(["Pending","Payment plan","Legal notice"], a.decision || "Pending") + "</select></div>" : "") +
+      "<button type=\"button\" data-act=\"flagged\" " + id + (a.flagged || r.paid || r.late < 1 ? " disabled" : "") + ">Log late flag today</button>" +
+      "<button type=\"button\" data-act=\"reminded\" " + id + (a.reminded || r.paid || r.late < 1 ? " disabled" : "") + ">Reminder sent today</button>" +
+      "<button type=\"button\" data-act=\"checkedIn\" " + id + (a.checkedIn || r.paid || r.late < 1 ? " disabled" : "") + ">Check-in done today</button>" +
+      "<button type=\"button\" data-act=\"escalated\" " + id + (a.escalated || r.paid || r.late < 1 ? " disabled" : "") + ">Escalated to manager today</button>" +
+      "<button type=\"button\" data-act=\"paid\" " + id + (r.paid ? " disabled" : "") + ">Mark paid in full</button>" +
+      "<button type=\"button\" data-act=\"copystatus\" " + id + ">Copy status update</button></div>";
+  }).join("");
+}
+
+/* ---------- actions ---------- */
+function find(id){ return accounts.filter(function(a){ return String(a.uid) === String(id); })[0]; }
+function copyText(text, done){
+  function fallback(){ var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); var ok = false; try{ ok = document.execCommand("copy"); }catch(e){} document.body.removeChild(t); done(ok); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); } else { fallback(); }
+}
+document.getElementById("list").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-act]"); if(!b) return;
+  var a = find(b.getAttribute("data-id")); if(!a) return;
+  var act = b.getAttribute("data-act"), today = ymd(new Date());
+  if(act === "copystatus"){
+    copyText(statusText(a, applyRentRules(a, today)), function(ok){ b.textContent = ok ? "Copied" : "Copy failed"; setTimeout(function(){ b.textContent = "Copy status update"; }, 2000); });
+    return;
+  }
+  if(act === "paid") a.paidOn = today;
+  else { a[act] = today; if(act === "escalated") a.decision = "Pending"; }
+  save(); render();
+});
+document.getElementById("list").addEventListener("change", function(e){
+  var s = e.target.closest("select[data-id]"); if(!s) return;
+  var a = find(s.getAttribute("data-id")); if(!a) return;
+  a.decision = s.value; save(); render();
+});
+
+function setErr(id, m){ document.getElementById("e-"+id).textContent = m; return !m; }
+function val(id){ return document.getElementById("f-"+id).value; }
+document.getElementById("addBtn").addEventListener("click", function(){
+  var ok = true, amt = val("amount").trim(), grace = val("grace").trim();
+  ok = setErr("unit", val("unit").trim() ? "" : "Enter the unit number.") && ok;
+  ok = setErr("due", /^\d{4}-\d{2}-\d{2}$/.test(val("due")) ? "" : "Enter the rent due date.") && ok;
+  ok = setErr("amount", (amt !== "" && !isNaN(Number(amt)) && Number(amt) >= 0) ? "" : "Enter the amount owed, 0 or more.") && ok;
+  ok = setErr("grace", (grace === "" || (Number(grace) >= 0 && Number.isInteger(Number(grace)))) ? "" : "Enter 0 or a whole number of days.") && ok;
+  if(!ok) return;
+  accounts.push({uid:Date.now()+Math.floor(Math.random()*1000), unit:val("unit").trim(), tenantId:val("tenant").trim(), due:val("due"), amount:Number(amt), grace:grace===""?0:Number(grace), ref:val("ref").trim(), note:val("note").trim(), flagged:null, reminded:null, checkedIn:null, escalated:null, decision:"Pending", paidOn:null});
+  save();
+  ["unit","tenant","due","amount","ref","note"].forEach(function(id){ document.getElementById("f-"+id).value = ""; });
+  document.getElementById("f-grace").value = "0";
+  render();
+});
+
+/* ---------- sample data (fictional) ---------- */
+document.getElementById("sampleBtn").addEventListener("click", function(){
+  var u = Date.now(), n = 0;
+  function A(unit, dueOff, grace, amount, ref, note, logs){
+    var a = {uid:u+(n++), unit:unit, tenantId:"T-"+unit, due:addDays(dueOff), amount:amount, grace:grace, ref:ref, note:note, flagged:null, reminded:null, checkedIn:null, escalated:null, decision:"Pending", paidOn:null};
+    logs = logs || {};
+    Object.keys(logs).forEach(function(k){ a[k] = (k === "decision") ? logs[k] : addDays(logs[k]); });
+    return a;
+  }
+  accounts = [
+    A("104", -20, 3, 2195, "Section 5, page 3", "", {flagged:-16, reminded:-14, checkedIn:-9}),
+    A("116", -15, 0, 1750, "", "", {flagged:-14, reminded:-12, checkedIn:-8}),
+    A("110", -12, 5, 1850, "Section 5, page 3", "", {flagged:-6}),
+    A("107", -4, 0, 1725, "Section 5, page 3", "", {flagged:-3}),
+    A("115", -1, 0, 1600, "Section 5, page 3", "", {}),
+    A("118", -9, 3, 1900, "Section 5, page 3", "Tenant asked about a payment plan.", {flagged:-5, reminded:-3}),
+    A("103", -10, 0, 1680, "Section 5, page 3", "Says the transfer was sent. Bank account number ending 1234.", {flagged:-9, reminded:-7}),
+    A("120", -25, 3, 2100, "Section 5, page 3", "", {flagged:-21, reminded:-19, checkedIn:-14, escalated:-3, decision:"Payment plan"}),
+    A("105", -3, 5, 1800, "Section 5, page 3", "", {}),
+    A("112", 3, 0, 1775, "Section 5, page 3", "", {}),
+    A("109", -6, 0, 1825, "Section 5, page 3", "", {flagged:-5, paidOn:-4})
+  ];
+  save(); render();
+});
+
+/* ---------- clear all data ---------- */
+document.getElementById("clearBtn").addEventListener("click", function(){
+  if(!window.confirm("Clear all rent accounts from this browser? This cannot be undone. You can load the sample data again afterwards.")) return;
+  accounts = []; save(); render();
+});
+
+/* ---------- copy summary and CSV ---------- */
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var msg = document.getElementById("copyMsg");
+  copyText(document.getElementById("summaryText").textContent, function(ok){
+    msg.textContent = ok ? " Copied." : " Copy failed. Select the text and copy it by hand.";
+    setTimeout(function(){ msg.textContent = ""; }, 2500);
+  });
+});
+document.getElementById("csvBtn").addEventListener("click", function(){
+  var today = ymd(new Date());
+  var head = ["unit","tenant_id","due_date","grace_days","amount_owed","days_late","lease_reference","flagged","reminded","checked_in","escalated","manager_decision","paid_on","next_step","route_to_manager","note"];
+  function q(v){ var t = String(v==null?"":v); if(/^[=+\-@]/.test(t)) t = "'" + t; return "\"" + t.replace(/"/g,"\"\"") + "\""; }
+  var lines = [head.join(",")];
+  accounts.forEach(function(a){
+    var r = applyRentRules(a, today);
+    lines.push([a.unit,a.tenantId,a.due,a.grace||0,a.amount,Math.max(r.late,0),a.ref,a.flagged||"",a.reminded||"",a.checkedIn||"",a.escalated||"",a.escalated?(a.decision||"Pending"):"",a.paidOn||"",r.next,r.route?"Yes":"No",a.note].map(q).join(","));
+  });
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\n")], {type:"text/csv;charset=utf-8"}));
+  link.download = "rent-followup.csv";
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+});
+
+render();
+setInterval(function(){ var f = document.activeElement; if(f && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName) && document.getElementById("list").contains(f)) return; render(); }, 60000);
+</script>
+</body>
+</html>
