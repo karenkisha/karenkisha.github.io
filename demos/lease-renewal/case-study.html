@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study: Lease Renewal Window Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F2EA;--card:#EFE9DC;--ink:#2B2A26;--mute:#514E46;--line:#DCD3C0;--green:#5F6B4B;--red:#9C5A41;--blue:#514E46}
+@media (prefers-color-scheme:dark){:root{--bg:#22211E;--card:#2B2A26;--ink:#F6F2EA;--mute:#C9C3B4;--line:#423F38;--green:#A3B07F;--red:#D98E70;--blue:#D9D2C2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:22px 16px 48px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h1{font-size:30px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:22px;line-height:1.3;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h2 span{font:400 13px 'IBM Plex Mono',ui-monospace,monospace;color:var(--mute);margin-right:8px}
+.prov{font:500 14px 'IBM Plex Mono',ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sub{color:var(--mute);margin:0 0 12px}
+.label{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:400 13.5px 'IBM Plex Mono',ui-monospace,monospace;color:var(--mute);margin:12px 0}
+.quote{border-left:4px solid var(--red);padding:4px 14px;font-style:italic;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.box.mono{font:400 14px 'IBM Plex Mono',ui-monospace,monospace;white-space:pre-line}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-family:'IBM Plex Mono',ui-monospace,monospace}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+figure{margin:14px 0}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:14px;color:var(--mute);margin-top:4px}
+.todo{border:2px dashed var(--red);border-radius:10px;padding:14px;font:400 13.5px 'IBM Plex Mono',ui-monospace,monospace;color:var(--red)}
+a{color:var(--red)}
+footer{margin-top:32px;color:var(--mute);font:400 14px 'IBM Plex Mono',ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="prov">Practice project · fictional data · built by Kisha with Claude</div>
+<div class="label"><i>Portfolio Demonstration: Simulated Maple Grove Apartments scenario. Created for training and process demonstration; no paid client history or results observed.</i></div>
+
+<h2 style="border-top:none;margin-top:12px"><span>1</span>Project title</h2>
+<h1>Lease Renewal Window Tracker</h1>
+<p class="sub">Tracks the 90, 60, and 30-day renewal windows and sends lease decisions to the manager, for an independent property manager on AppFolio.</p>
+
+<h2><span>2</span>Business context</h2>
+<p>This is a fictional scenario. The business is a small independent property management company with about 75 doors on AppFolio. The property is Maple Grove Apartments in Sacramento, CA. Leases end throughout the year, and renewal dates are tracked in a spreadsheet and in the manager’s memory.</p>
+
+<h2><span>3</span>Problem statement</h2>
+<div class="quote">“I found out a lease was ending when the tenant asked me about it. The owner hadn’t decided yet, and it was too late to send terms.”</div>
+<p>Fictional manager, written for this demonstration. The problem is missed renewal windows: the owner decision, the renewal terms, and the tenant reply all have deadlines, and nobody sees them together.</p>
+
+<h2><span>4</span>Proposed solution</h2>
+<p>The app counts the days left on each lease and shows one next step for the 90, 60, and 30-day windows. It sends any lease still open with 30 days or fewer left to the manager, and it never sets rent or lease terms.</p>
+
+<h2><span>5</span>Live demo and screenshots</h2>
+<p><a href="lease-renewal-window-tracker.html">Open the working demo</a>. Click Load sample data to see the examples. <b>Live link:</b> [add your Netlify link here, tested in a private window]</p>
+<figure><img src="screenshots/01-escalate-30-days.png" alt="Unit 104 escalated with 8 days left" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="todo" style="display:none">Add screenshot: screenshots/01-escalate-30-days.png<br>Load sample data. Capture the Unit 104 card with ESCALATE TO MANAGER.</div><figcaption>Decision 1: Unit 104 has 8 days left and no tenant reply, so the app escalates it to the manager.</figcaption></figure><figure><img src="screenshots/02-expired.png" alt="Unit 116 expired with no renewal" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="todo" style="display:none">Add screenshot: screenshots/02-expired.png<br>Capture the Unit 116 card with EXPIRED.</div><figcaption>Decision 2: Unit 116 ended 4 days ago with no renewal on file, so it sits at the top of the list.</figcaption></figure><figure><img src="screenshots/03-renewed.png" alt="Unit 109 renewed" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="todo" style="display:none">Add screenshot: screenshots/03-renewed.png<br>Capture the Unit 109 card with RENEWED.</div><figcaption>Decision 3: Unit 109 is renewed, with the tenant accepted and paperwork signed, so no action is needed.</figcaption></figure>
+
+<h2><span>6</span>Main functionality</h2>
+<ul><li>Counts the days left on each lease and shows the 90, 60, or 30-day window, or expired.</li><li>Shows one next step: ask the owner for a decision (by 90 days), send renewal terms (by 60 days), follow up with the tenant (no reply after 7 days), or confirm the paperwork is signed.</li><li>Sends open leases with 30 days or fewer left, and expired leases, to the manager.</li><li>Sends renewal terms, non-renewal notices, and a tenant who is negotiating to the manager for a decision. It never suggests a rent amount.</li><li>Writes a status update for the manager, a summary line, and a CSV export.</li></ul>
+
+<h2><span>7</span>Sample input and output</h2>
+<div class="box mono">INPUT (one row)
+Unit 110 · lease ends in 25 days · owner will renew · renewal terms not sent yet
+
+THE WORKING
+1. Days left: 25, so this is the 30-day window.
+2. Owner’s decision: renew. Terms not sent.
+3. 25 is 60 or fewer, so the terms are due now.
+4. Still open with 30 days or fewer left, so it goes to the manager.
+
+OUTPUT (one decision)
+SEND RENEWAL TERMS (manager approves the terms first) + ESCALATE TO MANAGER</div>
+<p>The manager approves the terms and any rent change. The app only tells the VA what is due.</p>
+
+<h2><span>8</span>Testing performed</h2>
+<p>I wrote the expected result for each case first, then ran the case against the app’s rule function and compared it to the actual result. 19 of 19 passed. This includes boundary cases, where a number sits exactly on a threshold. The tests only cover the rules I wrote. They prove the rules work as written, not that the app is perfect.</p>
+<div class="todo">Before publishing: re-run three of these cases by hand in the app, then delete this note.</div>
+<div class="scroll"><table>
+<tr><th>#</th><th>Test case</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+<tr><td>1</td><td>150 days left, owner not decided</td><td>Not yet, nothing to do</td><td>NOT YET (owner decision due at 90 days) | Not yet</td><td class="ok">Pass</td></tr><tr><td>2</td><td>Boundary: 91 days left, owner not decided</td><td>Not yet (outside the 90-day window)</td><td>NOT YET (owner decision due at 90 days) | Not yet</td><td class="ok">Pass</td></tr><tr><td>3</td><td>Boundary: 90 days left, owner not decided</td><td>Ask the owner for a renewal decision</td><td>ASK OWNER FOR RENEWAL DECISION | 90-day window</td><td class="ok">Pass</td></tr><tr><td>4</td><td>Boundary: 61 days left, owner will renew, no terms sent</td><td>Not yet (terms due by 60 days)</td><td>NOT YET (send terms by 60 days) | 90-day window</td><td class="ok">Pass</td></tr><tr><td>5</td><td>Boundary: 60 days left, owner will renew, no terms sent</td><td>Send renewal terms, manager approves first</td><td>SEND RENEWAL TERMS (manager approves the terms first) | 60-day window</td><td class="ok">Pass</td></tr><tr><td>6</td><td>Offer sent 3 days ago, no reply</td><td>Wait for the tenant</td><td>WAIT FOR TENANT (offer sent 3 days ago) | 60-day window</td><td class="ok">Pass</td></tr><tr><td>7</td><td>Boundary: offer sent exactly 7 days ago, no reply</td><td>Still waiting (follow-up starts after 7 days)</td><td>WAIT FOR TENANT (offer sent 7 days ago) | 60-day window</td><td class="ok">Pass</td></tr><tr><td>8</td><td>Boundary: offer sent 8 days ago, no reply</td><td>Follow up with the tenant</td><td>FOLLOW UP WITH TENANT (no reply after 8 days) | 60-day window</td><td class="ok">Pass</td></tr><tr><td>9</td><td>Tenant is negotiating the terms</td><td>Send the request to the manager</td><td>TENANT IS NEGOTIATING: send the request to the manager | 60-day window</td><td class="ok">Pass</td></tr><tr><td>10</td><td>Boundary: 31 days left, still open</td><td>No escalation yet</td><td>WAIT FOR TENANT (offer sent 3 days ago) | 60-day window</td><td class="ok">Pass</td></tr><tr><td>11</td><td>Boundary: 30 days left, still open</td><td>Escalate to the manager</td><td>WAIT FOR TENANT (offer sent 3 days ago) | 30-day window | escalate</td><td class="ok">Pass</td></tr><tr><td>12</td><td>20 days left, tenant accepted, paperwork not signed</td><td>Confirm paperwork is signed, and escalate</td><td>CONFIRM PAPERWORK IS SIGNED | 30-day window | escalate</td><td class="ok">Pass</td></tr><tr><td>13</td><td>Tenant accepted and paperwork signed</td><td>Renewed, no escalation</td><td>RENEWED: update the records | 60-day window</td><td class="ok">Pass</td></tr><tr><td>14</td><td>Boundary: lease ends today, still open</td><td>Escalate, but not yet expired</td><td>FOLLOW UP WITH TENANT (no reply after 12 days) | 30-day window | escalate</td><td class="ok">Pass</td></tr><tr><td>15</td><td>Boundary: lease ended yesterday, still open</td><td>Expired, escalate now, top of the list</td><td>ESCALATE NOW: lease ended with no renewal on file | EXPIRED | escalate</td><td class="ok">Pass</td></tr><tr><td>16</td><td>Lease ended, but already renewed and signed</td><td>Renewed, not expired</td><td>RENEWED: update the records | EXPIRED</td><td class="ok">Pass</td></tr><tr><td>17</td><td>Owner will not renew, 55 days left, no notice sent</td><td>Send non-renewal notice, manager approves and checks local rules</td><td>SEND NON-RENEWAL NOTICE (manager approves it and checks local notice rules) | 60-day window</td><td class="ok">Pass</td></tr><tr><td>18</td><td>Tenant declined to renew</td><td>Move-out path for the manager, no escalation</td><td>MOVE-OUT PATH: manager plans the move-out and vacancy steps | 60-day window</td><td class="ok">Pass</td></tr><tr><td>19</td><td>Owner will not renew, notice already sent</td><td>Move-out path for the manager</td><td>MOVE-OUT PATH: manager plans the move-out and vacancy steps | 60-day window</td><td class="ok">Pass</td></tr>
+</table></div>
+
+<h2><span>9</span>Limitations</h2>
+<ul><li><b>Fixed end dates only.</b> Month-to-month tenants have no end date, so the windows do not apply to them.</li><li><b>Notice rules vary.</b> Required notice for non-renewal depends on the state and the lease. The app tells the VA to ask the manager.</li><li><b>Demo numbers.</b> The 90, 60, and 30-day windows and the 7-day reply wait are examples. Each client sets their own.</li><li><b>Not connected to AppFolio.</b> Leases are entered by hand.</li><li><b>Fictional data only.</b> I tested 11 sample leases and the test table. I cannot claim it works at 50 to 100 doors.</li><li><b>Not my decisions:</b> renewal terms, rent changes, and non-renewal notices belong to the manager and the owner.</li></ul>
+
+<h2><span>10</span>Skills demonstrated</h2>
+<div class="scroll"><table>
+<tr><th>Skill shown in the app</th><th>Where I learned it</th></tr>
+<tr><td>Tracking lease expiration dates and sending renewal reminders early</td><td>PM101, Delinquency and lease renewals</td></tr><tr><td>The 90, 60, and 30-day renewal workflow</td><td>My portfolio workflow demonstration, Lease Renewal Coordination</td></tr><tr><td>Escalating to the manager instead of deciding</td><td>PM101 and Portfolio Asset #2 escalation matrix</td></tr><tr><td>Input, validation, business logic, output, and human decision</td><td>Tiny Apps Lab 13.1, How apps work</td></tr><tr><td>Writing status updates in a proactive voice</td><td>My client communication practice</td></tr>
+</table></div>
+
+<h2><span>11</span>Business value</h2>
+<p>If a property manager used this, it <i>could</i> help them see renewal deadlines earlier. It <i>could</i> make sure the owner decision and the renewal terms are not forgotten, and give one clear status update per lease. These are possibilities. I have not measured any result with a real manager.</p>
+
+<footer>Practice project · fictional data · built by Karen Kisha with Claude</footer>
+</div>
+</body>
+</html>
