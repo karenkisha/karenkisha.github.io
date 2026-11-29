@@ -306,12 +306,12 @@
   section.tools{padding:0 0 96px;}
   .tools-head{margin-bottom:30px;}
   .marquee{
-    position:relative;overflow:visible;
+    position:relative;overflow:hidden;
     border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    padding:18px 0;margin-top:8px;
+    padding:28px 0;
+    mask-image:linear-gradient(to right, transparent, black 48px, black calc(100% - 48px), transparent);
   }
-  .marquee-track{display:flex;flex-wrap:wrap;gap:12px;width:auto;max-width:var(--max);margin:0 auto;padding:0 32px;transform:none !important;}
-  .tool-chip.open{z-index:5;}
+  .marquee-track{display:flex;gap:16px;width:max-content;will-change:transform;padding-top:52px;}
   .tool-chip{
     display:flex;align-items:center;gap:11px;
     background:var(--ivory-deep);border:1px solid var(--line);border-radius:11px;
@@ -344,11 +344,6 @@
   .tool-chip span{font-family:'Fraunces',serif;font-weight:500;font-size:14px;color:var(--charcoal);white-space:nowrap;}
   @media (max-width:640px){
     .marquee{mask-image:linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .marquee{overflow-x:auto;mask-image:none;-webkit-overflow-scrolling:touch;}
-    .marquee-track{animation:none !important;}
-    .marquee-track .dup{display:none;}
   }
 
   @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
@@ -2531,26 +2526,46 @@ Avoids: Manually re-typing dates across six tabs</div>
   }
   function buildSmoothMarquee(id, tools, label){
     const track = document.getElementById(id);
-    const marquee = track.closest('.marquee');
     track.setAttribute('role','list');
     track.setAttribute('aria-label', label);
     const live = tools.map(chip).join('');
-    track.innerHTML = live;
+    const n = tools.length;
+    const SPEED = 0.45; // px per frame, constant, never stops
+    let x = 0, period = 0, openChip = null;
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let x = 0, half = 0, target = 0.35, current = reduceMotion ? 0 : 0.35, openChip = null;
+    function build(){
+      track.innerHTML = live;
+      const base = track.scrollWidth || 1;
+      const copies = Math.max(3, Math.ceil((Math.max(window.innerWidth, 1920) * 1.5) / base) + 1);
+      track.innerHTML = live.repeat(copies);
+      const kids = track.children;
+      period = kids[n].offsetLeft - kids[0].offsetLeft; // exact width of one full set
+      openChip = null;
+      bindChips();
+    }
 
-
-    
-    track.querySelectorAll('.tool-chip').forEach(el=>{
-      el.addEventListener('click', ()=>{
-        const willOpen = el !== openChip;
-        if(openChip){ openChip.classList.remove('open'); openChip.setAttribute('aria-expanded','false'); }
-        if(willOpen){
-          el.classList.add('open'); el.setAttribute('aria-expanded','true'); openChip = el;
-        } else { openChip = null; }
+    function bindChips(){
+      track.querySelectorAll('.tool-chip').forEach(el=>{
+        el.addEventListener('click', ()=>{
+          const willOpen = el !== openChip;
+          if(openChip){ openChip.classList.remove('open'); openChip.setAttribute('aria-expanded','false'); }
+          if(willOpen){ el.classList.add('open'); el.setAttribute('aria-expanded','true'); openChip = el; }
+          else { openChip = null; }
+        });
       });
-    });
+    }
+
+    build();
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(build); }
+    window.addEventListener('resize', build);
+
+    function frame(){
+      x -= SPEED;
+      if(period > 0 && x <= -period) x += period;
+      track.style.transform = 'translateX(' + x + 'px)';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
   buildSmoothMarquee('marqueeTrackA', pmTools, 'PM systems I have practiced in');
   buildSmoothMarquee('marqueeTrackB', productivityTools, 'Productivity and communication tools');
