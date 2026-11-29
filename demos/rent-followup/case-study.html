@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study: Rent Monitoring and Overdue Follow-Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F2EA;--card:#EFE9DC;--ink:#2B2A26;--mute:#514E46;--line:#DCD3C0;--green:#5F6B4B;--red:#9C5A41;--blue:#514E46}
+@media (prefers-color-scheme:dark){:root{--bg:#22211E;--card:#2B2A26;--ink:#F6F2EA;--mute:#C9C3B4;--line:#423F38;--green:#A3B07F;--red:#D98E70;--blue:#D9D2C2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:22px 16px 48px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h1{font-size:30px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:22px;line-height:1.3;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h2 span{font:400 13px 'IBM Plex Mono',ui-monospace,monospace;color:var(--mute);margin-right:8px}
+.prov{font:500 14px 'IBM Plex Mono',ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sub{color:var(--mute);margin:0 0 12px}
+.label{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:400 13.5px 'IBM Plex Mono',ui-monospace,monospace;color:var(--mute);margin:12px 0}
+.quote{border-left:4px solid var(--red);padding:4px 14px;font-style:italic;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.box.mono{font:400 14px 'IBM Plex Mono',ui-monospace,monospace;white-space:pre-line}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-family:'IBM Plex Mono',ui-monospace,monospace}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+figure{margin:14px 0}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:14px;color:var(--mute);margin-top:4px}
+.todo{border:2px dashed var(--red);border-radius:10px;padding:14px;font:400 13.5px 'IBM Plex Mono',ui-monospace,monospace;color:var(--red)}
+a{color:var(--red)}
+footer{margin-top:32px;color:var(--mute);font:400 14px 'IBM Plex Mono',ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="prov">Practice project · fictional data · built by Karen Kisha with Claude</div>
+<div class="label"><i>Portfolio Demonstration: Simulated Maple Grove Apartments scenario. Created for training and process demonstration; no paid client history or results observed.</i></div>
+
+<h2 style="border-top:none;margin-top:12px"><span>1</span>Project title</h2>
+<h1>Rent Monitoring and Overdue Follow-Up</h1>
+<p class="sub">Follows the Day 1, 3, 7, and 15 follow-up rhythm for late rent and sends payment decisions to the manager, for an independent property manager on AppFolio.</p>
+
+<h2><span>2</span>Business context</h2>
+<p>This is a fictional scenario. The business is a small independent property management company with about 75 doors on AppFolio. The property is Maple Grove Apartments in Sacramento, CA. Rent is paid through the portal, and late-rent follow-up is done by hand from memory.</p>
+
+<h2><span>3</span>Problem statement</h2>
+<div class="quote">“Some tenants are a week late before I notice. Then I can’t remember who I already reminded, and I don’t want to send the same message twice.”</div>
+<p>Fictional manager, written for this demonstration. The problem is slow, inconsistent follow-up on late rent. Timely follow-up protects the owner’s cash flow, but each step is easy to forget.</p>
+
+<h2><span>4</span>Proposed solution</h2>
+<p>The app counts days late after the lease’s grace period and shows the one step due: log the flag, send a reminder, check in, or escalate. It sends payment talk and anything at Day 15 or later to the manager, and it never calculates fees, agrees a payment plan, or sends a notice.</p>
+
+<h2><span>5</span>Live demo and screenshots</h2>
+<p><a href="index.html">Open the working demo</a>. Click Load sample data to see the examples. <b>Live link:</b> [add your Netlify link here, tested in a private window]</p>
+<figure><img src="screenshots/01-escalate-day-15.png" alt="Unit 116 escalated at Day 15" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="todo" style="display:none">Add screenshot: screenshots/01-escalate-day-15.png<br>Load sample data. Capture the Unit 116 card with DO NOW: ESCALATE TO THE MANAGER.</div><figcaption>Decision 1: Unit 116 is 15 days late, so the next step is to escalate to the manager.</figcaption></figure><figure><img src="screenshots/02-route-to-manager.png" alt="Unit 118 routed to the manager" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="todo" style="display:none">Add screenshot: screenshots/02-route-to-manager.png<br>Capture the Unit 118 card with ROUTE TO MANAGER.</div><figcaption>Decision 2: the tenant asked about a payment plan, so the app routes it to the manager.</figcaption></figure><figure><img src="screenshots/03-bank-details-flag.png" alt="Unit 103 bank details flagged" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="todo" style="display:none">Add screenshot: screenshots/03-bank-details-flag.png<br>Capture the Unit 103 card with REMOVE BANK DETAILS.</div><figcaption>Decision 3: a note contains a bank account number, so the app tells the VA to remove it.</figcaption></figure>
+
+<h2><span>6</span>Main functionality</h2>
+<ul><li>Counts days late from the due date plus the lease’s grace period. Day 1 is the first day after that.</li><li>Shows the next step from the PM101 rhythm: Day 1 flag, Day 3 reminder, Day 7 check-in, Day 15 escalate. It catches up on any step that was missed.</li><li>Sends payment-plan, extension, and late-fee talk to the manager, and records the manager’s decision.</li><li>Flags a missing lease reference, and flags bank or card details in a note so they can be removed.</li><li>Writes a status update for the manager, a summary line with the total unpaid, and a CSV export.</li></ul>
+
+<h2><span>7</span>Sample input and output</h2>
+<div class="box mono">INPUT (one row)
+Unit 110 · $1,850 · due 12 days ago · 5-day grace period · late flag logged, nothing else
+
+THE WORKING
+1. Days late: 12 minus 5 grace days = 7.
+2. Steps due by Day 7: the flag (Day 1), the reminder (Day 3), and the check-in (Day 7).
+3. The flag is logged. The reminder is not.
+
+OUTPUT (one decision)
+DO NOW: SEND A POLITE REMINDER (Day 3 to 5). The check-in comes after it.</div>
+<p>The manager decides late fees, payment plans, and notices. The app only tracks the steps.</p>
+
+<h2><span>8</span>Testing performed</h2>
+<p>I wrote the expected result for each case first, then ran the case against the app’s rule function and compared it to the actual result. 21 of 21 passed. This includes boundary cases, where a number sits exactly on a threshold. The tests only cover the rules I wrote. They prove the rules work as written, not that the app is perfect.</p>
+<div class="todo">Before publishing: re-run three of these cases by hand in the app, then delete this note.</div>
+<div class="scroll"><table>
+<tr><th>#</th><th>Test case</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+<tr><td>1</td><td>Rent is due in 3 days</td><td>Not due yet</td><td>NOT DUE YET (due in 3 days)</td><td class="ok">Pass</td></tr><tr><td>2</td><td>Due 3 days ago, 5-day grace period</td><td>In grace period, not late</td><td>IN GRACE PERIOD (2 days left)</td><td class="ok">Pass</td></tr><tr><td>3</td><td>Boundary: last day of the grace period</td><td>Not late yet, flag starts tomorrow</td><td>LAST DAY OF GRACE PERIOD (late flag starts tomorrow)</td><td class="ok">Pass</td></tr><tr><td>4</td><td>Boundary: Day 1 late, nothing logged</td><td>Log the late flag</td><td>DO NOW: LOG THE LATE FLAG (Day 1)</td><td class="ok">Pass</td></tr><tr><td>5</td><td>Day 2 late, flag logged</td><td>Wait 1 day, then the reminder</td><td>WAIT 1 day, then send a polite reminder (day 3 to 5)</td><td class="ok">Pass</td></tr><tr><td>6</td><td>Boundary: Day 3 late, flag logged</td><td>Send a polite reminder</td><td>DO NOW: SEND A POLITE REMINDER (Day 3 to 5)</td><td class="ok">Pass</td></tr><tr><td>7</td><td>Day 6 late, flag and reminder logged</td><td>Wait 1 day, then the check-in</td><td>WAIT 1 day, then check in with the tenant (day 7 to 10)</td><td class="ok">Pass</td></tr><tr><td>8</td><td>Boundary: Day 7 late, flag and reminder logged</td><td>Check in with the tenant</td><td>DO NOW: CHECK IN WITH THE TENANT (Day 7 to 10)</td><td class="ok">Pass</td></tr><tr><td>9</td><td>Day 14 late, flag, reminder, check-in logged</td><td>Wait 1 day, then escalate</td><td>WAIT 1 day, then escalate to the manager (day 15+)</td><td class="ok">Pass</td></tr><tr><td>10</td><td>Boundary: Day 15 late, earlier steps logged</td><td>Escalate to the manager, top of the list</td><td>DO NOW: ESCALATE TO THE MANAGER (Day 15+)</td><td class="ok">Pass</td></tr><tr><td>11</td><td>Day 4 late, no flag was ever logged</td><td>Catch up: log the late flag first</td><td>DO NOW: LOG THE LATE FLAG (Day 1)</td><td class="ok">Pass</td></tr><tr><td>12</td><td>Due 10 days ago with a 5-day grace period</td><td>Counts 5 days late, so the reminder, not the check-in</td><td>DO NOW: SEND A POLITE REMINDER (Day 3 to 5)</td><td class="ok">Pass</td></tr><tr><td>13</td><td>Escalated, manager has not decided</td><td>Waiting on the manager’s decision</td><td>WAITING ON THE MANAGER’S DECISION</td><td class="ok">Pass</td></tr><tr><td>14</td><td>Escalated, manager chose a payment plan</td><td>Track each payment</td><td>MANAGER CHOSE A PAYMENT PLAN: track each payment</td><td class="ok">Pass</td></tr><tr><td>15</td><td>Escalated, manager is handling a legal notice</td><td>Keep records only</td><td>MANAGER IS HANDLING THE LEGAL NOTICE: keep records only</td><td class="ok">Pass</td></tr><tr><td>16</td><td>Rent paid in full</td><td>No action needed, bottom of the list</td><td>PAID: no action needed</td><td class="ok">Pass</td></tr><tr><td>17</td><td>Tenant note: “Can we do a payment plan?”</td><td>Route to the manager</td><td>DO NOW: SEND A POLITE REMINDER (Day 3 to 5) | route to manager</td><td class="ok">Pass</td></tr><tr><td>18</td><td>Tenant note: “I can’t pay this month”</td><td>Route to the manager</td><td>DO NOW: SEND A POLITE REMINDER (Day 3 to 5) | route to manager</td><td class="ok">Pass</td></tr><tr><td>19</td><td>Tenant note: “I will pay on Friday”</td><td>No flag, normal follow-up</td><td>DO NOW: SEND A POLITE REMINDER (Day 3 to 5)</td><td class="ok">Pass</td></tr><tr><td>20</td><td>Lease reference is blank</td><td>Add lease reference flag</td><td>DO NOW: LOG THE LATE FLAG (Day 1) | add lease reference</td><td class="ok">Pass</td></tr><tr><td>21</td><td>Note contains “bank account number”</td><td>Remove bank details flag</td><td>DO NOW: LOG THE LATE FLAG (Day 1) | remove bank details</td><td class="ok">Pass</td></tr>
+</table></div>
+
+<h2><span>9</span>Limitations</h2>
+<ul><li><b>Full payments only.</b> The app does not track partial payments.</li><li><b>No fees.</b> It never calculates a late fee. Fees, payment plans, and legal notices are the manager’s decision and depend on the lease and the state.</li><li><b>Demo numbers.</b> The Day 1, 3, 7, and 15 steps come from my PM101 notes. Each client’s lease and policy can differ.</li><li><b>Not connected to AppFolio.</b> Accounts are entered by hand, and no real payment data is used.</li><li><b>Fictional data only.</b> I tested 11 sample accounts and the test table. I cannot claim it works at 50 to 100 doors.</li><li><b>Bank details are never stored.</b> The app flags them in a note, but a person still has to remove them.</li></ul>
+
+<h2><span>10</span>Skills demonstrated</h2>
+<div class="scroll"><table>
+<tr><th>Skill shown in the app</th><th>Where I learned it</th></tr>
+<tr><td>The late-rent follow-up rhythm: Day 1, 3 to 5, 7 to 10, and 15+</td><td>PM101, Delinquency and lease renewals</td></tr><tr><td>Tying escalation to the lease’s late payment clause</td><td>Portfolio Asset #5, Rent/Delinquency Follow-Up System</td></tr><tr><td>Escalating to the manager instead of deciding</td><td>PM101 and Portfolio Asset #5 escalation steps</td></tr><tr><td>Input, validation, business logic, output, and human decision</td><td>Tiny Apps Lab 13.1, How apps work</td></tr><tr><td>Writing status updates in a proactive voice</td><td>My client communication practice</td></tr>
+</table></div>
+
+<h2><span>11</span>Business value</h2>
+<p>If a property manager used this, it <i>could</i> help them follow up on late rent earlier and more consistently. It <i>could</i> make sure each step is logged once, and give one clear status update per account. These are possibilities. I have not measured any result with a real manager.</p>
+
+<footer>Practice project · fictional data · built by Karen Kisha with Claude</footer>
+</div>
+</body>
+</html>
