@@ -586,13 +586,8 @@ section.demos{padding:20px 0 96px;}
     <h2 style="font-size:22px;margin-top:10px;">Hands-on AppFolio practice, plus the everyday tools I run my own work on.</h2>
     <p style="font-size:14px;color:var(--charcoal-soft);margin-top:8px;max-width:56ch;">AppFolio is the system I practiced on. The rest are the everyday tools I use to keep work organized. <span style="color:var(--taupe);">Tap a tool to see how it fits in.</span></p>
   </div>
-  <p class="wrap" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--taupe);margin:24px 0 4px;">PM Systems</p>
-  <div class="marquee">
+  <div class="marquee" style="margin-top:24px;">
     <div class="marquee-track" id="marqueeTrackA"></div>
-  </div>
-  <p class="wrap" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--taupe);margin:24px 0 4px;">Productivity &amp; Communication</p>
-  <div class="marquee">
-    <div class="marquee-track" id="marqueeTrackB"></div>
   </div>
 </section>
 
@@ -2567,8 +2562,7 @@ Avoids: Manually re-typing dates across six tabs</div>
     }
     requestAnimationFrame(frame);
   }
-  buildSmoothMarquee('marqueeTrackA', pmTools, 'PM systems I have practiced in');
-  buildSmoothMarquee('marqueeTrackB', productivityTools, 'Productivity and communication tools');
+  buildSmoothMarquee('marqueeTrackA', pmTools.concat(productivityTools), 'Tools I use');
 
   // Full-documentation expand/collapse
   document.querySelectorAll('.doc-toggle').forEach(btn=>{
