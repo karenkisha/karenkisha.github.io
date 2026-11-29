@@ -306,12 +306,12 @@
   section.tools{padding:0 0 96px;}
   .tools-head{margin-bottom:30px;}
   .marquee{
-    position:relative;overflow:hidden;
+    position:relative;overflow:visible;
     border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    padding:28px 0;
-    mask-image:linear-gradient(to right, transparent, black 48px, black calc(100% - 48px), transparent);
+    padding:18px 0;margin-top:8px;
   }
-  .marquee-track{display:flex;gap:16px;width:max-content;will-change:transform;padding-top:52px;}
+  .marquee-track{display:flex;flex-wrap:wrap;gap:12px;width:auto;max-width:var(--max);margin:0 auto;padding:0 32px;transform:none !important;}
+  .tool-chip.open{z-index:5;}
   .tool-chip{
     display:flex;align-items:center;gap:11px;
     background:var(--ivory-deep);border:1px solid var(--line);border-radius:11px;
@@ -2535,14 +2535,11 @@ Avoids: Manually re-typing dates across six tabs</div>
     track.setAttribute('role','list');
     track.setAttribute('aria-label', label);
     const live = tools.map(chip).join('');
-    track.innerHTML = live + live; // exact duplicate for seamless loop
+    track.innerHTML = live;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let x = 0, half = 0, target = 0.35, current = reduceMotion ? 0 : 0.35, openChip = null;
 
-    function measure(){ half = track.scrollWidth / 2; }
-    measure();
-    window.addEventListener('resize', measure);
 
     
     track.querySelectorAll('.tool-chip').forEach(el=>{
@@ -2554,18 +2551,6 @@ Avoids: Manually re-typing dates across six tabs</div>
         } else { openChip = null; }
       });
     });
-
-    function frame(){
-      target = reduceMotion ? 0 : 0.35;
-      current += (target - current) * 0.06; // smooth ease toward target speed
-      if(Math.abs(current) > 0.002){
-        x -= current;
-        if(x <= -half) x += half;
-        track.style.transform = `translateX(${x}px)`;
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
   }
   buildSmoothMarquee('marqueeTrackA', pmTools, 'PM systems I have practiced in');
   buildSmoothMarquee('marqueeTrackB', productivityTools, 'Productivity and communication tools');
