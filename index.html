@@ -493,8 +493,12 @@ section.demos{padding:20px 0 96px;}
 .demos-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
 .demo-card{background:var(--ivory-deep);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;}
 .demo-card.flagship{border-color:var(--sage-deep);box-shadow:0 0 0 1px var(--sage-deep);}
-.demo-shot{aspect-ratio:16/10;background:var(--beige);display:flex;align-items:center;justify-content:center;color:var(--charcoal-soft);font-size:13px;text-align:center;padding:12px;}
-.demo-shot img{width:100%;height:100%;object-fit:cover;}
+.demo-shot{background:var(--beige);padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:210px;}
+.demo-shot .pv-title{font-family:'Fraunces',serif;font-weight:500;font-size:18px;line-height:1.3;color:var(--charcoal);}
+.demo-shot .pv-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.demo-shot .pv-tag{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:11px;line-height:1.4;color:var(--charcoal);border:1px solid var(--charcoal-soft);border-radius:6px;padding:4px 8px;background:var(--ivory);}
+.demo-shot .pv-note{font-size:13px;font-style:italic;color:var(--charcoal-soft);margin:0;}
+.demo-shot .pv-cap{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--charcoal-soft);margin-top:4px;}
 .demo-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1;}
 .demo-body h3{font-size:21px;line-height:1.25;}
 .demo-body p{margin:0;font-size:15px;color:var(--charcoal-soft);}
@@ -2236,7 +2240,10 @@ Avoids: Manually re-typing dates across six tabs</div>
 
       <article class="demo-card flagship reveal">
         <div class="demo-shot">
-          <img src="demos/maintenance-checker/screenshots/01-repeat-flag.png" alt="Unit 104 request flagged as a repeat" onerror="this.replaceWith(document.createTextNode('Add screenshot: 01-repeat-flag.png'))">
+          <div class="pv-title">Unit 104 · Plumbing / leak</div>
+          <div class="pv-tags"><span class="pv-tag">DISPATCH + REQUEST ROOT-CAUSE INSPECTION (within cap)</span><span class="pv-tag">REPEAT: 3 reports in 60 days</span></div>
+          <p class="pv-note">“Kitchen sink is leaking again.”</p>
+          <div class="pv-cap">Decision preview · simulated data</div>
         </div>
         <div class="demo-body">
           <h3>Maintenance Repeat-Issue Checker</h3>
@@ -2252,7 +2259,10 @@ Avoids: Manually re-typing dates across six tabs</div>
 
       <article class="demo-card reveal">
         <div class="demo-shot">
-          <img src="demos/rent-followup/screenshots/01-escalate-day-15.png" alt="Unit 116 escalated at Day 15" onerror="this.replaceWith(document.createTextNode('Add screenshot: 01-escalate-day-15.png'))">
+          <div class="pv-title">Unit 116 · 15 days late</div>
+          <div class="pv-tags"><span class="pv-tag">DO NOW: ESCALATE TO THE MANAGER (Day 15+)</span></div>
+          <p class="pv-note">Payment talk goes to the manager.</p>
+          <div class="pv-cap">Decision preview · simulated data</div>
         </div>
         <div class="demo-body">
           <h3>Rent Follow-Up Tracker</h3>
@@ -2268,7 +2278,10 @@ Avoids: Manually re-typing dates across six tabs</div>
 
       <article class="demo-card reveal">
         <div class="demo-shot">
-          <img src="demos/lease-renewal/screenshots/01-escalate-30-days.png" alt="Unit 104 escalated with 8 days left" onerror="this.replaceWith(document.createTextNode('Add screenshot: 01-escalate-30-days.png'))">
+          <div class="pv-title">Unit 104 · 8 days left</div>
+          <div class="pv-tags"><span class="pv-tag">ESCALATE TO MANAGER</span><span class="pv-tag">30-day window</span></div>
+          <p class="pv-note">No tenant reply. Lease terms and rent stay with the manager.</p>
+          <div class="pv-cap">Decision preview · simulated data</div>
         </div>
         <div class="demo-body">
           <h3>Lease Renewal Window Tracker</h3>
