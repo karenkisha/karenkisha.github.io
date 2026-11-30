@@ -502,8 +502,6 @@ section.demos{padding:20px 0 96px;}
 .demo-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px;}
 .demo-btns .btn{padding:11px 18px;font-size:14px;}
 .demos-foot{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--charcoal-soft);margin-top:22px;}
-.card-notes ol{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--charcoal-soft);}
-  .card-notes .card-tool{margin:4px 0 0;font-size:13.5px;color:var(--charcoal-soft);}
 </style>
 </head>
 <body>
@@ -521,10 +519,11 @@ section.demos{padding:20px 0 96px;}
       <li><a href="#how">How I Work</a></li>
       <li><a href="#proof">Portfolio</a></li>
       <li><a href="#demos">Demos</a></li>
+      <li><a href="#workflows">Workflows</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="nav-cta" href="#pilot">Let's talk about your workflow</a>
+    <a class="nav-cta" href="#discovery">Let's talk about your workflow</a>
   </div>
 </nav>
 
@@ -536,7 +535,7 @@ section.demos{padding:20px 0 96px;}
       <p class="hero-sub">I take on tenant communication, maintenance triage, and leasing follow-through for independent US property managers with 50 to 100 doors, designed so your deadlines don't depend on memory. Built in AppFolio with simple AI-assisted tracking.</p>
       <p class="credibility-line">Hotel In-Charge turned Property Management VA. 5+ years in hotel operations, accounting support experience, and hands-on AppFolio practice, backed by 4 documented practice projects.</p>
       <div class="cta-row">
-        <a class="btn solid" href="#pilot">Let's talk about your workflow</a>
+        <a class="btn solid" href="#discovery">Let's talk about your workflow</a>
         <a class="btn line" href="#proof">See my case studies</a>
       </div>
     </div>
@@ -587,8 +586,13 @@ section.demos{padding:20px 0 96px;}
     <h2 style="font-size:22px;margin-top:10px;">Hands-on AppFolio practice, plus the everyday tools I run my own work on.</h2>
     <p style="font-size:14px;color:var(--charcoal-soft);margin-top:8px;max-width:56ch;">AppFolio is the system I practiced on. The rest are the everyday tools I use to keep work organized. <span style="color:var(--taupe);">Tap a tool to see how it fits in.</span></p>
   </div>
-  <div class="marquee" style="margin-top:24px;">
+  <p class="wrap" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--taupe);margin:24px 0 4px;">PM Systems</p>
+  <div class="marquee">
     <div class="marquee-track" id="marqueeTrackA"></div>
+  </div>
+  <p class="wrap" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--taupe);margin:24px 0 4px;">Productivity &amp; Communication</p>
+  <div class="marquee">
+    <div class="marquee-track" id="marqueeTrackB"></div>
   </div>
 </section>
 
@@ -598,6 +602,38 @@ section.demos{padding:20px 0 96px;}
       <span class="eyebrow">How I Work</span>
       <h2>I don't wait for the problem to become an emergency.</h2>
       <p>You give me the context. I keep work moving, flag what needs your decision, and update you before you have to ask.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card reveal">
+        <div class="keytag"><div class="fob"><b>U</b></div></div>
+        <h3>Understand</h3>
+        <p>Learn your workflow, priorities, expectations, and boundaries.</p>
+      </div>
+      <div class="how-card reveal">
+        <div class="keytag sage"><div class="fob"><b>A</b></div></div>
+        <h3>Anticipate</h3>
+        <p>Look ahead and notice what may need attention next, before it's an emergency.</p>
+      </div>
+      <div class="how-card reveal">
+        <div class="keytag"><div class="fob"><b>A</b></div></div>
+        <h3>Act</h3>
+        <p>Handle appropriate tasks within scope, nothing outside it without asking.</p>
+      </div>
+      <div class="how-card reveal">
+        <div class="keytag clay"><div class="fob"><b>C</b></div></div>
+        <h3>Communicate</h3>
+        <p>Clear updates before you have to ask: what happened, what's next, what I need from you.</p>
+      </div>
+      <div class="how-card reveal">
+        <div class="keytag"><div class="fob"><b>M</b></div></div>
+        <h3>Manage Up</h3>
+        <p>Summarize what matters, recommend next steps when appropriate, make decisions easier.</p>
+      </div>
+      <div class="how-card reveal">
+        <div class="keytag sage"><div class="fob"><b>F</b></div></div>
+        <h3>Follow Through</h3>
+        <p>Keep open loops moving until completion, escalation, or a clear next action.</p>
+      </div>
     </div>
     <div class="pain-panel reveal" style="margin-top:40px;">
       <h2>What this looks like in practice (simulated example).</h2>
@@ -625,7 +661,7 @@ section.demos{padding:20px 0 96px;}
     <div class="case-list">
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Sample 1: Rental Application Screening Brief: Income-to-Rent Check and Decision Notices</h3>
+          <h3>Rental Application Screening Brief: Income-to-Rent Check and Decision Notices</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (AppFolio practice property, 7 units set up). Created for training and process demonstration; no paid client history or results observed.</p>
@@ -646,14 +682,6 @@ section.demos{padding:20px 0 96px;}
 | DRAFTS PREPARED:  [x] Applicant notice  [x] PM summary  [x] Owner update           |
 | DECISION OWNER:   Property manager (VA verifies the math, drafts notices)          |
 +------------------------------------------------------------------------------------+</pre>
-        <div class="card-notes">
-          <b>Tool</b>
-          <p class="card-tool">AppFolio practice site (simulated Maple Grove Apartments scenario)</p>
-        </div>
-        <div class="card-notes">
-          <b>Process</b>
-          <ol><li>Check the property manager's written screening criteria.</li><li>Verify the applicant's income and screening data on file.</li><li>Calculate income against rent: $4,800 ÷ $2,195 = 2.19x, against a 2.50x minimum.</li><li>Draft the applicant, property manager, and owner notices. The property manager decides.</li></ol>
-        </div>
         <div class="card-notes">
           <b>Decision notes</b>
           <ul>
@@ -1058,7 +1086,7 @@ Next: Notify applicant · continue leasing activity</div>
 
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Sample 2: Recurring Leak Triage Log: 60-Day History Review and Root-Cause Dispatch</h3>
+          <h3>Recurring Leak Triage Log: 60-Day History Review and Root-Cause Dispatch</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (AppFolio practice property, 7 units set up). Created for training and process demonstration; no paid client history or results observed.</p>
@@ -1080,14 +1108,6 @@ Next: Notify applicant · continue leasing activity</div>
 +------------------------------------------------------------------------------------+
 | UPDATES LOGGED:  [x] Tenant  [x] Owner summary  [x] Internal note                  |
 +------------------------------------------------------------------------------------+</pre>
-        <div class="card-notes">
-          <b>Tool</b>
-          <p class="card-tool">AppFolio practice site (simulated Maple Grove Apartments scenario)</p>
-        </div>
-        <div class="card-notes">
-          <b>Process</b>
-          <ol><li>Log the request and categorize it.</li><li>Review the unit's 60-day ticket history and flag a repeat at 2 or more reports.</li><li>Dispatch the vendor with a root-cause inspection scope and a 4-hour response target.</li><li>Keep the ticket open until the tenant confirms the fix, then log tenant, owner, and internal updates.</li></ol>
-        </div>
         <div class="card-notes">
           <b>Decision notes</b>
           <ul>
@@ -1460,7 +1480,7 @@ Contact: Property Management Office</div>
 
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Sample 3: Repair-vs-Replace Decision Brief: AC Quotes, Warranty, and Cost Comparison</h3>
+          <h3>Repair-vs-Replace Decision Brief: AC Quotes, Warranty, and Cost Comparison</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (AppFolio practice property, 7 units set up). Created for training and process demonstration; no paid client history or results observed.</p>
@@ -1482,14 +1502,6 @@ Contact: Property Management Office</div>
 | Spending cap rule: any option above the PM's cap needs PM approval                 |
 | Decision owner:    Property manager approves.                                      |
 +------------------------------------------------------------------------------------+</pre>
-        <div class="card-notes">
-          <b>Tool</b>
-          <p class="card-tool">Written decision brief (simulated figures, no live system)</p>
-        </div>
-        <div class="card-notes">
-          <b>Process</b>
-          <ol><li>Check warranty coverage before any repair spend.</li><li>Set the repair quote beside the two replacement options.</li><li>Calculate the cost gap between each option.</li><li>Write the recommendation and send it to the property manager for approval.</li></ol>
-        </div>
         <div class="card-notes">
           <b>Decision notes</b>
           <ul>
@@ -1700,7 +1712,7 @@ Contact: Property Management Office</div>
               <div class="deck-slide" data-slide-index="6">
                 <div class="deck-eyebrow">06 · Decision Evidence</div>
                 <h4 class="deck-title">The numbers behind the recommendation, and the full brief</h4>
-                <p class="deck-lede">No AppFolio screenshots for this one, it's a documentation exercise, so the evidence is the reasoning itself: the comparison below, and the full written brief.</p>
+                <p class="deck-lede">This one is a documentation exercise, so there are no AppFolio screenshots. The evidence is the reasoning itself: two summary graphics I made, the comparison table, and the full written brief. Tap any image to zoom in.</p>
                 <div class="deck-card" style="padding:0;overflow:hidden;">
                   <table class="deck-table" style="padding:20px 22px;">
                     <thead><tr><th style="padding-left:22px;">Option</th><th>Simulated cost</th><th>Main advantage</th><th style="padding-right:22px;">Main trade-off</th></tr></thead>
@@ -1710,6 +1722,18 @@ Contact: Property Management Office</div>
                       <tr><td style="padding-left:22px;text-transform:none;width:auto;">Inverter Split</td><td>$1,600</td><td>Potential long-term efficiency and reliability benefits</td><td style="padding-right:22px;">$400 more than standard replacement</td></tr>
                     </tbody>
                   </table>
+                </div>
+                <div class="deck-evidence" style="margin-top:22px;">
+                  <div class="shot">
+                    <div class="frame"><img src="images/proof-ac-comparison.png" alt="Summary graphic made by me comparing the repair, standard split, and inverter split options for Unit 104 with simulated costs"></div>
+                    <span class="lbl">Repair vs Replace Comparison</span>
+                    <p class="proves"><b>What this shows:</b> Three options on one page, with cost gaps and the rule for choosing between them. Simulated figures.</p>
+                  </div>
+                  <div class="shot">
+                    <div class="frame"><img src="images/proof-ac-approval-checklist.png" alt="Summary graphic made by me listing ten items confirmed before the manager approves the AC spend"></div>
+                    <span class="lbl">Pre-Approval Checklist</span>
+                    <p class="proves"><b>What this shows:</b> What I verify before the manager signs off, and where my role ends and theirs begins.</p>
+                  </div>
                 </div>
                 <button class="doc-toggle" type="button" aria-expanded="false" style="margin-top:22px;">
                   <span class="dot"></span><span class="label">View full documentation</span><span class="chevron">▾</span>
@@ -1867,7 +1891,7 @@ Access: Coordinate with property management office</div>
 
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Sample 4: Portfolio Operations Dashboard: Daily Priority Actions Across 20 Units</h3>
+          <h3>Portfolio Operations Dashboard: Daily Priority Actions Across 20 Units</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (20-unit Excel workbook). Created for training and process demonstration; no paid client history or results observed.</p>
@@ -1888,14 +1912,6 @@ Access: Coordinate with property management office</div>
 | 8 TABS: Dashboard | Property Overview | Maintenance | Leasing |                    |
 |         Renewals | Vendors | Action Items | Settings                               |
 +------------------------------------------------------------------------------------+</pre>
-        <div class="card-notes">
-          <b>Tool</b>
-          <p class="card-tool">Excel workbook, 8 tabs (simulated 20-unit portfolio)</p>
-        </div>
-        <div class="card-notes">
-          <b>Process</b>
-          <ol><li>Set one reporting date that every date formula reads.</li><li>Update the Maintenance, Leasing, Renewal, and Vendor trackers.</li><li>Rank the Action Items by priority, then due date.</li><li>Check each Dashboard figure against its source tracker row.</li></ol>
-        </div>
         <div class="card-notes">
           <b>Decision notes</b>
           <ul>
@@ -2291,6 +2307,25 @@ Avoids: Manually re-typing dates across six tabs</div>
   </div>
 </section>
 
+<section class="how" id="workflows">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="eyebrow">Workflow Demonstrations</span>
+      <h2>How I'd approach the recurring work</h2>
+      <p>Two recurring workflows I'd set up first. Process demonstrations, not client results.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card reveal">
+        <h3>Lease Renewal Coordination</h3>
+        <p><b>90 days out:</b> flag expiry, confirm owner's renewal decision.<br><b>60 days out:</b> notify tenant, send renewal terms or non-renewal notice.<br><b>30 days out:</b> confirm paperwork signed, update the system, escalate anything unresolved.</p>
+      </div>
+      <div class="how-card reveal">
+        <h3>Weekly Property Manager Report</h3>
+        <p><b>Occupancy &amp; vacancies:</b> what's filled, what's open, what's marketing.<br><b>Open maintenance:</b> by priority, with vendor and status.<br><b>Renewals &amp; vendor follow-ups:</b> what needs a decision this week, surfaced first, not buried at the bottom.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="about" id="about">
   <div class="wrap about-grid">
@@ -2328,7 +2363,40 @@ Avoids: Manually re-typing dates across six tabs</div>
 
 <section class="how">
   <div class="wrap">
-    <div style="max-width:680px;" id="faq">
+    <div class="sect-head reveal">
+      <span class="eyebrow">Working Together</span>
+      <h2>You shouldn't have to teach me the same thing twice.</h2>
+      <p>You show me your process once. I document it, follow it, and take ownership within scope, so you repeat yourself less over time.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card reveal">
+        <div class="keytag"><div class="fob"><b>1</b></div></div>
+        <h3>You Show Me Once</h3>
+        <p>Your workflow, expectations, tools, SOPs, and approval boundaries.</p>
+      </div>
+      <div class="how-card reveal">
+        <div class="keytag sage"><div class="fob"><b>2</b></div></div>
+        <h3>I Learn &amp; Document</h3>
+        <p>I take notes, organize the information, and clarify what I don't understand.</p>
+      </div>
+      <div class="how-card reveal">
+        <div class="keytag"><div class="fob"><b>3</b></div></div>
+        <h3>I Practice</h3>
+        <p>I follow the agreed process, and ask when something genuinely needs your judgment.</p>
+      </div>
+      <div class="how-card reveal">
+        <div class="keytag clay"><div class="fob"><b>4</b></div></div>
+        <h3>I Take Ownership</h3>
+        <p>I handle recurring responsibilities within scope, track progress, and follow through.</p>
+      </div>
+      <div class="how-card reveal">
+        <div class="keytag"><div class="fob"><b>5</b></div></div>
+        <h3>I Escalate</h3>
+        <p>I know the difference between what I can handle and what needs your decision.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:44px;padding-top:36px;border-top:1px solid var(--line);max-width:680px;" id="faq">
       <span class="eyebrow">FAQ</span>
       <h3 style="font-size:18px;margin:12px 0 12px;">"Do you have professional property management experience?"</h3>
       <p style="font-size:14px;color:var(--charcoal-soft);line-height:1.7;margin:0;">Not in a paid property management role yet. What I bring is 5+ years in hotel operations, including my role as Hotel In-Charge: guest communication, issue resolution, 24/7 shift coverage, and accurate records, plus hands-on AppFolio training. My four case studies are simulations that show how I work. They are not client results.</p>
@@ -2352,14 +2420,28 @@ Avoids: Manually re-typing dates across six tabs</div>
       <p style="font-size:14px;color:var(--charcoal-soft);line-height:1.7;margin:0;">We agree on one workflow area and a defined scope, for up to 8 units over 2 weeks. I check in with clear status updates, document what I do, and flag anything outside scope rather than guess. If I make a mistake, I tell you right away, what I've done to fix it, and what I recommend next. At the end, we look at what worked and whether to continue.</p>
     </div>
 
-    <div style="margin-top:36px;padding-top:36px;border-top:1px solid var(--line);max-width:680px;">
-      <h3 style="font-size:18px;margin:0 0 12px;">"Who do you work best with?"</h3>
-      <p style="font-size:14px;color:var(--charcoal-soft);line-height:1.7;margin:0;">Managers who want ownership handled instead of tasks micromanaged, who communicate clearly, and who respect the agreed scope and response times. I'm built for a long-term working relationship, not a one-off rush job.</p>
-    </div>
-
   </div>
 </section>
 
+<section class="fit" id="discovery">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="eyebrow">Let's Find the Friction</span>
+      <h2>Let's start with one workflow.</h2>
+      <p style="font-size:15px;color:var(--charcoal-soft);margin:10px 0 0;">Start with one workflow. Show me how you want it handled. I'll follow it, document it, and keep you updated. Then we decide what's next.</p>
+    </div>
+    <p class="eyebrow" style="display:block;margin-bottom:14px;">Tell me what's taking up your time</p>
+    <div class="pilot-list" style="max-width:640px;">
+      <li style="border-top:none;padding-top:0;">Where does your workflow get stuck?</li>
+      <li>What do you find yourself chasing?</li>
+      <li>What software are you using now?</li>
+    </div>
+    <div class="cta-row" style="margin-top:26px;">
+      <a class="btn solid" href="mailto:karenkisha.sabaiton@gmail.com?subject=What's%20taking%20up%20your%20time">Let's look at the workflow</a>
+      <a class="btn line" href="#pilot">Start my $75 pilot</a>
+    </div>
+  </div>
+</section>
 
 <section class="pilot" id="pilot">
   <div class="wrap">
@@ -2391,6 +2473,33 @@ Avoids: Manually re-typing dates across six tabs</div>
   </div>
 </section>
 
+<section class="fit">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="eyebrow">Who I Work Best With</span>
+      <h2>The relationship I'm looking for</h2>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-col good reveal">
+        <span class="fit-label">Good fit</span>
+        <ul>
+          <li>Wants ownership handled, not tasks micromanaged</li>
+          <li>Communicates clearly and respects agreed boundaries</li>
+          <li>Values a long-term working relationship over speed alone</li>
+        </ul>
+      </div>
+      <div class="fit-col notfit reveal">
+        <span class="fit-label">Not a fit</span>
+        <ul>
+          <li>Expects unlimited availability outside agreed hours</li>
+          <li>Wants someone to follow instructions without thinking</li>
+          <li>Doesn't respect scope or response-time agreements</li>
+          <li>Prioritizes speed over quality and communication</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer id="contact">
   <div class="wrap">
@@ -2398,12 +2507,13 @@ Avoids: Manually re-typing dates across six tabs</div>
     <p class="lead">More time. Less chasing. More room to breathe. Consider it handled.</p>
     <div class="cta-row">
       <a class="btn solid" href="https://cal.com/karenkisha/intro-call" target="_blank" rel="noopener">Apply for the Founding Client Pilot</a>
-      <a class="btn line" style="border-color:#4A473F;color:var(--ivory);" href="#pilot">Let's talk about your workflow</a>
+      <a class="btn line" style="border-color:#4A473F;color:var(--ivory);" href="#discovery">Let's talk about your workflow</a>
     </div>
     <div class="contact-row">
       <a class="contact-link" href="mailto:karenkisha.sabaiton@gmail.com">karenkisha.sabaiton@gmail.com</a>
       <a class="contact-link" href="https://www.linkedin.com/in/karenkishasabaiton" target="_blank" rel="noopener">LinkedIn</a>
     </div>
+    <div class="foot-note">v3.0 · Practice projects, documented and ready to try on one live workflow</div>
   </div>
 </footer>
 
@@ -2413,7 +2523,6 @@ Avoids: Manually re-typing dates across six tabs</div>
   ];
   const productivityTools = [
     {name:"Notion", caption:"How I run my own client pipeline and trackers.", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h5l3 8V8"/></svg>'},
-    {name:"Gmail", caption:"Inbox-zero, response windows, nothing lost.", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg>'},
     {name:"Google Workspace", caption:"Docs, sheets, and inbox management day to day.", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>'},
     {name:"Microsoft Office", caption:"Working familiarity — Word, Excel, and Teams for client-side files.", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/></svg>'},
     {name:"Excel", caption:"Trackers, reports, and dashboards.", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M9.5 4v16M14.5 4v16"/></svg>'},
@@ -2469,7 +2578,8 @@ Avoids: Manually re-typing dates across six tabs</div>
     }
     requestAnimationFrame(frame);
   }
-  buildSmoothMarquee('marqueeTrackA', pmTools.concat(productivityTools), 'Tools I use');
+  buildSmoothMarquee('marqueeTrackA', pmTools, 'PM systems I have practiced in');
+  buildSmoothMarquee('marqueeTrackB', productivityTools, 'Productivity and communication tools');
 
   // Full-documentation expand/collapse
   document.querySelectorAll('.doc-toggle').forEach(btn=>{
