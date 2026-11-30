@@ -502,6 +502,8 @@ section.demos{padding:20px 0 96px;}
 .demo-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px;}
 .demo-btns .btn{padding:11px 18px;font-size:14px;}
 .demos-foot{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--charcoal-soft);margin-top:22px;}
+.card-notes ol{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--charcoal-soft);}
+  .card-notes .card-tool{margin:4px 0 0;font-size:13.5px;color:var(--charcoal-soft);}
 </style>
 </head>
 <body>
@@ -623,7 +625,7 @@ section.demos{padding:20px 0 96px;}
     <div class="case-list">
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Rental Application Screening Brief: Income-to-Rent Check and Decision Notices</h3>
+          <h3>Sample 1: Rental Application Screening Brief: Income-to-Rent Check and Decision Notices</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (AppFolio practice property, 7 units set up). Created for training and process demonstration; no paid client history or results observed.</p>
@@ -644,6 +646,14 @@ section.demos{padding:20px 0 96px;}
 | DRAFTS PREPARED:  [x] Applicant notice  [x] PM summary  [x] Owner update           |
 | DECISION OWNER:   Property manager (VA verifies the math, drafts notices)          |
 +------------------------------------------------------------------------------------+</pre>
+        <div class="card-notes">
+          <b>Tool</b>
+          <p class="card-tool">AppFolio practice site (simulated Maple Grove Apartments scenario)</p>
+        </div>
+        <div class="card-notes">
+          <b>Process</b>
+          <ol><li>Check the property manager's written screening criteria.</li><li>Verify the applicant's income and screening data on file.</li><li>Calculate income against rent: $4,800 ÷ $2,195 = 2.19x, against a 2.50x minimum.</li><li>Draft the applicant, property manager, and owner notices. The property manager decides.</li></ol>
+        </div>
         <div class="card-notes">
           <b>Decision notes</b>
           <ul>
@@ -1048,7 +1058,7 @@ Next: Notify applicant · continue leasing activity</div>
 
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Recurring Leak Triage Log: 60-Day History Review and Root-Cause Dispatch</h3>
+          <h3>Sample 2: Recurring Leak Triage Log: 60-Day History Review and Root-Cause Dispatch</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (AppFolio practice property, 7 units set up). Created for training and process demonstration; no paid client history or results observed.</p>
@@ -1070,6 +1080,14 @@ Next: Notify applicant · continue leasing activity</div>
 +------------------------------------------------------------------------------------+
 | UPDATES LOGGED:  [x] Tenant  [x] Owner summary  [x] Internal note                  |
 +------------------------------------------------------------------------------------+</pre>
+        <div class="card-notes">
+          <b>Tool</b>
+          <p class="card-tool">AppFolio practice site (simulated Maple Grove Apartments scenario)</p>
+        </div>
+        <div class="card-notes">
+          <b>Process</b>
+          <ol><li>Log the request and categorize it.</li><li>Review the unit's 60-day ticket history and flag a repeat at 2 or more reports.</li><li>Dispatch the vendor with a root-cause inspection scope and a 4-hour response target.</li><li>Keep the ticket open until the tenant confirms the fix, then log tenant, owner, and internal updates.</li></ol>
+        </div>
         <div class="card-notes">
           <b>Decision notes</b>
           <ul>
@@ -1442,7 +1460,7 @@ Contact: Property Management Office</div>
 
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Repair-vs-Replace Decision Brief: AC Quotes, Warranty, and Cost Comparison</h3>
+          <h3>Sample 3: Repair-vs-Replace Decision Brief: AC Quotes, Warranty, and Cost Comparison</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (AppFolio practice property, 7 units set up). Created for training and process demonstration; no paid client history or results observed.</p>
@@ -1464,6 +1482,14 @@ Contact: Property Management Office</div>
 | Spending cap rule: any option above the PM's cap needs PM approval                 |
 | Decision owner:    Property manager approves.                                      |
 +------------------------------------------------------------------------------------+</pre>
+        <div class="card-notes">
+          <b>Tool</b>
+          <p class="card-tool">Written decision brief (simulated figures, no live system)</p>
+        </div>
+        <div class="card-notes">
+          <b>Process</b>
+          <ol><li>Check warranty coverage before any repair spend.</li><li>Set the repair quote beside the two replacement options.</li><li>Calculate the cost gap between each option.</li><li>Write the recommendation and send it to the property manager for approval.</li></ol>
+        </div>
         <div class="card-notes">
           <b>Decision notes</b>
           <ul>
@@ -1841,7 +1867,7 @@ Access: Coordinate with property management office</div>
 
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Portfolio Operations Dashboard: Daily Priority Actions Across 20 Units</h3>
+          <h3>Sample 4: Portfolio Operations Dashboard: Daily Priority Actions Across 20 Units</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (20-unit Excel workbook). Created for training and process demonstration; no paid client history or results observed.</p>
@@ -1862,6 +1888,14 @@ Access: Coordinate with property management office</div>
 | 8 TABS: Dashboard | Property Overview | Maintenance | Leasing |                    |
 |         Renewals | Vendors | Action Items | Settings                               |
 +------------------------------------------------------------------------------------+</pre>
+        <div class="card-notes">
+          <b>Tool</b>
+          <p class="card-tool">Excel workbook, 8 tabs (simulated 20-unit portfolio)</p>
+        </div>
+        <div class="card-notes">
+          <b>Process</b>
+          <ol><li>Set one reporting date that every date formula reads.</li><li>Update the Maintenance, Leasing, Renewal, and Vendor trackers.</li><li>Rank the Action Items by priority, then due date.</li><li>Check each Dashboard figure against its source tracker row.</li></ol>
+        </div>
         <div class="card-notes">
           <b>Decision notes</b>
           <ul>
