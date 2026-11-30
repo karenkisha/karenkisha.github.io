@@ -169,6 +169,10 @@
   @media (max-width:1000px){.case-cols{grid-template-columns:1fr 1fr 1fr;}}
   @media (max-width:700px){.case-cols{grid-template-columns:1fr 1fr;}}
   .card-disclaimer{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--charcoal-soft);margin:0 0 12px;max-width:760px;line-height:1.6;}
+  .card-process{font-size:14px;margin:0 0 16px;max-width:760px;line-height:1.6;}
+  .card-process p{margin:0 0 6px;}
+  .card-process ol{margin:0;padding-left:22px;}
+  .card-process li{margin:0 0 4px;}
   .card-for{font-size:14px;margin:0 0 14px;max-width:760px;line-height:1.6;}
   .card-view{font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.45;white-space:pre;overflow-x:auto;margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.03);color:var(--charcoal-soft);}
   .card-notes{margin:0 0 18px;}
@@ -661,11 +665,12 @@ section.demos{padding:20px 0 96px;}
     <div class="case-list">
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Rental Application Screening Brief: Income-to-Rent Check and Decision Notices</h3>
+          <h3>Sample 1: Rental Application Screening Brief: Income-to-Rent Check and Decision Notices</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (AppFolio practice property, 7 units set up). Created for training and process demonstration; no paid client history or results observed.</p>
         <p class="card-for"><b>For:</b> Independent property managers (50–100 doors) who screen applicants against written criteria and need each decision documented and explainable. Scenario: one application for Unit 104 that fails the income requirement.</p>
+        <div class="card-process"><p><b>Process:</b></p><ol><li>Confirm the manager's written screening criteria (minimum 2.50x income-to-rent).</li><li>Verify the applicant data entered in AppFolio against the application.</li><li>Calculate the ratio: $4,800 ÷ $2,195 = 2.19x.</li><li>Compare it to the requirement: not met. Income needed at 2.50x is $5,488 (rounded).</li><li>Check the remaining criteria and apply the policy the same way for every applicant.</li><li>Draft the applicant notice, property manager summary, and owner update. The manager makes the decision.</li></ol></div>
         <pre class="card-view" role="img" aria-label="Simulated deliverable view for Rental Application Screening Brief">+------------------------------------------------------------------------------------+
 | APPFOLIO &gt; LEASING &gt; APPLICATION                                  [SIMULATED DATA] |
 +------------------------------------------------------------------------------------+
@@ -1086,11 +1091,12 @@ Next: Notify applicant · continue leasing activity</div>
 
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Recurring Leak Triage Log: 60-Day History Review and Root-Cause Dispatch</h3>
+          <h3>Sample 2: Recurring Leak Triage Log: 60-Day History Review and Root-Cause Dispatch</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (AppFolio practice property, 7 units set up). Created for training and process demonstration; no paid client history or results observed.</p>
         <p class="card-for"><b>For:</b> Independent property managers (50–100 doors) who dispatch repairs one ticket at a time and pay for the same repair more than once. Scenario: a third kitchen sink leak report on one unit within 60 days.</p>
+        <div class="card-process"><p><b>Process:</b></p><ol><li>Log and categorize the request on the work order.</li><li>Review the unit's 60-day ticket history for the same fixture.</li><li>Flag the repeat: report #3 within 60 days (2+ is the escalation threshold).</li><li>Dispatch a plumbing vendor for a root-cause inspection instead of another patch, with a 4-hour response target.</li><li>Keep the ticket open until the tenant confirms the fix.</li><li>Log three updates: tenant, owner summary, internal note.</li></ol></div>
         <pre class="card-view" role="img" aria-label="Simulated deliverable view for Recurring Leak Triage Log">+------------------------------------------------------------------------------------+
 | APPFOLIO &gt; MAINTENANCE &gt; WORK ORDER                               [SIMULATED DATA] |
 +------------------------------------------------------------------------------------+
@@ -1480,11 +1486,12 @@ Contact: Property Management Office</div>
 
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Repair-vs-Replace Decision Brief: AC Quotes, Warranty, and Cost Comparison</h3>
+          <h3>Sample 3: Repair-vs-Replace Decision Brief: AC Quotes, Warranty, and Cost Comparison</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (AppFolio practice property, 7 units set up). Created for training and process demonstration; no paid client history or results observed.</p>
         <p class="card-for"><b>For:</b> Independent property managers (50–100 doors) who approve equipment repairs and need a documented comparison for the owner. Scenario: a failing 3-year-old AC unit with three vendor quotes.</p>
+        <div class="card-process"><p><b>Process:</b></p><ol><li>Confirm the current repair quote ($450, simulated).</li><li>Verify warranty coverage before any spend: parts covered, labor expired.</li><li>Assume a 3-quote process and price the standard ($1,200) and inverter ($1,600) replacements.</li><li>Calculate the cost gaps: +$750 over repair, +$400 for inverter over standard.</li><li>Weigh reliability, resident impact, and whether the inverter premium is justified.</li><li>Write the recommendation. The property manager approves, and any spend above their cap needs approval.</li></ol></div>
         <pre class="card-view" role="img" aria-label="Simulated deliverable view for Repair-vs-Replace Decision Brief">+------------------------------------------------------------------------------------+
 | APPFOLIO &gt; MAINTENANCE &gt; DECISION BRIEF                           [SIMULATED DATA] |
 +------------------------------------------------------------------------------------+
@@ -1891,11 +1898,12 @@ Access: Coordinate with property management office</div>
 
       <div class="case-item reveal">
         <div class="case-top">
-          <h3>Portfolio Operations Dashboard: Daily Priority Actions Across 20 Units</h3>
+          <h3>Sample 4: Portfolio Operations Dashboard: Daily Priority Actions Across 20 Units</h3>
           <span class="tag">Level 3 · Portfolio Demonstration</span>
         </div>
         <p class="card-disclaimer">Portfolio Demonstration — Simulated Maple Grove Apartments scenario (20-unit Excel workbook). Created for training and process demonstration; no paid client history or results observed.</p>
         <p class="card-for"><b>For:</b> Independent property managers (50–100 doors) who track work orders, vacancies, and lease renewals across spreadsheets and email. Scenario: a 20-unit portfolio (Units 101–120) reported as of one date.</p>
+        <div class="card-process"><p><b>Process:</b></p><ol><li>List the status categories (leasing, maintenance, renewals, vendors) and where each one is tracked today.</li><li>Give each category its own tracker tab with one owner and one update date.</li><li>Roll every tab up into one dashboard summary: occupancy, vacancies, open maintenance, renewals due.</li><li>Rank open items by priority, then due date, into a top-5 action list.</li><li>Flag renewals inside the 30-day window and vendors that need a follow-up.</li><li>Refresh the trackers and re-read the action list each day.</li></ol></div>
         <pre class="card-view" role="img" aria-label="Simulated deliverable view for Portfolio Operations Dashboard">+------------------------------------------------------------------------------------+
 | EXCEL &gt; DASHBOARD | Reporting date 08/23/2026                     [SIMULATED DATA] |
 +------------------------------------------------------------------------------------+
