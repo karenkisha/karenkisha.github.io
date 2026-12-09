@@ -65,6 +65,7 @@ footer{margin-top:32px;color:var(--mute);font:400 14px 'IBM Plex Mono',ui-monosp
 <li>Tracks vendor follow-ups: a follow-up is due after 24 hours, and two with no reply go to the manager.</li>
 <li>Writes a status update for the manager, a weekly report, and a CSV export. A request closes only after the tenant confirms the fix.</li>
 </ul>
+<p><b>AI integration.</b> The app itself runs on written rules, not AI, so every result can be tested and explained. In a real engagement, AI is designed to help me draft the tenant, vendor and manager updates from the ticket facts. I check each draft, and the manager approves anything a tenant sees. AI does not decide urgency, spending or dispatch. This practice project uses simulated data only.</p>
 
 <h2><span>7</span>Sample input and output</h2>
 <div class="box mono">INPUT (one row)
@@ -81,6 +82,7 @@ DISPATCH + REQUEST ROOT-CAUSE INSPECTION (within cap). Repeat: 3 reports in 60 d
 <p>The manager still approves any spending above the cap and decides anything about safety.</p>
 
 <h2><span>8</span>Testing performed</h2>
+<p><b>How I built it.</b> I built this with AI help (Claude), using the method I learned in a small-tools course. Then I tested it against written cases. It is a practice tool on a simulated portfolio, not connected to AppFolio.</p>
 <p>I wrote the expected result for each case first, then ran the case against the app’s rule function and compared it to the actual result. 22 of 22 passed. This includes boundary cases, such as a cost exactly at the cap and a report exactly 60 days old. The tests only cover the rules I wrote. They prove the rules work as written, not that the app is perfect.</p>
 <div class="scroll"><table>
 <tr><th>#</th><th>Test case</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
@@ -101,11 +103,11 @@ DISPATCH + REQUEST ROOT-CAUSE INSPECTION (within cap). Repeat: 3 reports in 60 d
 <h2><span>10</span>Skills demonstrated</h2>
 <div class="scroll"><table>
 <tr><th>Skill shown in the app</th><th>Where I learned it</th></tr>
-<tr><td>Logging each request with address and unit, issue, vendor, and status</td><td>PM101, Your VA Vhine: maintenance coordination (intro)</td></tr>
-<tr><td>Sorting urgent from not urgent, and the same-day response</td><td>Your VA Vhine PM VA course, Module 2: urgent vs. non-urgent maintenance</td></tr>
-<tr><td>Escalating to the manager instead of deciding</td><td>Your VA Vhine PM VA course, Module 2: urgent response protocol, and Portfolio Asset #2 escalation matrix</td></tr>
+<tr><td>Logging each request with address and unit, issue, vendor, and status</td><td>Property Management Online Course: maintenance coordination (intro)</td></tr>
+<tr><td>Sorting urgent from not urgent, and the same-day response</td><td>Property Management Online Course, Module 2: urgent vs. non-urgent maintenance</td></tr>
+<tr><td>Escalating to the manager instead of deciding</td><td>Property Management Online Course, Module 2: urgent response protocol, and Portfolio Asset #2 escalation matrix</td></tr>
 <tr><td>Vendor follow-up and verifying with the tenant before closing</td><td>Portfolio Asset #2, Maintenance Coordination Solution</td></tr>
-<tr><td>Input, validation, business logic, output, and human decision</td><td>Tiny Apps Lab 13.1, How apps work</td></tr>
+<tr><td>Input, validation, business logic, output, and human decision</td><td>Small-tools course: how apps work</td></tr>
 <tr><td>Writing status updates in a proactive voice</td><td>My client communication practice</td></tr>
 </table></div>
 
