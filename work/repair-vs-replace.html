@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample 3: Repair-vs-Replace Decision Brief (simulated case study) | Karen Kisha</title>
+<meta name="description" content="Property Management Operations VA for US managers with 50–100 doors. Tenant communication, maintenance triage, and leasing workflows, practiced in an AppFolio training environment.">
+<meta name="keywords" content="Property Management Virtual Assistant, Property Management Operations VA, AppFolio VA, Maintenance Coordination VA, Leasing Virtual Assistant, Remote Property Management Assistant">
+<meta property="og:title" content="Karen Kisha | Property Management Operations VA">
+<meta property="og:description" content="Tenant communication, maintenance triage, and leasing workflows, practiced in an AppFolio training environment. 4 case studies and 3 working demos, all labeled as simulated practice work.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karenkisha.github.io/">
+<meta property="og:image" content="https://karenkisha.github.io/images/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://karenkisha.github.io/work/repair-vs-replace.html">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/logo-navy-32.png">
+<link rel="icon" type="image/png" sizes="180x180" href="../images/logo-navy-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FFFFFF;          /* page background: white */
+    --ivory-deep:#FFFFFF;     /* white panels and cards */
+    --page:#EEF1F5;           /* page background: soft mist gray */
+    --charcoal:#1F2430;       /* body text */
+    --charcoal-soft:#4A5262;  /* secondary text */
+    --taupe:#C3CAD4;          /* lines and borders only */
+    --beige:#E8ECF1;
+    --gold:#C9A227;           /* used on 2 small lines and the logo outline only */
+    --soft-blue:#8FA6C4;      /* lines, borders and icons */
+    --sage:var(--soft-blue);
+    --sage-deep:var(--navy);  /* small labels */
+    --clay:#B42318;           /* alerts only: fails, denials, risks */
+    --navy:#1F3A5F;
+    --navy-deep:#152A45;
+    --line:#E1E5EB;
+    --max:1160px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--page);color:var(--charcoal);
+    font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;margin:0;letter-spacing:-.01em;color:var(--navy);}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sage-deep);
+  }
+  .tag{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--charcoal-soft);border:1px solid var(--line);border-radius:20px;
+    padding:5px 13px;
+  }
+
+  /* ---------- key-tag signature element (simplified) ---------- */
+  .keytag{
+    display:inline-flex;align-items:center;gap:0;flex:none;
+  }
+  .keytag .fob{
+    width:34px;height:44px;border-radius:8px;
+    background:var(--navy-deep);color:var(--ivory);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .keytag .fob b{font-size:14px;line-height:1;font-weight:500;}
+  .keytag.sage .fob{background:var(--sage-deep);}
+  .keytag.clay .fob{background:var(--clay);}
+
+  /* ---------- NAV ---------- */
+  nav.topnav{
+    position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.topnav .wrap{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;gap:20px;flex-wrap:wrap;}
+  .brand{font-family:'Fraunces',serif;font-size:19px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:11px;color:var(--charcoal);}
+  .brand-mark{width:34px;height:34px;flex-shrink:0;}
+  .brand-mark img{width:100%;height:100%;object-fit:contain;display:block;}
+  .nav-links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0;font-size:14px;}
+  .nav-links a{text-decoration:none;color:var(--charcoal-soft);border-bottom:1px solid transparent;padding-bottom:2px;transition:.15s;}
+  .nav-links a:hover{color:var(--charcoal);border-color:var(--taupe);}
+  .nav-cta{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:13.5px;background:var(--navy);color:#fff;
+    padding:11px 20px;border-radius:8px;text-decoration:none;white-space:nowrap;transition:.15s;
+  }
+  .nav-cta:hover{background:var(--navy-deep);transform:translateY(-1px);}
+  @media (max-width:900px){.nav-links{display:none;}}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:96px 0 76px;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;}
+  h1.headline{font-size:clamp(34px,4.6vw,54px);line-height:1.12;margin-bottom:24px;max-width:15ch;}
+  .hero-sub{font-size:17px;line-height:1.7;color:var(--charcoal-soft);max-width:46ch;margin-bottom:30px;}
+  .credibility-line{
+    font-family:'Inter',sans-serif;font-size:14px;color:var(--sage-deep);
+    border-left:2px solid var(--gold);padding-left:14px;margin-bottom:36px;line-height:1.6;max-width:44ch;
+  }
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+  .btn{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:14.5px;
+    padding:16px 28px;border-radius:9px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn.solid{background:var(--navy);color:#fff;}
+  .btn.solid:hover{transform:translateY(-2px);box-shadow:0 12px 24px -8px rgba(31,58,95,.35);}
+  .btn.line{border:1px solid var(--charcoal);color:var(--charcoal);}
+  .btn.line:hover{background:var(--navy);color:var(--ivory);}
+  .hero-portrait{
+    aspect-ratio:4/5;border-radius:16px;background:linear-gradient(160deg,var(--beige),var(--taupe));
+    position:relative;overflow:hidden;display:flex;align-items:flex-end;
+  }
+  .hero-portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+  .hero-portrait .ph-note{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--charcoal-soft);text-align:center;padding:20px;
+  }
+  @media (max-width:880px){.hero-grid{grid-template-columns:1fr;}.hero-portrait{max-width:320px;margin:0 auto;}}
+
+  /* ---------- PAIN / OUTCOME strip ---------- */
+  .pain-panel{
+    background:var(--navy-deep);color:var(--ivory);border-radius:20px;padding:52px 48px;
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  }
+  .pain-panel h2{font-size:26px;color:var(--ivory);max-width:22ch;line-height:1.3;}
+  .pain-list{list-style:none;margin:0;padding:0;}
+  .pain-list li{font-size:14.5px;color:#C8D1DD;padding:10px 0;border-top:1px solid #2C3E57;line-height:1.55;}
+  .pain-list li:first-child{border-top:none;}
+  @media (max-width:800px){.pain-panel{grid-template-columns:1fr;padding:36px 28px;}}
+
+  /* ---------- SERVICES ---------- */
+  section.services{padding:20px 0 96px;}
+  .sect-head{margin-bottom:44px;max-width:640px;}
+  .sect-head h2{font-size:30px;margin:10px 0 12px;}
+  .sect-head p{font-size:15px;color:var(--charcoal-soft);line-height:1.65;margin:0;}
+  .svc-row{
+    display:grid;grid-template-columns:.9fr 1.6fr;gap:32px;padding:34px 0;border-top:1px solid var(--line);
+    align-items:baseline;
+  }
+  .svc-row:last-child{border-bottom:1px solid var(--line);}
+  .svc-row .svc-name{font-family:'Fraunces',serif;font-size:22px;}
+  .svc-row .svc-desc{font-size:14.5px;color:var(--charcoal-soft);line-height:1.65;max-width:56ch;}
+  @media (max-width:700px){.svc-row{grid-template-columns:1fr;gap:10px;}}
+
+  /* ---------- HOW SHE WORKS ---------- */
+  section.how{padding:20px 0 96px;}
+  .how-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:40px;}
+  .how-card{display:flex;flex-direction:column;gap:16px;}
+  .how-card p{font-size:12.5px;color:var(--charcoal-soft);line-height:1.6;margin:0;}
+  .how-card h3{font-size:15px;}
+  @media (max-width:1000px){.how-grid{grid-template-columns:1fr 1fr 1fr;}}
+  @media (max-width:640px){.how-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:420px){.how-grid{grid-template-columns:1fr;}}
+
+  /* ---------- PROOF / CASE STUDIES ---------- */
+  section.proof{padding:20px 0 96px;}
+  .disclosure{
+    font-size:13px;color:var(--charcoal-soft);background:var(--ivory-deep);border-left:3px solid var(--gold);
+    padding:14px 18px;border-radius:0 10px 10px 0;max-width:680px;margin-top:18px;line-height:1.6;
+  }
+  .case-list{display:flex;flex-direction:column;gap:0;margin-top:36px;}
+  .case-item{border-top:1px solid var(--line);padding:36px 0;}
+  .case-item:last-child{border-bottom:1px solid var(--line);}
+  .case-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:18px;}
+  .case-top h3{font-size:21px;max-width:34ch;}
+  .case-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+  .case-cols.four{grid-template-columns:repeat(4,1fr);}
+  .case-cols div b{
+    display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--sage-deep);margin-bottom:6px;
+  }
+  .case-cols div p{font-size:13.5px;color:var(--charcoal-soft);line-height:1.55;margin:0;}
+  @media (max-width:1000px){.case-cols{grid-template-columns:1fr 1fr 1fr;}}
+  @media (max-width:700px){.case-cols{grid-template-columns:1fr 1fr;}}
+  .card-disclaimer{font-family:'Inter',sans-serif;font-size:13px;color:var(--charcoal-soft);margin:0 0 12px;max-width:760px;line-height:1.6;}
+  .card-process{font-size:14px;margin:0 0 16px;max-width:760px;line-height:1.6;}
+  .card-process p{margin:0 0 6px;}
+  .card-process ol{margin:0;padding-left:22px;}
+  .card-process li{margin:0 0 4px;}
+  .card-for{font-size:14px;margin:0 0 14px;max-width:760px;line-height:1.6;}
+  .card-view{font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.45;white-space:pre;overflow-x:auto;margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.03);color:var(--charcoal-soft);}
+  .card-notes{margin:0 0 18px;}
+  .card-notes b{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;}
+  .card-notes ul,.case-cols div ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--charcoal-soft);}
+  .case-cols.two{grid-template-columns:1fr 1fr;}
+  @media (max-width:700px){.case-cols.two{grid-template-columns:1fr;}}
+  @media (max-width:480px){.case-cols{grid-template-columns:1fr;}}
+  .case-visual{
+    aspect-ratio:16/8;border-radius:12px;background:var(--ivory-deep);border:1px dashed var(--taupe);
+    display:flex;align-items:center;justify-content:center;margin-bottom:22px;
+  }
+  .case-visual .ph{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--charcoal-soft);text-align:center;padding:20px;line-height:1.6;}
+  .walkthrough-link{
+    display:inline-flex;align-items:center;gap:7px;margin-top:20px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--charcoal-soft);
+  }
+  .walkthrough-link .dot{width:6px;height:6px;border-radius:50%;background:var(--taupe);flex:none;}
+
+  /* ---------- PROOF GALLERY (evidence screenshots) ---------- */
+  .case-visual.gallery{
+    aspect-ratio:auto;border:1px solid var(--line);border-style:solid;background:var(--ivory-deep);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;
+  }
+  .case-visual.gallery .shot{
+    display:flex;flex-direction:column;gap:8px;text-decoration:none;
+  }
+  .case-visual.gallery .shot .frame{
+    aspect-ratio:4/3;border-radius:8px;overflow:hidden;border:1px solid var(--line);
+    background:var(--ivory);transition:border-color .15s ease, transform .15s ease;
+  }
+  .case-visual.gallery .shot:hover .frame{border-color:var(--taupe);transform:translateY(-2px);}
+  .case-visual.gallery .shot img{width:100%;height:100%;object-fit:cover;object-position:top;cursor:zoom-in;}
+  .case-visual.gallery .shot .lbl{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.03em;color:var(--charcoal-soft);
+    line-height:1.4;
+  }
+  @media (max-width:700px){.case-visual.gallery{grid-template-columns:1fr 1fr;}}
+  @media (max-width:420px){.case-visual.gallery{grid-template-columns:1fr;}}
+
+  /* ---------- FULL DOCUMENTATION (interactive expand) ---------- */
+  .doc-toggle{
+    margin-top:22px;display:inline-flex;align-items:center;gap:9px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--charcoal);
+    background:none;border:1px solid var(--line);border-radius:20px;padding:10px 18px;
+    cursor:pointer;transition:border-color .15s ease, background .15s ease;
+  }
+  .doc-toggle:hover{border-color:var(--taupe);}
+  .doc-toggle .dot{width:6px;height:6px;border-radius:50%;background:var(--sage-deep);flex:none;}
+  .doc-toggle .chevron{transition:transform .25s ease;font-size:10px;}
+  .doc-toggle[aria-expanded="true"] .chevron{transform:rotate(180deg);}
+
+  .doc-panel{
+    overflow:hidden;max-height:0;opacity:0;
+    transition:max-height .5s ease, opacity .4s ease, margin-top .4s ease;
+  }
+  .doc-panel.open{max-height:6000px;opacity:1;margin-top:28px;}
+
+  .doc-intro{
+    font-size:13px;color:var(--charcoal-soft);line-height:1.6;max-width:64ch;margin-bottom:8px;
+  }
+  .doc-row{
+    display:grid;grid-template-columns:280px 1fr;gap:26px;padding:26px 0;border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .doc-row:first-child{border-top:1px solid var(--line);margin-top:14px;}
+  .doc-shots{display:flex;flex-direction:column;gap:10px;}
+  .doc-shots img{width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;transition:border-color .15s ease;}
+  .doc-shots img:hover{border-color:var(--taupe);}
+  .doc-text p{font-size:13.5px;color:var(--charcoal-soft);line-height:1.65;margin:10px 0 0;}
+  .doc-text p b{color:var(--charcoal);font-weight:600;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:6px;}
+  @media (max-width:700px){.doc-row{grid-template-columns:1fr;}}
+
+  .lightbox{
+    position:fixed;inset:0;background:rgba(21,42,69,.94);z-index:200;
+    display:none;align-items:center;justify-content:center;padding:40px;cursor:zoom-out;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);}
+  .lightbox .lb-close{
+    position:absolute;top:24px;right:28px;color:var(--ivory);font-family:'IBM Plex Mono',monospace;
+    font-size:12px;border:1px solid #3A4A63;border-radius:20px;padding:8px 16px;cursor:pointer;background:none;
+  }
+
+  /* ---------- ABOUT ---------- */
+  section.about{padding:20px 0 96px;}
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center;}
+  .about-portrait{aspect-ratio:1/1;border-radius:16px;background:linear-gradient(160deg,var(--beige),var(--taupe));}
+  .about-grid p{font-size:15.5px;line-height:1.75;color:var(--charcoal);margin:0 0 16px;}
+  .about-facts{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;}
+  @media (max-width:880px){.about-grid{grid-template-columns:1fr;}.about-portrait{max-width:280px;margin:0 auto;}}
+
+  /* ---------- PILOT OFFER ---------- */
+  section.pilot{padding:20px 0 96px;}
+  .pilot-panel{
+    background:var(--ivory-deep);border:1px solid var(--line);border-radius:20px;
+    display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;
+  }
+  .pilot-left{padding:48px 44px;}
+  .pilot-left h2{font-size:25px;margin-bottom:16px;max-width:20ch;}
+  .pilot-list{list-style:none;margin:0;padding:0;}
+  .pilot-list li{font-size:14px;line-height:1.6;color:var(--charcoal-soft);padding:11px 0;border-top:1px solid var(--line);}
+  .pilot-list li:first-child{border-top:none;}
+  .pilot-right{
+    background:var(--navy-deep);color:var(--ivory);padding:44px 36px;display:flex;flex-direction:column;justify-content:center;
+  }
+  .pilot-right .price{font-family:'Fraunces',serif;font-weight:600;font-size:40px;}
+  .pilot-right .price-note{font-size:13px;color:#C8D1DD;line-height:1.6;margin-top:10px;}
+  @media (max-width:820px){.pilot-panel{grid-template-columns:1fr;}}
+
+  /* ---------- GOOD FIT ---------- */
+  section.fit{padding:20px 0 96px;}
+  .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:38px;}
+  .fit-col .fit-label{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;display:block;}
+  .fit-col.good .fit-label{color:var(--sage-deep);}
+  .fit-col.notfit .fit-label{color:var(--charcoal-soft);}
+  .fit-col ul{list-style:none;margin:0;padding:0;}
+  .fit-col li{font-size:14px;line-height:1.6;color:var(--charcoal-soft);padding:9px 0;border-top:1px solid var(--line);}
+  .fit-col li:first-child{border-top:none;}
+  @media (max-width:700px){.fit-grid{grid-template-columns:1fr;}}
+
+  /* ---------- FINAL CTA / FOOTER ---------- */
+  footer{background:var(--navy-deep);color:var(--ivory);padding:96px 0 48px;margin-top:20px;}
+  footer h2{font-size:clamp(26px,4vw,38px);color:var(--ivory);max-width:20ch;line-height:1.25;margin-bottom:16px;}
+  footer > .wrap > p.lead{font-size:15px;color:#C8D1DD;max-width:52ch;margin:0 0 34px;line-height:1.65;}
+  .contact-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;}
+  .contact-link{
+    display:flex;align-items:center;gap:10px;border:1px solid #3A4A63;padding:14px 20px;border-radius:10px;
+    text-decoration:none;color:var(--ivory);font-size:13.5px;transition:.15s;
+  }
+  .contact-link:hover{border-color:var(--taupe);}
+  .foot-note{margin-top:56px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B7280;}
+
+  /* ---------- TOOLS MARQUEE ---------- */
+  section.tools{padding:0 0 96px;}
+  .tools-head{margin-bottom:30px;}
+  .marquee{
+    position:relative;overflow:hidden;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:28px 0;
+    mask-image:linear-gradient(to right, transparent, black 48px, black calc(100% - 48px), transparent);
+  }
+  .marquee-track{display:flex;gap:16px;width:max-content;will-change:transform;padding-top:52px;}
+  .tool-chip{
+    display:flex;align-items:center;gap:11px;
+    background:var(--ivory-deep);border:1px solid var(--line);border-radius:11px;
+    padding:14px 20px;flex:none;transition:transform .15s ease, border-color .15s ease, background .15s ease;
+    cursor:pointer;position:relative;
+  }
+  .tool-chip:hover{transform:translateY(-2px);border-color:var(--taupe);}
+  .tool-chip.open{background:var(--navy);border-color:var(--navy);}
+  .tool-chip.open .ic{background:var(--gold);color:var(--navy-deep);}
+  .tool-chip.open span.tname{color:var(--ivory);}
+  .tool-chip .tooltip{
+    position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);
+    background:var(--navy-deep);color:#C8D1DD;font-family:'Inter',sans-serif;font-size:12px;line-height:1.5;
+    padding:10px 14px;border-radius:9px;width:190px;text-align:left;white-space:normal;
+    opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;
+    box-shadow:0 12px 28px -10px rgba(21,42,69,.35);
+  }
+  .tool-chip .tooltip::after{
+    content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
+    border:6px solid transparent;border-top-color:var(--charcoal);
+  }
+  .tool-chip.open .tooltip{opacity:1;transform:translateX(-50%) translateY(0);}
+  .tool-chip .row-top{display:flex;align-items:center;gap:11px;}
+  .tool-chip .ic{
+    width:28px;height:28px;border-radius:8px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--navy-deep);color:var(--beige);
+  }
+  .tool-chip .ic svg{width:15px;height:15px;}
+  .tool-chip span{font-family:'Fraunces',serif;font-weight:500;font-size:14px;color:var(--charcoal);white-space:nowrap;}
+  @media (max-width:640px){
+    .marquee{mask-image:linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);}
+  }
+
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  /* ---------- LEASING CASE STUDY · INTERACTIVE SLIDE DECK ---------- */
+  .leasing-deck,.decision-deck{margin-top:32px;}
+  [data-deck].deck-collapsed{display:none;}
+  .deck-toggle{margin-top:24px;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--taupe);color:var(--charcoal);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.03em;padding:10px 18px;border-radius:999px;cursor:pointer;transition:.15s;}
+  .deck-toggle:hover{background:var(--taupe);color:var(--ivory);}
+  .deck-toggle .arrow{transition:transform .2s;}
+  .deck-toggle.open .arrow{transform:rotate(90deg);}
+  .deck-shell{
+    background:var(--navy-deep);color:var(--ivory);border-radius:18px;overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(21,42,69,.55);
+  }
+  .deck-tabs{
+    display:flex;gap:2px;overflow-x:auto;padding:16px 20px 0;scrollbar-width:none;
+  }
+  .deck-tabs::-webkit-scrollbar{display:none;}
+  .deck-tab{
+    flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;
+    text-transform:uppercase;color:rgba(255,255,255,.62);background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.1);border-bottom:none;padding:9px 14px 10px;
+    border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;transition:.15s;
+  }
+  .deck-tab:hover{color:var(--ivory);}
+  .deck-tab.active{background:var(--ivory);color:var(--charcoal);border-color:var(--ivory);}
+  .deck-tab:focus-visible, .deck-btn:focus-visible{outline:2px solid var(--taupe);outline-offset:2px;}
+  .deck-viewport{
+    position:relative;border-top:1px solid rgba(255,255,255,.1);
+    padding:38px 40px 8px;min-height:420px;
+  }
+  .deck-slide{display:none;}
+  .deck-slide.active{display:block;animation:deckIn .35s ease;}
+  @keyframes deckIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){.deck-slide.active{animation:none;}}
+  .deck-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);}
+  .deck-title{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(21px,3vw,27px);color:var(--ivory);margin:8px 0 6px;}
+  .deck-lede{font-size:13.5px;color:rgba(255,255,255,.65);max-width:60ch;line-height:1.6;margin:0 0 22px;}
+  .deck-stamp{
+    display:inline-flex;flex-direction:column;align-items:center;font-family:'IBM Plex Mono',monospace;
+    font-weight:600;letter-spacing:.14em;color:var(--clay);border:2px solid var(--clay);border-radius:6px;
+    padding:7px 16px;transform:rotate(6deg);font-size:15px;text-transform:uppercase;
+    background:rgba(180,35,24,.06);float:right;margin:2px 0 16px 16px;
+  }
+  .deck-stamp span{font-size:8px;letter-spacing:.24em;margin-top:2px;font-weight:500;}
+  .deck-meta-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;margin-top:8px;
+    border-top:1px solid rgba(255,255,255,.14);clear:both;
+  }
+  .deck-meta-grid div{padding:13px 16px 13px 0;border-bottom:1px solid rgba(255,255,255,.14);}
+  .deck-meta-grid div:not(:last-child){border-right:1px solid rgba(255,255,255,.1);}
+  .deck-meta-grid .label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62);}
+  .deck-meta-grid .val{font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;margin-top:4px;}
+  .deck-card{background:var(--ivory);color:var(--charcoal);border-radius:12px;padding:22px 24px;margin-bottom:14px;}
+  .deck-card h5{font-family:'Fraunces',serif;font-size:15.5px;margin:0 0 8px;}
+  .deck-card p{font-size:13px;color:var(--charcoal-soft);line-height:1.6;margin:0 0 8px;}
+  .deck-card p:last-child{margin-bottom:0;}
+  .deck-table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:13.5px;}
+  .deck-table td, .deck-table th{padding:10px 6px;border-bottom:1px solid var(--line);}
+  .deck-table td:first-child{color:var(--charcoal-soft);text-transform:uppercase;letter-spacing:.04em;font-size:10.5px;width:44%;}
+  .deck-table td:last-child{font-weight:600;}
+  .deck-table th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--charcoal-soft);border-bottom:2px solid var(--line);}
+  .deck-risks{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:18px 0 0;padding:0;}
+  .deck-risks li{font-size:12px;line-height:1.5;background:rgba(180,35,24,.14);border-left:3px solid var(--clay);padding:10px 14px;border-radius:0 8px 8px 0;color:#FBE3E0;}
+  .deck-steps{margin-top:6px;}
+  .deck-step{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:16px 0;border-top:1px dashed rgba(255,255,255,.16);}
+  .deck-step:first-child{border-top:none;padding-top:0;}
+  .deck-step-num{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--taupe);padding-top:2px;}
+  .deck-step h5{font-family:'Fraunces',serif;font-size:14.5px;margin:0 0 4px;color:var(--ivory);}
+  .deck-step p{font-size:12.5px;color:rgba(255,255,255,.68);margin:0;line-height:1.55;}
+  .deck-calc{margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:8px 14px;display:inline-block;}
+  .deck-calc .fail{color:#F4A9A1;}
+  .deck-calc .pass{color:#A9C1E0;}
+  .badge{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:10.5px;padding:2px 8px;border-radius:3px;letter-spacing:.03em;}
+  .badge.pass{background:rgba(31,58,95,.12);color:var(--sage-deep);}
+  .badge.fail{background:rgba(180,35,24,.15);color:var(--clay);}
+  .deck-flow{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0 4px;}
+  .deck-flow .flow-node{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:var(--ivory);color:var(--charcoal);padding:9px 16px;border-radius:20px;text-align:center;}
+  .deck-flow .flow-node.branchpt{background:rgba(255,255,255,.08);color:var(--ivory);border:1px solid rgba(255,255,255,.25);}
+  .deck-flow .flow-arrow{width:1px;height:16px;background:rgba(255,255,255,.28);}
+  .deck-flow .flow-branch{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:520px;margin-top:6px;}
+  .deck-flow .branch-col{display:flex;flex-direction:column;align-items:center;gap:0;}
+  .deck-flow .branch-label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;margin-bottom:8px;padding:3px 10px;border-radius:12px;}
+  .deck-flow .branch-label.yes{background:rgba(143,166,196,.2);color:#A9C1E0;}
+  .deck-flow .branch-label.no{background:rgba(180,35,24,.2);color:#F4A9A1;}
+  .deck-flow .branch-col .flow-node{font-size:10.5px;width:100%;}
+  .deck-checks{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px 18px;list-style:none;padding:0;}
+  .deck-checks li{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:rgba(255,255,255,.75);}
+  .deck-checks li::before{content:"✓";color:var(--sage);font-family:'IBM Plex Mono',monospace;font-weight:600;flex:none;}
+  .deck-evidence{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .deck-evidence .shot{display:flex;flex-direction:column;gap:7px;}
+  .deck-evidence .frame{aspect-ratio:4/3;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);}
+  .deck-evidence .frame img{width:100%;height:100%;object-fit:cover;object-position:top;cursor:zoom-in;}
+  .deck-evidence .lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.03em;color:var(--taupe);}
+  .deck-evidence .proves{font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.5;}
+  .deck-evidence .proves b{color:var(--ivory);font-weight:600;}
+  @media (max-width:900px){.deck-evidence{grid-template-columns:1fr 1fr 1fr;}}
+  @media (max-width:760px){.deck-evidence{grid-template-columns:1fr 1fr;}}
+  @media (max-width:480px){.deck-evidence{grid-template-columns:1fr;}}
+  .deck-comm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+  .deck-comm{background:var(--ivory);color:var(--charcoal);border-radius:10px;padding:20px 22px;}
+  .deck-comm .to{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--charcoal-soft);}
+  .deck-comm .msg{margin-top:9px;font-family:'Fraunces',serif;font-style:italic;font-size:13.5px;line-height:1.55;}
+  .deck-comm .msg.mono{font-family:'Inter',sans-serif;font-style:normal;font-size:13px;white-space:pre-line;line-height:1.7;}
+  .deck-status-grid{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;}
+  .deck-status-grid .cell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:12px 14px;}
+  .deck-status-grid .cell .label{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.62);}
+  .deck-status-grid .cell .val{font-family:'IBM Plex Mono',monospace;font-weight:600;margin-top:4px;font-size:12.5px;color:var(--ivory);}
+  .deck-impact{list-style:none;margin:14px 0 0;padding:0;}
+  .deck-impact li{padding:8px 0 8px 24px;position:relative;font-size:12.5px;color:rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.09);}
+  .deck-impact li::before{content:"→";position:absolute;left:0;color:var(--taupe);font-family:'IBM Plex Mono',monospace;}
+  .deck-reflect-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:4px;}
+  .deck-reflect-col h6{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--taupe);margin:0 0 10px;}
+  .deck-reflect-col ul{margin:0;padding-left:16px;color:rgba(255,255,255,.78);font-size:12px;}
+  .deck-reflect-col li{margin-bottom:7px;line-height:1.5;}
+  @media (max-width:640px){.deck-reflect-grid{grid-template-columns:1fr;}}
+  .deck-foot{
+    display:flex;align-items:center;gap:16px;padding:18px 40px 26px;border-top:1px solid rgba(255,255,255,.1);
+  }
+  .deck-btn{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ivory);background:none;
+    border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:9px 16px;cursor:pointer;
+    transition:.15s;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;
+  }
+  .deck-btn:hover:not(:disabled){border-color:var(--taupe);background:rgba(255,255,255,.06);}
+  .deck-btn:disabled{opacity:.3;cursor:default;}
+  .deck-progress-track{flex:1;height:3px;background:rgba(255,255,255,.14);border-radius:3px;position:relative;}
+  .deck-progress-bar{position:absolute;left:0;top:0;height:100%;background:var(--sage);border-radius:3px;transition:width .3s ease;}
+  .deck-count{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:rgba(255,255,255,.62);white-space:nowrap;}
+  @media (max-width:700px){
+    .deck-viewport{padding:30px 22px 6px;}
+    .deck-foot{padding:16px 22px 22px;flex-wrap:wrap;}
+    .deck-stamp{float:none;display:inline-flex;margin:0 0 16px;}
+  }
+/* WORKING DEMOS */
+section.demos{padding:20px 0 96px;}
+.demos-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.demo-card{background:var(--ivory-deep);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;}
+.demo-card.flagship{border-color:var(--sage-deep);box-shadow:0 0 0 1px var(--sage-deep);}
+.demo-shot{background:var(--beige);padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:210px;}
+.demo-shot .pv-title{font-family:'Fraunces',serif;font-weight:500;font-size:18px;line-height:1.3;color:var(--charcoal);}
+.demo-shot .pv-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.demo-shot .pv-tag{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:11px;line-height:1.4;color:var(--charcoal);border:1px solid var(--charcoal-soft);border-radius:6px;padding:4px 8px;background:var(--ivory);}
+.demo-shot .pv-note{font-size:13px;font-style:italic;color:var(--charcoal-soft);margin:0;}
+.demo-shot .pv-cap{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--charcoal-soft);margin-top:4px;}
+.demo-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.demo-body h3{font-size:21px;line-height:1.25;}
+.demo-body p{margin:0;font-size:15px;color:var(--charcoal-soft);}
+.demo-tests{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--sage-deep);}
+.demo-label{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.5;color:var(--charcoal-soft);border-top:1px solid var(--line);padding-top:10px;}
+.demo-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px;}
+.demo-btns .btn{padding:11px 18px;font-size:14px;}
+.demos-foot{font-family:'Inter',sans-serif;font-size:13.5px;color:var(--charcoal-soft);margin-top:22px;}
+</style>
+</head>
+<body>
+<nav class="topnav"><div class="wrap"><a class="brand" href="../index.html#proof">← Back to portfolio</a><a class="nav-cta" href="https://cal.com/karenkisha/intro-call" target="_blank" rel="noopener">Book a 15-minute intro call</a></div></nav>
+<main style="padding:48px 0 80px;"><div class="wrap">
+<h1 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:12px;">Sample 3: Repair-vs-Replace Decision Brief</h1>
+<p style="font-size:14px;color:var(--charcoal-soft);max-width:680px;margin:0 0 28px;">Simulated portfolio demonstration on the Maple Grove Apartments practice scenario. Not client work; no results observed.</p>
+<div class="decision-deck" data-deck>
+          <div class="deck-shell">
+            <div class="deck-tabs" role="tablist" aria-label="Decision brief case study sections">
+              <button class="deck-tab" type="button" role="tab" data-slide-target="0">Cover</button>
+              <button class="deck-tab" type="button" role="tab" data-slide-target="1">Goal</button>
+              <button class="deck-tab" type="button" role="tab" data-slide-target="2">Context</button>
+              <button class="deck-tab" type="button" role="tab" data-slide-target="3">Problem</button>
+              <button class="deck-tab" type="button" role="tab" data-slide-target="4">Framework</button>
+              <button class="deck-tab" type="button" role="tab" data-slide-target="5">Workflow</button>
+              <button class="deck-tab" type="button" role="tab" data-slide-target="6">Evidence</button>
+              <button class="deck-tab" type="button" role="tab" data-slide-target="7">Comms</button>
+              <button class="deck-tab" type="button" role="tab" data-slide-target="8">Tracking</button>
+              <button class="deck-tab" type="button" role="tab" data-slide-target="9">Impact</button>
+              <button class="deck-tab" type="button" role="tab" data-slide-target="10">Insights</button>
+            </div>
+
+            <div class="deck-viewport">
+
+              <!-- 00 COVER -->
+              <div class="deck-slide" data-slide-index="0">
+                <span class="deck-stamp">Replace<span>preferred: inverter · fallback: standard</span></span>
+                <div class="deck-eyebrow">Property Management Operations VA · Case File No. 003 · Portfolio Simulation</div>
+                <h4 class="deck-title" style="font-size:clamp(28px,4vw,40px);">Unit 104</h4>
+                <p class="deck-lede" style="font-style:italic;">Maple Grove Apartments, Sacramento CA · a simulated repair-vs-replace-vs-upgrade decision for an AC system failing well ahead of its expected lifespan. Portfolio simulation, not real client work.</p>
+                <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--taupe);margin-top:6px;">3 of 3 · Unit 104 practice scenario: leasing → maintenance → repair decision</p>
+                <p style="font-family:'Inter',sans-serif;font-size:13px;color:var(--charcoal-soft);margin:10px 0 0;max-width:640px;line-height:1.6;">Portfolio Demonstration: Simulated Maple Grove Apartments scenario (AppFolio practice property, 7 units set up). Created for training and process demonstration; no paid client history or results observed.</p>
+                <div class="deck-meta-grid">
+                  <div><div class="label">Prepared by</div><div class="val">Karen Kisha Sabaiton</div></div>
+                  <div><div class="label">Format</div><div class="val">Written decision brief (simulation)</div></div>
+                  <div><div class="label">Issue type</div><div class="val">AC system, inconsistent cooling</div></div>
+                  <div><div class="label">Cost range</div><div class="val">$450 repair / $1,200 standard / $1,600 inverter</div></div>
+                  <div><div class="label">Recommendation</div><div class="val">Inverter (fallback: Standard)</div></div>
+                </div>
+              </div>
+
+              <!-- 01 GOAL -->
+              <div class="deck-slide" data-slide-index="1">
+                <div class="deck-eyebrow">01 · Business Goal</div>
+                <h4 class="deck-title">Why this call needed more than a quick yes</h4>
+                <p class="deck-lede">What "done well" looks like, defined up front.</p>
+                <div class="deck-card">
+                  <h5>Primary goal</h5>
+                  <p>Decide whether to repair the AC, replace it with a standard split system, or invest in an inverter system, weighing upfront cost against reliability and potential long-term operating value.</p>
+                  <h5>Secondary goal</h5>
+                  <p>Document the reasoning behind the recommendation clearly enough for a property manager to review, approve, or push back before money is spent.</p>
+                  <h5>Business value</h5>
+                  <p>A structured repair/replace/upgrade framework keeps larger equipment decisions from being made on price alone, and gives owners a paper trail justifying the higher-cost option when it's chosen.</p>
+                </div>
+              </div>
+
+              <!-- 02 CONTEXT -->
+              <div class="deck-slide" data-slide-index="2">
+                <div class="deck-eyebrow">02 · Business Context</div>
+                <h4 class="deck-title">The scenario snapshot</h4>
+                <p class="deck-lede">So the environment is clear before the decision is.</p>
+                <div class="deck-card">
+                  <table class="deck-table">
+                    <tr><td>Property</td><td>Maple Grove Apartments</td></tr>
+                    <tr><td>Location</td><td>Sacramento, CA</td></tr>
+                    <tr><td>Unit</td><td>104 · 2BD / 2BA</td></tr>
+                    <tr><td>Appliance</td><td>Split-type AC system, approximately 3 years old</td></tr>
+                    <tr><td>Reported issue</td><td>Inconsistent cooling</td></tr>
+                    <tr><td>Repair quote</td><td>$450</td></tr>
+                    <tr><td>Standard replacement quote</td><td>$1,200, installed</td></tr>
+                    <tr><td>Inverter replacement quote</td><td>$1,600, installed</td></tr>
+                    <tr><td>Procurement method</td><td>Simulated 3-quote procurement process per replacement option</td></tr>
+                    <tr><td>Platform / role</td><td>Written analysis (portfolio simulation) · Property Management Operations VA</td></tr>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 03 PROBLEM -->
+              <div class="deck-slide" data-slide-index="3">
+                <div class="deck-eyebrow">03 · Problem Analysis</div>
+                <h4 class="deck-title">What was actually being decided</h4>
+                <p class="deck-lede">This wasn't a simple repair call, it was a three-way trade-off between price today, reliability, and operating cost over the system's life.</p>
+                <div class="deck-card">
+                  <h5>Root cause</h5>
+                  <p>The real question wasn't whether $450 was the cheapest fix, it was whether spending $1,150 more upfront on an inverter system was justified by savings and reliability gains that wouldn't show up until later, or whether the $750-cheaper standard replacement was the more defensible call.</p>
+                </div>
+                <p style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-top:20px;">Risks if this process is managed poorly</p>
+                <ul class="deck-risks">
+                  <li>Repair fails again on a system that's already shown early problems</li>
+                  <li>Resident cooling complaints continue or worsen</li>
+                  <li>Emergency same-day replacement costs more than planned</li>
+                  <li>Inverter upgrade approved without evidence it pays off</li>
+                  <li>Standard replacement chosen without weighing efficiency trade-offs</li>
+                  <li>No documented reasoning if ownership questions the spend</li>
+                  <li>Inconsistent equipment decisions across similar units</li>
+                  <li>Delayed decision turns a planned expense into an urgent one</li>
+                </ul>
+              </div>
+
+              <!-- 04 FRAMEWORK -->
+              <div class="deck-slide" data-slide-index="4">
+                <div class="deck-eyebrow">04 · Decision Framework</div>
+                <h4 class="deck-title">How the repair/replace/upgrade call got made</h4>
+                <p class="deck-lede">Not just what it landed on.</p>
+                <div class="deck-steps">
+                  <div class="deck-step">
+                    <div class="deck-step-num">Step 1</div>
+                    <div><h5>Confirm the current repair quote</h5><p>What would it cost to fix the issue in front of us today? A simulated technician assessment quoted $450 for the current cooling problem.</p></div>
+                  </div>
+                  <div class="deck-step">
+                    <div class="deck-step-num">Step 2</div>
+                    <div><h5>Verify warranty coverage before spending anything</h5><p>First verify whether the failed component is covered under the manufacturer's parts warranty, and whether any labor coverage remains, before approving a $450 out-of-pocket repair.</p></div>
+                  </div>
+                  <div class="deck-step">
+                    <div class="deck-step-num">Step 3</div>
+                    <div><h5>Assume a 3-quote procurement process and price the replacement options</h5><p>Standard accounting/procurement practice on a purchase like this is to request quotes from at least three suppliers per option rather than settle for the first number offered. For this simulation, I assumed a three-quote procurement process and used simulated comparison figures: a representative price of $1,200 installed for the standard split AC, and $1,600 installed for the inverter split AC.</p></div>
+                  </div>
+                  <div class="deck-step">
+                    <div class="deck-step-num">Step 4</div>
+                    <div><h5>Calculate the cost gaps</h5><div class="deck-calc">$1,200 − $450 = <span class="fail">$750 more to replace</span></div></div>
+                  </div>
+                  <div class="deck-step">
+                    <div class="deck-step-num">Step 5</div>
+                    <div><h5>Price the inverter premium</h5><div class="deck-calc">$1,600 − $1,200 = <span class="fail">$400 more for inverter</span> · $1,600 − $450 = <span class="fail">$1,150 more than repair</span></div></div>
+                  </div>
+                  <div class="deck-step">
+                    <div class="deck-step-num">Step 6</div>
+                    <div><h5>Weigh reliability and resident impact</h5><p>Repair keeps a system in service that's already failing well before its expected lifespan; AC units can develop early or recurring issues from installation quality, usage intensity, or component wear regardless of age. Either replacement removes that uncertainty and lowers the odds of another resident complaint.</p></div>
+                  </div>
+                  <div class="deck-step">
+                    <div class="deck-step-num">Step 7</div>
+                    <div><h5>Weigh the inverter's extra $400</h5><p>Treated as a long-term value question, not an automatic upgrade; the premium must be justified by documented efficiency, warranty, and operating-cost evidence, not assumed.</p></div>
+                  </div>
+                  <div class="deck-step">
+                    <div class="deck-step-num">Step 8</div>
+                    <div><h5>Document and route the outcome</h5><p>Recommend the inverter only if the final quote and documented benefits justify the $400 premium; otherwise recommend the standard replacement. List what still needs confirming and route for approval.</p></div>
+                  </div>
+                </div>
+                <div class="deck-card" style="margin-top:18px;padding:0;overflow:hidden;">
+                  <table class="deck-table" style="padding:20px 22px;">
+                    <thead><tr><th style="padding-left:22px;">Criterion</th><th>Flag threshold</th><th>Unit 104 result</th><th style="padding-right:22px;">Outcome</th></tr></thead>
+                    <tbody>
+                      <tr><td style="padding-left:22px;text-transform:none;width:auto;">Failure timing vs. expected lifespan</td><td>Failing well before 10-15 yr norm</td><td>3 years, already unreliable</td><td style="padding-right:22px;"><span class="badge fail">✕ Escalate</span></td></tr>
+                      <tr><td style="padding-left:22px;text-transform:none;width:auto;">Warranty coverage remaining</td><td>Labor/install typically 1 yr</td><td>Labor warranty lapsed; parts warranty may still apply</td><td style="padding-right:22px;"><span class="badge fail">✕ Repair not free</span></td></tr>
+                      <tr><td style="padding-left:22px;text-transform:none;width:auto;">Reported performance issue</td><td>None expected</td><td>Inconsistent cooling</td><td style="padding-right:22px;"><span class="badge fail">✕ Escalate</span></td></tr>
+                      <tr><td style="padding-left:22px;text-transform:none;width:auto;">Repair cost vs. replacement range</td><td>Reference only</td><td>$450 of $1,200–$1,600</td><td style="padding-right:22px;"><span class="badge pass">✓ Informational</span></td></tr>
+                      <tr><td style="padding-left:22px;text-transform:none;width:auto;">Supplier quotes assumed per option</td><td>≥ 3 suppliers (simulated)</td><td>3 per option (standard &amp; inverter)</td><td style="padding-right:22px;"><span class="badge fail">Assumed (simulation)</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 05 WORKFLOW -->
+              <div class="deck-slide" data-slide-index="5">
+                <div class="deck-eyebrow">05 · Decision Workflow</div>
+                <h4 class="deck-title">The repeatable path this decision followed</h4>
+                <p class="deck-lede">Built to run the same way on the next equipment-reliability call.</p>
+                <div class="deck-flow">
+                  <div class="flow-node">Issue reported</div><div class="flow-arrow"></div>
+                  <div class="flow-node">Repair quote obtained</div><div class="flow-arrow"></div>
+                  <div class="flow-node">Warranty coverage verified</div><div class="flow-arrow"></div>
+                  <div class="flow-node">Replacement quotes assumed, 3-quote procurement (standard &amp; inverter)</div><div class="flow-arrow"></div>
+                  <div class="flow-node">Criteria applied (age, cost, efficiency)</div><div class="flow-arrow"></div>
+                  <div class="flow-node branchpt">Does final quote + documented evidence justify the $400 inverter premium?</div>
+                  <div class="flow-branch">
+                    <div class="branch-col">
+                      <span class="branch-label yes">YES · pending final quote</span><div class="flow-arrow"></div>
+                      <div class="flow-node">Recommend inverter replacement</div><div class="flow-arrow"></div>
+                      <div class="flow-node">Final vendor quote &amp; budget approval requested</div>
+                    </div>
+                    <div class="branch-col">
+                      <span class="branch-label no">NO · fallback</span><div class="flow-arrow"></div>
+                      <div class="flow-node">Recommend standard replacement</div><div class="flow-arrow"></div>
+                      <div class="flow-node">Installation scheduled</div>
+                    </div>
+                  </div>
+                </div>
+                <p style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-top:30px;">Accountability checkpoints</p>
+                <ul class="deck-checks">
+                  <li>Repair quote logged accurately</li>
+                  <li>Manufacturer parts/labor warranty status verified before approving repair</li>
+                  <li>3-quote procurement process assumed and documented as simulated</li>
+                  <li>System age and performance issue documented</li>
+                  <li>Reasoning documented before recommending</li>
+                  <li>Final vendor quote confirmed: equipment, install, removal, warranty, capacity, efficiency rating</li>
+                  <li>Budget approval requested before proceeding</li>
+                  <li>Resident informed of next steps</li>
+                  <li>Decision and rationale logged for owner / PM record</li>
+                </ul>
+              </div>
+
+              <!-- 06 EVIDENCE -->
+              <div class="deck-slide" data-slide-index="6">
+                <div class="deck-eyebrow">06 · Decision Evidence</div>
+                <h4 class="deck-title">The numbers behind the recommendation, and the full brief</h4>
+                <p class="deck-lede">This one is a documentation exercise, so there are no AppFolio screenshots. The evidence is the reasoning itself: two summary graphics I made, the comparison table, and the full written brief. Tap any image to zoom in.</p>
+                <div class="deck-card" style="padding:0;overflow:hidden;">
+                  <table class="deck-table" style="padding:20px 22px;">
+                    <thead><tr><th style="padding-left:22px;">Option</th><th>Simulated cost</th><th>Main advantage</th><th style="padding-right:22px;">Main trade-off</th></tr></thead>
+                    <tbody>
+                      <tr><td style="padding-left:22px;text-transform:none;width:auto;">Repair</td><td>$450</td><td>Lowest upfront cost</td><td style="padding-right:22px;">Aging system remains in service</td></tr>
+                      <tr><td style="padding-left:22px;text-transform:none;width:auto;">Standard Split</td><td>$1,200</td><td>New system at lower replacement cost</td><td style="padding-right:22px;">Potentially less efficient than inverter</td></tr>
+                      <tr><td style="padding-left:22px;text-transform:none;width:auto;">Inverter Split</td><td>$1,600</td><td>Potential long-term efficiency and reliability benefits</td><td style="padding-right:22px;">$400 more than standard replacement</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="deck-evidence" style="margin-top:22px;">
+                  <div class="shot">
+                    <div class="frame"><img width="1800" height="1350" loading="lazy" decoding="async" src="../images/proof-ac-comparison.png" alt="Summary graphic made by me comparing the repair, standard split, and inverter split options for Unit 104 with simulated costs"></div>
+                    <span class="lbl">Repair vs Replace Comparison</span>
+                    <p class="proves"><b>What this shows:</b> Three options on one page, with cost gaps and the rule for choosing between them. Simulated figures.</p>
+                  </div>
+                  <div class="shot">
+                    <div class="frame"><img width="1800" height="1350" loading="lazy" decoding="async" src="../images/proof-ac-approval-checklist.png" alt="Summary graphic made by me listing ten items confirmed before the manager approves the AC spend"></div>
+                    <span class="lbl">Pre-Approval Checklist</span>
+                    <p class="proves"><b>What this shows:</b> What I verify before the manager signs off, and where my role ends and theirs begins.</p>
+                  </div>
+                </div>
+                <button class="doc-toggle" type="button" aria-expanded="false" style="margin-top:22px;">
+                  <span class="dot"></span><span class="label">View full documentation</span><span class="chevron">▾</span>
+                </button>
+                <div class="doc-panel">
+                  <p class="doc-intro">The full decision brief as written for this portfolio simulation: situation, options considered, trade-offs, recommendation, and risk of delay. Not real client work; all costs and outcomes are simulated.</p>
+                  <div class="doc-text">
+                    <p><b>Situation</b>The air conditioner in Unit 104 is approximately 3 years old and is no longer cooling the apartment effectively, a notable concern given how new the system still is. The unit's 1-year labor/installation warranty has already lapsed; only the manufacturer's parts warranty (typically 5 years) may still apply, which would cover replacement parts but not the technician's labor for a repair visit, so this should be verified before approving any repair spend. The resident has reported inconsistent cooling, creating a potential comfort issue and increasing the likelihood of additional maintenance requests during periods of high demand. A simulated technician assessment indicates that repairing the existing system would cost approximately $450. Because AC units can fail early or recur regardless of age, the property manager is also considering replacement. For this simulation, I assumed a three-quote procurement process and used simulated comparison figures for each replacement option: a standard split AC at approximately $1,200 including estimated installation, or an inverter split AC at approximately $1,600 including estimated installation.</p>
+                    <p><b>Option 1: Repair for $450 (simulated quote)</b>Benefits: lowest immediate cost, avoids a larger replacement expense, may restore cooling performance if the repair resolves the underlying problem, and minimizes immediate impact on the property's maintenance budget. Trade-offs: the system is only about 3 years old, but its labor/installation warranty has already lapsed, so this repair isn't covered, and AC units can develop early or recurring problems from installation quality, usage intensity, or component wear well before typical end-of-life, so repairing one component doesn't eliminate the possibility of another failure, additional service calls could increase total maintenance cost, and continued performance problems could affect resident satisfaction.</p>
+                    <p><b>Option 2: Standard split AC for approximately $1,200 (simulated quote)</b>Benefits: a new cooling system less likely to repeat the early failures, reduces the risk of repairing a system that's already showing early problems, a lower upfront cost than an inverter system, and a straightforward replacement solution. Trade-offs: about $750 more than repairing, operating efficiency may be lower than an inverter model, and requires installation coordination and removal of the existing equipment.</p>
+                    <p><b>Option 3: Inverter split AC for approximately $1,600 (simulated quote)</b>Benefits: improved reliability, compressor output that adjusts to match cooling demand rather than running only at full capacity, potentially lower electricity use, more consistent temperature control, and a reduced likelihood of repeated repair requests. Trade-offs: the highest upfront cost, about $1,150 more than repairing and $400 more than the standard replacement, an additional investment that should be justified by expected long-term operating benefits.</p>
+                    <p><b>Criteria / Trade-offs</b>The decision is evaluated on five criteria: upfront cost (repair is lowest, inverter is highest), reliability (a new system is less likely to carry forward the same early-failure pattern as the existing 3-year-old unit, since AC systems can fail well before their expected lifespan due to usage intensity or installation issues), operating cost (an inverter system may use energy more efficiently under typical variable cooling demand), resident experience (steady cooling matters for comfort, and repeated service calls create frustration), and long-term value (whether paying more upfront reasonably reduces future maintenance and operating costs, especially since the labor warranty on the current unit has already lapsed). The repair is cheapest short-term but keeps an unreliable, no-longer-warrantied system in service. The standard replacement provides a new system at a lower upfront cost than the inverter. The inverter requires an additional $400 over the standard replacement but may provide better long-term operating value.</p>
+                    <p><b>Recommendation</b>Recommend the $1,600 inverter split AC only if the final vendor quote and documented efficiency, warranty, and operating-cost evidence justify the additional $400 premium over the standard replacement; otherwise, proceed with the $1,200 standard replacement. The inverter is the stronger long-term case on paper because it removes the uncertainty of a system already failing well ahead of its expected lifespan, but that premium needs to be proven, not assumed. Before approval, confirm: manufacturer parts/labor warranty status on the existing unit, the winning supplier from the assumed 3-quote process, equipment price, installation cost, removal/disposal of the existing system, warranty coverage on the replacement, energy-efficiency rating, appropriate system capacity for Unit 104, expected operating cost or energy savings, and total project cost against the property's budget.</p>
+                    <p><b>Risk if Ignored or Delayed</b>If the decision is delayed, Unit 104 could continue experiencing inadequate cooling, resulting in additional resident complaints and maintenance requests. Another failure could require an emergency service call or replacement, creating greater disruption and reducing the property's ability to compare vendors and equipment options carefully. Continued cooling problems could also affect resident satisfaction and potentially influence the resident's future renewal decision.</p>
+                    <p><b>Bottom Line</b>Replace the AC rather than continue repairing a unit that's already failing well ahead of schedule. The preferred simulated option is the $1,600 inverter system, provided the final vendor quote and projected operating benefits justify the additional $400 over a standard replacement.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 07 COMMS -->
+              <div class="deck-slide" data-slide-index="7">
+                <div class="deck-eyebrow">07 · Communication Plan</div>
+                <h4 class="deck-title">Same decision, three audiences</h4>
+                <p class="deck-lede">The owner, the vendor, and the resident each need a different amount of detail.</p>
+                <div class="deck-comm-grid">
+                  <div class="deck-comm">
+                    <div class="to">To: Owner (Simulated)</div>
+                    <div class="msg mono">Subject: Unit 104 AC Replacement Recommendation
+
+Recommending replacement of the Unit 104 AC over further repair.
+
+System is approximately 3 years old but already reporting inconsistent cooling, well ahead of its expected lifespan. Labor/install warranty has lapsed; verifying whether the parts warranty still applies before approving repair spend.
+Repair quote: $450. Standard replacement: $1,200. Inverter replacement: $1,600 (+$400 over standard).
+
+Recommending the inverter system only if the final vendor quote and documented benefits justify the $400 premium. Standard replacement is the fallback if they don't.
+
+Requesting approval to proceed once the final quote is in.</div>
+                  </div>
+                  <div class="deck-comm">
+                    <div class="to">To: Suppliers (simulated 3-quote request)</div>
+                    <div class="msg mono">Request: Quote, standard &amp; inverter split AC, Unit 104
+Scope: Equipment, installation, and removal/disposal of existing unit
+Reason for replace: ~3-year-old system already showing inconsistent cooling, well ahead of expected lifespan, labor warranty lapsed
+Requested: Equipment price, install cost, warranty, energy-efficiency rating, correct capacity for Unit 104, estimated operating-cost savings
+Process (simulated): Same request modeled as sent to 3 suppliers per option, per standard procurement practice; quotes compared before a supplier is selected
+Access: Coordinate with property management office</div>
+                  </div>
+                  <div class="deck-comm">
+                    <div class="to">To: Resident (Simulated)</div>
+                    <div class="msg">"Thank you for reporting the cooling issue. We're reviewing replacement options for the AC system and will confirm the installation date as soon as it's scheduled. We appreciate your patience in the meantime."</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 08 TRACKING -->
+              <div class="deck-slide" data-slide-index="8">
+                <div class="deck-eyebrow">08 · Tracking &amp; KPIs</div>
+                <h4 class="deck-title">What a decision-support dashboard would watch</h4>
+                <p class="deck-lede">Across every equipment-reliability call, and where Unit 104's decision sits on it today.</p>
+                <div class="deck-card">
+                  <table class="deck-table">
+                    <thead><tr><th>KPI</th><th>Why it matters</th></tr></thead>
+                    <tbody>
+                      <tr><td style="text-transform:none;width:auto;">Repair cost as % of replacement cost</td><td>Spend efficiency</td></tr>
+                      <tr><td style="text-transform:none;width:auto;">3-quote procurement process followed (simulated)</td><td>Procurement integrity, fair pricing</td></tr>
+                      <tr><td style="text-transform:none;width:auto;">System age at replacement</td><td>Lifecycle planning</td></tr>
+                      <tr><td style="text-transform:none;width:auto;">Premium cost of efficiency upgrade vs. standard</td><td>Value justification</td></tr>
+                      <tr><td style="text-transform:none;width:auto;">Decision turnaround time</td><td>Resident experience</td></tr>
+                      <tr><td style="text-transform:none;width:auto;">Documented reasoning rate</td><td>Audit / owner trust</td></tr>
+                      <tr><td style="text-transform:none;width:auto;">Resident satisfaction after resolution</td><td>Retention risk</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="deck-status-grid">
+                  <div class="cell"><div class="label">Status</div><div class="val">Recommendation documented, pending final quote</div></div>
+                  <div class="cell"><div class="label">Recommendation</div><div class="val">Inverter, $1,600 (fallback: Standard, $1,200)</div></div>
+                  <div class="cell"><div class="label">Premium under evaluation</div><div class="val">+$400 vs. standard</div></div>
+                  <div class="cell"><div class="label">Next action</div><div class="val">Confirm final vendor quote, request budget approval</div></div>
+                </div>
+              </div>
+
+              <!-- 09 IMPACT -->
+              <div class="deck-slide" data-slide-index="9">
+                <div class="deck-eyebrow">09 · Design Aims (Observed: None)</div>
+                <h4 class="deck-title">What this workflow is designed to deliver</h4>
+                <p class="deck-lede">Observed: None. This is a simulation, not a live client. These are design aims, not results already achieved.</p>
+                <div class="deck-card">
+                  <p>Run consistently across a portfolio, a structured repair/replace/upgrade framework gives a property manager a defensible way to decide when the cheaper option isn't actually the better one, and when a premium option needs to prove its value before it's approved.</p>
+                </div>
+                <ul class="deck-impact">
+                  <li>Fewer repeat repairs on unreliable equipment</li>
+                  <li>Clearer justification when a higher-cost option is chosen</li>
+                  <li>More consistent equipment decisions across similar units</li>
+                  <li>Faster, better-documented owner approvals</li>
+                  <li>Clearer resident communication during equipment issues</li>
+                  <li>An audit trail for every repair-vs-replace-vs-upgrade call</li>
+                </ul>
+              </div>
+
+              <!-- 10 INSIGHTS -->
+              <div class="deck-slide" data-slide-index="10">
+                <div class="deck-eyebrow">10 · Operational Insights</div>
+                <h4 class="deck-title">What I'd build next</h4>
+                <p class="deck-lede">If this were a live portfolio, not a simulation.</p>
+                <div class="deck-reflect-grid">
+                  <div class="deck-reflect-col">
+                    <h6>What I'd improve next</h6>
+                    <ul>
+                      <li>Standard age/performance threshold for triggering a replace review</li>
+                      <li>A required warranty-status check (parts &amp; labor) before approving any repair spend</li>
+                      <li>A formal 3-supplier quote requirement for any equipment purchase above a set threshold</li>
+                      <li>A simple efficiency-premium justification checklist</li>
+                      <li>Templated owner approval memo for multi-option decisions</li>
+                      <li>Track cost-per-system over its lifetime</li>
+                      <li>Standard resident notification for approved replacements</li>
+                      <li>Decision log for every repair/replace/upgrade call</li>
+                    </ul>
+                  </div>
+                  <div class="deck-reflect-col">
+                    <h6>What I'd automate</h6>
+                    <ul>
+                      <li>Flag equipment past a defined age threshold for review</li>
+                      <li>Auto-calculate cost deltas across all options</li>
+                      <li>Owner approval request trigger once quotes are in</li>
+                      <li>Resident notification once installation is scheduled</li>
+                      <li>Equipment age tracking tied to unit records</li>
+                    </ul>
+                  </div>
+                  <div class="deck-reflect-col">
+                    <h6>Future risks to monitor</h6>
+                    <ul>
+                      <li>Rising repeat-repair rate on equipment failing before its expected lifespan portfolio-wide</li>
+                      <li>Premium upgrades approved without a documented efficiency case</li>
+                      <li>Approvals delayed past the risk window</li>
+                      <li>Resident dissatisfaction during the decision delay</li>
+                      <li>Inconsistent thresholds applied unit to unit</li>
+                      <li>Budget impact from deferred equipment replacements</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="deck-foot">
+              <button class="deck-btn deck-prev" type="button">← Prev</button>
+              <div class="deck-progress-track"><div class="deck-progress-bar"></div></div>
+              <span class="deck-count">01 / 11</span>
+              <button class="deck-btn deck-next" type="button">Next →</button>
+            </div>
+          </div>
+        </div>
+<p style="margin-top:32px;"><a class="btn line" href="../index.html#proof">← Back to all case studies</a></p>
+</div></main>
+<script>
+  // Full-documentation expand/collapse
+  document.querySelectorAll('.doc-toggle').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const panel = btn.nextElementSibling;
+      const willOpen = !panel.classList.contains('open');
+      panel.classList.toggle('open', willOpen);
+      btn.setAttribute('aria-expanded', willOpen);
+      btn.querySelector('.label').textContent = willOpen ? 'Hide full documentation' : 'View full documentation';
+    });
+  });
+
+  // Lightbox for proof screenshots
+  const lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.innerHTML = '<button class="lb-close" type="button">Close ✕</button><img alt="">';
+  document.body.appendChild(lightbox);
+  const lbImg = lightbox.querySelector('img');
+  function openLightbox(src, alt){ lbImg.src = src; lbImg.alt = alt || ''; lightbox.classList.add('open'); }
+  function closeLightbox(){ lightbox.classList.remove('open'); }
+  document.querySelectorAll('.case-visual.gallery img, .doc-shots img, .deck-evidence img').forEach(img=>{
+    img.addEventListener('click', ()=> openLightbox(img.src, img.alt));
+  });
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeLightbox(); });
+
+  // Collapsible case study decks, so the page isn't one long scroll by default
+  document.querySelectorAll('.deck-toggle').forEach(btn=>{
+    const key = btn.getAttribute('data-deck-toggle');
+    const deck = document.querySelector('.' + key + '-deck');
+    if(!deck) return;
+    btn.addEventListener('click', ()=>{
+      const isOpen = !deck.classList.contains('deck-collapsed');
+      deck.classList.toggle('deck-collapsed', isOpen);
+      btn.classList.toggle('open', !isOpen);
+      btn.innerHTML = isOpen
+        ? 'View full case study <span class="arrow">→</span>'
+        : 'Hide case study <span class="arrow">→</span>';
+      if(!isOpen){ deck.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  // Leasing case study - interactive slide deck
+  document.querySelectorAll('[data-deck]').forEach(deck=>{
+    const slides = Array.from(deck.querySelectorAll('.deck-slide'));
+    const tabs = Array.from(deck.querySelectorAll('.deck-tab'));
+    const prevBtn = deck.querySelector('.deck-prev');
+    const nextBtn = deck.querySelector('.deck-next');
+    const bar = deck.querySelector('.deck-progress-bar');
+    const count = deck.querySelector('.deck-count');
+    const total = slides.length;
+    let index = 0;
+
+    function render(){
+      slides.forEach((s,i)=> s.classList.toggle('active', i === index));
+      tabs.forEach((t,i)=> t.classList.toggle('active', i === index));
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === total - 1;
+      bar.style.width = ((index + 1) / total * 100) + '%';
+      count.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+    }
+
+    function goTo(i){
+      index = Math.max(0, Math.min(total - 1, i));
+      render();
+    }
+
+    tabs.forEach((t,i)=> t.addEventListener('click', ()=> goTo(i)));
+    prevBtn.addEventListener('click', ()=> goTo(index - 1));
+    nextBtn.addEventListener('click', ()=> goTo(index + 1));
+
+    // keyboard navigation, only while the deck is in view
+    let inView = false;
+    const deckIO = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ inView = e.isIntersecting; });
+    }, {threshold:0.3});
+    deckIO.observe(deck);
+    document.addEventListener('keydown', e=>{
+      if(!inView) return;
+      if(e.key === 'ArrowRight') goTo(index + 1);
+      if(e.key === 'ArrowLeft') goTo(index - 1);
+    });
+
+    // touch swipe
+    let touchX = null;
+    const viewport = deck.querySelector('.deck-viewport');
+    viewport.addEventListener('touchstart', e=>{ touchX = e.touches[0].clientX; }, {passive:true});
+    viewport.addEventListener('touchend', e=>{
+      if(touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if(Math.abs(dx) > 40){ dx < 0 ? goTo(index + 1) : goTo(index - 1); }
+      touchX = null;
+    }, {passive:true});
+
+    render();
+  });
+
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  items.forEach(i=>io.observe(i));
+</script>
+</body>
+</html>
