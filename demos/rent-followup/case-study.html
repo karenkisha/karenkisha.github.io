@@ -28,6 +28,13 @@ th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-alig
 th{background:var(--bg);font-family:'IBM Plex Mono',ui-monospace,monospace}
 .ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
 figure{margin:14px 0}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid #5B6472;border-radius:10px;padding:12px 14px}
+.item h3{margin:0;font-size:18px;color:#1F3A5F}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tag{font:600 12.5px 'IBM Plex Mono',ui-monospace,monospace;border:1px solid currentColor;border-radius:4px;padding:1px 7px}
+.said{font-style:italic;margin:4px 0 0}
+
 figure img{max-width:100%;border:1px solid var(--line);border-radius:10px}
 figcaption{font-size:14px;color:var(--mute);margin-top:4px}
 .todo{border:2px dashed var(--red);border-radius:10px;padding:14px;font:400 13.5px 'IBM Plex Mono',ui-monospace,monospace;color:var(--red)}
@@ -57,9 +64,9 @@ h1,h2,h3{color:#1F3A5F}
 <h2><span>4</span>Proposed solution</h2>
 <p>The app counts days late after the lease’s grace period and shows the one step due: log the flag, send a reminder, check in, or escalate. It sends payment talk and anything at Day 15 or later to the manager, and it never calculates fees, agrees a payment plan, or sends a notice.</p>
 
-<h2><span>5</span>Live demo and screenshots</h2>
+<h2><span>5</span>Live demo and examples</h2>
 <p><a href="index.html">Open the working demo</a>. Click Load sample data to see the examples.</p>
-<figure><img src="screenshots/01-escalate-day-15.png" alt="Unit 116 escalated at Day 15" onerror="this.closest('figure').style.display='none'"><div class="todo" style="display:none">Add screenshot: screenshots/01-escalate-day-15.png<br>Load sample data. Capture the Unit 116 card with DO NOW: ESCALATE TO THE MANAGER.</div><figcaption>Decision 1: Unit 116 is 15 days late, so the next step is to escalate to the manager.</figcaption></figure><figure><img src="screenshots/02-route-to-manager.png" alt="Unit 118 routed to the manager" onerror="this.closest('figure').style.display='none'"><div class="todo" style="display:none">Add screenshot: screenshots/02-route-to-manager.png<br>Capture the Unit 118 card with ROUTE TO MANAGER.</div><figcaption>Decision 2: the tenant asked about a payment plan, so the app routes it to the manager.</figcaption></figure><figure><img src="screenshots/03-bank-details-flag.png" alt="Unit 103 bank details flagged" onerror="this.closest('figure').style.display='none'"><div class="todo" style="display:none">Add screenshot: screenshots/03-bank-details-flag.png<br>Capture the Unit 103 card with REMOVE BANK DETAILS.</div><figcaption>Decision 3: a note contains a bank account number, so the app tells the VA to remove it.</figcaption></figure>
+<figure><div class="item" style="border-left-color:var(--red);"><h3>Unit 116 · $1,750</h3><div class="meta">T-116 · Due Nov 14, 2026 · Grace 0 days · Lease: not on file</div><div class="tags"><span class="tag" style="color:var(--red)">DO NOW: ESCALATE TO THE MANAGER (Day 15+)</span><span class="tag" style="color:#5B6472">15 DAYS LATE</span><span class="tag" style="color:#7E6A4A">ADD LEASE REFERENCE</span></div></div><figcaption>Decision 1: Unit 116 is 15 days late, so the next step is to escalate to the manager.</figcaption></figure><figure><div class="item" style="border-left-color:#7E6A4A;"><h3>Unit 118 · $1,900</h3><div class="meta">T-118 · Due Nov 20, 2026 · Grace 3 days · Lease: Section 5, page 3</div><div class="tags"><span class="tag" style="color:#7E6A4A">WAIT 1 day, then check in with the tenant (day 7 to 10)</span><span class="tag" style="color:#5B6472">6 DAYS LATE</span><span class="tag" style="color:var(--red)">ROUTE TO MANAGER</span></div></div><figcaption>Decision 2: the tenant asked about a payment plan, so the app routes it to the manager.</figcaption></figure><figure><div class="item" style="border-left-color:#7E6A4A;"><h3>Unit 103 · $1,680</h3><div class="meta">T-103 · Due Nov 19, 2026 · Grace 0 days · Lease: Section 5, page 3</div><div class="tags"><span class="tag" style="color:#7E6A4A">DO NOW: CHECK IN WITH THE TENANT (Day 7 to 10)</span><span class="tag" style="color:#5B6472">10 DAYS LATE</span><span class="tag" style="color:var(--red)">REMOVE BANK DETAILS</span></div></div><figcaption>Decision 3: a note contains a bank account number, so the app tells the VA to remove it.</figcaption></figure>
 
 <h2><span>6</span>Main functionality</h2>
 <ul><li>Counts days late from the due date plus the lease’s grace period. Day 1 is the first day after that.</li><li>Shows the next step from the Property Management rhythm: Day 1 flag, Day 3 reminder, Day 7 check-in, Day 15 escalate. It catches up on any step that was missed.</li><li>Sends payment-plan, extension, and late-fee talk to the manager, and records the manager’s decision.</li><li>Flags a missing lease reference, and flags bank or card details in a note so they can be removed.</li><li>Writes a status update for the manager, a summary line with the total unpaid, and a CSV export.</li></ul>

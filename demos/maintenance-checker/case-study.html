@@ -28,6 +28,13 @@ th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-alig
 th{background:var(--bg);font-family:'IBM Plex Mono',ui-monospace,monospace}
 .ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
 figure{margin:14px 0}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid #5B6472;border-radius:10px;padding:12px 14px}
+.item h3{margin:0;font-size:18px;color:#1F3A5F}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tag{font:600 12.5px 'IBM Plex Mono',ui-monospace,monospace;border:1px solid currentColor;border-radius:4px;padding:1px 7px}
+.said{font-style:italic;margin:4px 0 0}
+
 figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
 figcaption{font-size:14px;color:var(--mute);margin-top:4px}
 a{color:var(--red)}
@@ -56,9 +63,9 @@ h1,h2,h3{color:#1F3A5F}
 <h2><span>4</span>Proposed solution</h2>
 <p>The app checks each request against 60 days of history for the same unit and issue, flags repeats, and sorts urgent from not urgent. It sends anything above the manager’s spending cap, and any safety issue, to the manager, and it tracks vendor follow-ups until the tenant confirms the fix.</p>
 
-<h2><span>5</span>Live demo and screenshots</h2>
+<h2><span>5</span>Live demo and examples</h2>
 <p><a href="index.html">Open the working demo</a>. Click Load sample data to see the Unit 104 story. </p>
-<figure><img src="screenshots/01-repeat-flag.png" alt="Unit 104 request flagged as a repeat" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>Decision 1: the app flags a third leak report on Unit 104 as a repeat and asks for a root-cause inspection.</figcaption></figure><figure><img src="screenshots/02-gas-escalation.png" alt="Gas smell escalated to the manager" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>Decision 2: a gas smell goes to the manager right away. No dispatch. In a real engagement, my triage SOP also tells the tenant to call 911 first. This demo does not message tenants.</figcaption></figure><figure><img src="screenshots/03-over-cap.png" alt="Estimate above the cap sent for approval" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>Decision 3: a $2,400 AC estimate goes to the manager for approval before any dispatch.</figcaption></figure>
+<figure><div class="item" style="border-left-color:var(--blue);"><h3>Unit 104 · Plumbing / leak</h3><div class="meta">T-104 · Reported Nov 29, 7:03 PM · Status: New · Est. $150</div><div class="tags"><span class="tag" style="color:var(--blue)">DISPATCH + REQUEST ROOT-CAUSE INSPECTION (within cap)</span><span class="tag" style="color:#5B6472">Not urgent (2–5 business days)</span><span class="tag" style="color:#7E6A4A">REPEAT: 3 reports in 60 days</span></div><p class="said">“Kitchen sink is leaking again.”</p></div><figcaption>Decision 1: the app flags a third leak report on Unit 104 as a repeat and asks for a root-cause inspection.</figcaption></figure><figure><div class="item" style="border-left-color:var(--red);"><h3>Unit 203 · Electrical</h3><div class="meta">T-203 · Reported Nov 29, 8:03 PM · Status: New · Cost unknown</div><div class="tags"><span class="tag" style="color:var(--red)">ESCALATE TO MANAGER NOW</span><span class="tag" style="color:var(--red)">URGENT (same day): safety</span><span class="tag" style="color:var(--red)">SAFETY WORDS FOUND</span></div><p class="said">“I smell gas near the stove.”</p></div><figcaption>Decision 2: a gas smell goes to the manager right away. No dispatch. In a real engagement, my triage SOP also tells the tenant to call 911 first. This demo does not message tenants.</figcaption></figure><figure><div class="item" style="border-left-color:#7E6A4A;"><h3>Unit 107 · HVAC</h3><div class="meta">T-107 · Reported Nov 26, 9:03 PM · Status: New · Est. $2400</div><div class="tags"><span class="tag" style="color:var(--red)">SEND TO MANAGER FOR APPROVAL</span><span class="tag" style="color:#5B6472">Not urgent (2–5 business days)</span><span class="tag" style="color:#7E6A4A">OVER CAP ($2400 vs $250)</span></div><p class="said">“AC blows warm air. Is replacing it worth it?”</p></div><figcaption>Decision 3: a $2,400 AC estimate goes to the manager for approval before any dispatch.</figcaption></figure>
 
 <h2><span>6</span>Main functionality</h2>
 <ul>
