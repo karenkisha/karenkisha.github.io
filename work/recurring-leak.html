@@ -10,7 +10,7 @@
 <meta property="og:description" content="Tenant communication, maintenance triage, and leasing workflows, practiced in an AppFolio training environment. 4 case studies and 3 working demos, all labeled as simulated practice work.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karenkisha.github.io/">
-<meta property="og:image" content="https://karenkisha.github.io/images/og-preview.png">
+<meta property="og:image" content="https://karenkisha.github.io/images/og-preview-navy.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -364,8 +364,13 @@
   @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
 
   /* scroll reveal */
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
-  .reveal.show{opacity:1;transform:translateY(0);}
+  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .js .reveal.show{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;}}
+  [id]{scroll-margin-top:96px;}
+  .pilot-right .btn.solid, footer .btn.solid{background:#fff;color:var(--navy);}
+  .pilot-right .btn.solid:hover, footer .btn.solid:hover{background:#E8ECF1;}
+  .lb-close:focus-visible, img.zoomable:focus-visible, .tool-chip:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
 
   /* ---------- LEASING CASE STUDY · INTERACTIVE SLIDE DECK ---------- */
   .leasing-deck,.decision-deck{margin-top:32px;}
@@ -518,6 +523,7 @@ section.demos{padding:20px 0 96px;}
 .demo-btns .btn{padding:11px 18px;font-size:14px;}
 .demos-foot{font-family:'Inter',sans-serif;font-size:13.5px;color:var(--charcoal-soft);margin-top:22px;}
 </style>
+<script>document.documentElement.classList.add('js');window.addEventListener('load',function(){if(!window.__revealReady){document.documentElement.classList.remove('js');}});</script>
 </head>
 <body>
 <nav class="topnav"><div class="wrap"><a class="brand" href="../index.html#proof">← Back to portfolio</a><a class="nav-cta" href="https://cal.com/karenkisha/intro-call" target="_blank" rel="noopener">Book a 15-minute intro call</a></div></nav>
@@ -599,7 +605,7 @@ section.demos{padding:20px 0 96px;}
               <div class="deck-slide" data-slide-index="3">
                 <div class="deck-eyebrow">03 · Problem Analysis</div>
                 <h4 class="deck-title">What was actually being solved</h4>
-                <p class="deck-lede">A third report on the same issue needed more than another visit, it needed a review of the pattern, a priority call, and a fix that would actually hold, all inside AppFolio, the way a live client engagement would run it.</p>
+                <p class="deck-lede">A third report on the same issue needed more than another visit, it needed a review of the pattern, a priority call, and a fix that would actually hold, all inside the AppFolio practice site, the way I'd run it for a client.</p>
                 <div class="deck-card">
                   <h5>Root cause</h5>
                   <p>The real challenge wasn't scheduling another vendor visit; it was recognizing that two prior symptom-only repairs meant the underlying cause had never been diagnosed, and treating this ticket the same way a third time would have repeated the same outcome.</p>
@@ -890,10 +896,15 @@ Contact: Property Management Office</div>
   lightbox.innerHTML = '<button class="lb-close" type="button">Close ✕</button><img alt="">';
   document.body.appendChild(lightbox);
   const lbImg = lightbox.querySelector('img');
-  function openLightbox(src, alt){ lbImg.src = src; lbImg.alt = alt || ''; lightbox.classList.add('open'); }
-  function closeLightbox(){ lightbox.classList.remove('open'); }
+  const lbClose = lightbox.querySelector('.lb-close');
+  let lbReturn = null;
+  function openLightbox(src, alt, from){ lbImg.src = src; lbImg.alt = alt || ''; lbReturn = from || null; lightbox.classList.add('open'); lbClose.focus(); }
+  function closeLightbox(){ if(!lightbox.classList.contains('open')) return; lightbox.classList.remove('open'); if(lbReturn) lbReturn.focus(); }
   document.querySelectorAll('.case-visual.gallery img, .doc-shots img, .deck-evidence img').forEach(img=>{
-    img.addEventListener('click', ()=> openLightbox(img.src, img.alt));
+    img.classList.add('zoomable'); img.setAttribute('tabindex','0'); img.setAttribute('role','button');
+    img.setAttribute('aria-label', (img.alt ? img.alt + '. ' : '') + 'Open larger view');
+    img.addEventListener('click', ()=> openLightbox(img.src, img.alt, img));
+    img.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(img.src, img.alt, img); } });
   });
   lightbox.addEventListener('click', closeLightbox);
   document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeLightbox(); });
@@ -969,6 +980,7 @@ Contact: Property Management Office</div>
     render();
   });
 
+  window.__revealReady = true;
   const items = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });

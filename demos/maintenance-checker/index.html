@@ -246,9 +246,10 @@ function render(){
   document.getElementById("chips").innerHTML = chips.map(function(k){
     return "<div class=\"chip\" style=\"border-top-color:"+k[2]+"\"><b>"+k[1]+"</b><span>"+k[0]+"</span></div>";
   }).join("");
+  var pl = function(n, one, many){ return n + " " + (n === 1 ? one : many); };
   document.getElementById("summaryText").textContent =
-    "Today: " + c.urg + " urgent (" + c.late + " not dispatched after " + URGENT_HOURS + " hours) and " + (c.open - c.urg) + " not urgent open requests. Of these, " + c.esc + " to escalate to you, " + c.appr + " waiting on your approval, " + c.rep +
-    " repeat issues needing a root-cause inspection, " + c.fol + " vendor follow-ups due, " + c.vend + " vendors not responding, " + c.ver + " waiting on a tenant check before closing.";
+    "Today: " + c.urg + " urgent (" + c.late + " not dispatched after " + URGENT_HOURS + " hours) and " + pl(c.open - c.urg, "not urgent open request", "not urgent open requests") + ". Of these, " + c.esc + " to escalate to you, " + c.appr + " waiting on your approval, " +
+    pl(c.rep, "repeat issue", "repeat issues") + " needing a root-cause inspection, " + pl(c.fol, "vendor follow-up", "vendor follow-ups") + " due, " + pl(c.vend, "vendor", "vendors") + " not responding, " + c.ver + " waiting on a tenant check before closing.";
 
   var wk = nowMs - 7*DAY, opened = 0, closedWk = 0, asks = [];
   rows.forEach(function(x){

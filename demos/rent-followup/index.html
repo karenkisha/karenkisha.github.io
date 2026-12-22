@@ -203,9 +203,10 @@ function render(){
   var chips = [["Escalate to manager",c.esc,"var(--red)"],["Check-ins due",c.chk,"var(--amber)"],["Reminders due",c.rem,"var(--amber)"],["Flags to log",c.flag,"var(--amber)"],["Tenant raised payment issue",c.route,"var(--blue)"],["Paid",c.paid,"var(--green)"],["Late and unpaid",money(c.owed),"var(--ink)"]];
   document.getElementById("chips").innerHTML = chips.map(function(k){ return "<div class=\"chip\" style=\"border-top-color:"+k[2]+"\"><b>"+k[1]+"</b><span>"+k[0]+"</span></div>"; }).join("");
   var lateCount = rows.filter(function(x){ return !x.r.paid && x.r.late >= 1; }).length;
+  var pl = function(n, one, many){ return n + " " + (n === 1 ? one : many); };
   document.getElementById("summaryText").textContent =
-    "Today: " + lateCount + " accounts late, " + money(c.owed) + " unpaid. " + c.esc + " to escalate to you, " + c.chk + " check-ins due, " + c.rem +
-    " reminders due, " + c.flag + " late flags to log. " + c.route + " tenants raised a payment issue for your decision.";
+    "Today: " + pl(lateCount, "account", "accounts") + " late, " + money(c.owed) + " unpaid. " + c.esc + " to escalate to you, " + pl(c.chk, "check-in", "check-ins") + " due, " +
+    pl(c.rem, "reminder", "reminders") + " due, " + pl(c.flag, "late flag", "late flags") + " to log. " + pl(c.route, "tenant", "tenants") + " raised a payment issue for your decision.";
 
   var list = document.getElementById("list");
   if(!rows.length){ list.innerHTML = "<div class=\"empty\">No accounts yet. Add a rent account above or choose Load sample data.</div>"; return; }

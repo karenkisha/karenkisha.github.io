@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- BOOKING LINK: replace every https://cal.com/karenkisha/intro-call with your Calendly link before uploading. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -11,7 +10,7 @@
 <meta property="og:description" content="Tenant communication, maintenance triage, and leasing workflows, practiced in an AppFolio training environment. 4 case studies and 3 working demos, all labeled as simulated practice work.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karenkisha.github.io/">
-<meta property="og:image" content="https://karenkisha.github.io/images/og-preview.png">
+<meta property="og:image" content="https://karenkisha.github.io/images/og-preview-navy.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -386,8 +385,13 @@
   .record-approve{display:inline-block;background:var(--navy);color:#fff;font-weight:600;font-size:12px;border-radius:20px;padding:2px 10px;margin-right:6px;}
   @media (max-width:560px){.record-rows div{grid-template-columns:1fr;gap:0;}.record-rows dt{font-size:12.5px;}}
   /* scroll reveal */
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
-  .reveal.show{opacity:1;transform:translateY(0);}
+  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .js .reveal.show{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;}}
+  [id]{scroll-margin-top:96px;}
+  .pilot-right .btn.solid, footer .btn.solid{background:#fff;color:var(--navy);}
+  .pilot-right .btn.solid:hover, footer .btn.solid:hover{background:#E8ECF1;}
+  .lb-close:focus-visible, img.zoomable:focus-visible, .tool-chip:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
 
   /* ---------- LEASING CASE STUDY · INTERACTIVE SLIDE DECK ---------- */
   .leasing-deck,.decision-deck{margin-top:32px;}
@@ -540,6 +544,7 @@ section.demos{padding:20px 0 96px;}
 .demo-btns .btn{padding:11px 18px;font-size:14px;}
 .demos-foot{font-family:'Inter',sans-serif;font-size:13.5px;color:var(--charcoal-soft);margin-top:22px;}
 </style>
+<script>document.documentElement.classList.add('js');window.addEventListener('load',function(){if(!window.__revealReady){document.documentElement.classList.remove('js');}});</script>
 </head>
 <body>
 
@@ -598,7 +603,7 @@ section.demos{padding:20px 0 96px;}
 <section class="services" id="services">
   <div class="wrap">
     <div class="sect-head reveal">
-      <span class="eyebrow">What I take off your plate</span>
+      <span class="eyebrow">Services</span>
       <h2>Three areas I take off your plate</h2>
       <p>I focus on the three areas that cause the most daily friction, and take responsibility for the follow-through.</p>
     </div>
@@ -813,7 +818,7 @@ section.demos{padding:20px 0 96px;}
           </ul>
         </div>
         <div class="case-cols two">
-          <div><b>Outcome</b><p><b>Observed:</b> None. No client work and no measured results.</p><p style="margin-top:8px;"><b>Estimated / Design Aims:</b> Designed to give the property manager and owner one page to approve from. Aims to give the property manager a written comparison to decide from.</p></div>
+          <div><b>Outcome</b><p><b>Observed:</b> None. No client work and no measured results.</p><p style="margin-top:8px;"><b>Estimated / Design Aims:</b> Designed to give the property manager and owner one page to approve from. Aims to show the cost gap between options before any spend is approved.</p></div>
           <div><b>Limits</b><p>This piece does not cover:</p>
             <ul>
               <li>Deciding to repair or replace, or approving the spend. The property manager decides.</li>
@@ -1091,7 +1096,7 @@ section.demos{padding:20px 0 96px;}
 
     <div style="margin-top:36px;padding-top:36px;border-top:1px solid var(--line);max-width:680px;">
       <h3 style="font-size:18px;margin:0 0 12px;">"Who do you work best with?"</h3>
-      <p style="font-size:14px;color:var(--charcoal-soft);line-height:1.7;margin:0;">Managers who want ownership handled instead of tasks micromanaged, who communicate clearly, and who respect the agreed scope and response times. I'm built for a long-term working relationship, not a one-off rush job.</p>
+      <p style="font-size:14px;color:var(--charcoal-soft);line-height:1.7;margin:0;">Managers who want ownership handled instead of tasks micromanaged, who communicate clearly, and who respect the agreed scope. I'm built for a long-term working relationship, not a one-off rush job.</p>
     </div>
 
   </div>
@@ -1137,16 +1142,26 @@ section.demos{padding:20px 0 96px;}
     track.setAttribute('aria-label', label);
     const live = tools.map(chip).join('');
     const n = tools.length;
-    const SPEED = 0.45; // px per frame, constant, never stops
+    const SPEED = 0.45; // px per frame; pauses on hover or focus, off with reduced motion
     let x = 0, period = 0, openChip = null;
 
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = false;
+    ['mouseenter','focusin'].forEach(ev=>track.addEventListener(ev, ()=>{ paused = true; }));
+    ['mouseleave','focusout'].forEach(ev=>track.addEventListener(ev, ()=>{ paused = false; }));
+
     function build(){
+      if(reduce){
+        track.innerHTML = live; track.style.flexWrap = 'wrap'; track.style.width = 'auto'; track.style.transform = 'none';
+        openChip = null; bindChips(); return;
+      }
       track.innerHTML = live;
       const base = track.scrollWidth || 1;
       const copies = Math.max(3, Math.ceil((Math.max(window.innerWidth, 1920) * 1.5) / base) + 1);
       track.innerHTML = live.repeat(copies);
       const kids = track.children;
       period = kids[n].offsetLeft - kids[0].offsetLeft; // exact width of one full set
+      Array.from(kids).forEach((k,i)=>{ if(i >= n){ k.setAttribute('tabindex','-1'); k.setAttribute('aria-hidden','true'); } });
       openChip = null;
       bindChips();
     }
@@ -1159,6 +1174,7 @@ section.demos{padding:20px 0 96px;}
           if(willOpen){ el.classList.add('open'); el.setAttribute('aria-expanded','true'); openChip = el; }
           else { openChip = null; }
         });
+        el.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); el.click(); } });
       });
     }
 
@@ -1167,12 +1183,14 @@ section.demos{padding:20px 0 96px;}
     window.addEventListener('resize', build);
 
     function frame(){
-      x -= SPEED;
-      if(period > 0 && x <= -period) x += period;
-      track.style.transform = 'translateX(' + x + 'px)';
+      if(!paused){
+        x -= SPEED;
+        if(period > 0 && x <= -period) x += period;
+        track.style.transform = 'translateX(' + x + 'px)';
+      }
       requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    if(!reduce) requestAnimationFrame(frame);
   }
   buildSmoothMarquee('marqueeTrackA', pmTools.concat(productivityTools), 'Tools I use');
 
@@ -1193,10 +1211,15 @@ section.demos{padding:20px 0 96px;}
   lightbox.innerHTML = '<button class="lb-close" type="button">Close ✕</button><img alt="">';
   document.body.appendChild(lightbox);
   const lbImg = lightbox.querySelector('img');
-  function openLightbox(src, alt){ lbImg.src = src; lbImg.alt = alt || ''; lightbox.classList.add('open'); }
-  function closeLightbox(){ lightbox.classList.remove('open'); }
+  const lbClose = lightbox.querySelector('.lb-close');
+  let lbReturn = null;
+  function openLightbox(src, alt, from){ lbImg.src = src; lbImg.alt = alt || ''; lbReturn = from || null; lightbox.classList.add('open'); lbClose.focus(); }
+  function closeLightbox(){ if(!lightbox.classList.contains('open')) return; lightbox.classList.remove('open'); if(lbReturn) lbReturn.focus(); }
   document.querySelectorAll('.case-visual.gallery img, .doc-shots img, .deck-evidence img').forEach(img=>{
-    img.addEventListener('click', ()=> openLightbox(img.src, img.alt));
+    img.classList.add('zoomable'); img.setAttribute('tabindex','0'); img.setAttribute('role','button');
+    img.setAttribute('aria-label', (img.alt ? img.alt + '. ' : '') + 'Open larger view');
+    img.addEventListener('click', ()=> openLightbox(img.src, img.alt, img));
+    img.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(img.src, img.alt, img); } });
   });
   lightbox.addEventListener('click', closeLightbox);
   document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeLightbox(); });
@@ -1272,6 +1295,7 @@ section.demos{padding:20px 0 96px;}
     render();
   });
 
+  window.__revealReady = true;
   const items = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });

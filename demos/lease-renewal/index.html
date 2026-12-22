@@ -199,7 +199,7 @@ function render(){
   document.getElementById("chips").innerHTML = chips.map(function(k){ return "<div class=\"chip\" style=\"border-top-color:"+k[2]+"\"><b>"+k[1]+"</b><span>"+k[0]+"</span></div>"; }).join("");
   document.getElementById("summaryText").textContent =
     "Today: " + c.exp + " expired with no renewal, " + c.esc + " open with 30 days or less, " + c.w60 + " in the 60-day window, " + c.w90 +
-    " in the 90-day window. " + c.owner + " need an owner decision, " + c.tenant + " are waiting on a tenant reply, " + c.done + " renewed.";
+    " in the 90-day window. " + c.owner + (c.owner === 1 ? " needs" : " need") + " an owner decision, " + c.tenant + (c.tenant === 1 ? " is" : " are") + " waiting on a tenant reply, " + c.done + " renewed.";
 
   var list = document.getElementById("list");
   if(!rows.length){ list.innerHTML = "<div class=\"empty\">No leases yet. Add a lease above or choose Load sample data.</div>"; return; }
