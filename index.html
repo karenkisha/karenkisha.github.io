@@ -1044,7 +1044,8 @@ section.demos{padding:20px 0 96px;}
         <p style="font-size:13px;color:var(--charcoal-soft);margin-top:6px;">Give me your maintenance follow-up. Let me show you how I work.</p>
         <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--sage-deep);margin-top:22px;">Included</p>
         <ul class="pilot-list">
-          <li>Scope: maintenance follow-through for up to 50 units, over 30 days, with up to 20 hours of work</li>
+          <li>Scope: maintenance follow-through for up to 25 units and 15 repairs, over 30 days, with up to 20 hours of work</li>
+          <li>Repairs already open at the start count toward the 15. Return visits for the same problem do not count again</li>
           <li>A 60-day history check before a vendor is sent, so repeat issues get flagged</li>
           <li>Every request logged, with its status and next step</li>
           <li>Each repair followed up until the tenant confirms the fix, or it's escalated to you</li>
@@ -1061,7 +1062,7 @@ section.demos{padding:20px 0 96px;}
       </div>
       <div class="pilot-right">
         <div class="price">$500</div>
-        <p class="price-note">Flat, maintenance only, up to 50 units, 30 days. $250 before the start and $250 on day 30. No long contract.</p>
+        <p class="price-note">Flat, maintenance only, up to 25 units and 15 repairs, 30 days. $250 before the start and $250 on day 30. No long contract.</p>
         <p class="price-note">Coverage: Monday to Friday, 11 AM to 3 PM ET (8 AM to 12 PM PT). During those hours, I send urgent repairs to a vendor you've approved, within your spending cap, and tell you right away. Your emergency line stays in place at all hours for emergencies and safety issues, like a gas smell. I log any overnight emergencies at the start of my next shift.</p>
         <p class="price-note">Access: separate login, limited role, 2FA. I use AI tools with your data only if you agree in writing.</p>
         <a class="btn solid" style="margin-top:18px;display:inline-block;" href="https://cal.com/karenkisha/intro-call" target="_blank" rel="noopener">Book a 15-minute intro call</a>
@@ -1093,7 +1094,7 @@ section.demos{padding:20px 0 96px;}
 
     <div style="margin-top:36px;padding-top:36px;border-top:1px solid var(--line);max-width:680px;">
       <h3 style="font-size:18px;margin:0 0 12px;">"What happens during the pilot?"</h3>
-      <p style="font-size:14px;color:var(--charcoal-soft);line-height:1.7;margin:0;">We agree on a maintenance scope for up to 50 units over 30 days, with up to 20 hours of work. In week 1, I set up access, learn your rules, and count what is open. After that, I follow up on live repairs and send a written update every Friday. I check in with clear status updates, document what I do, and flag anything outside scope rather than guess. If I make a mistake, I tell you right away, what I've done to fix it, and what I recommend next. At the end, we look at what worked and whether to continue.</p>
+      <p style="font-size:14px;color:var(--charcoal-soft);line-height:1.7;margin:0;">We agree on a maintenance scope for up to 25 units and 15 repairs over 30 days, with up to 20 hours of work. In week 1, I set up access, learn your rules, and count what is open. After that, I follow up on live repairs and send a written update every Friday. I check in with clear status updates, document what I do, and flag anything outside scope rather than guess. If I make a mistake, I tell you right away, what I've done to fix it, and what I recommend next. At the end, we look at what worked and whether to continue.</p>
     </div>
 
     <div style="margin-top:36px;padding-top:36px;border-top:1px solid var(--line);max-width:680px;">
@@ -1318,5 +1319,113 @@ section.demos{padding:20px 0 96px;}
   }
 </script>
 
+<!-- FRONT DESK: website receptionist. Fixed answers only. No AI, no API, and nothing typed here is sent or saved -->
+<style>
+  .fd-open{position:fixed;right:20px;bottom:20px;z-index:60;min-height:48px;padding:12px 20px;border:0;border-radius:24px;background:var(--navy);color:#fff;font:600 15px/1.3 'Inter',sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(21,42,69,.3);}
+  .fd-open:hover{background:var(--navy-deep);}
+  .fd{position:fixed;right:20px;bottom:20px;z-index:70;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100vh - 40px));height:min(600px,calc(100dvh - 40px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--taupe);border-radius:16px;overflow:hidden;box-shadow:0 16px 48px rgba(21,42,69,.3);font-size:15px;line-height:1.5;}
+  .fd[hidden],.fd-open[hidden]{display:none;}
+  .fd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 18px;background:var(--navy);color:#fff;}
+  .fd-head h2{color:#fff;font-size:20px;}.fd-head p{margin:2px 0 0;font-size:13px;color:#DCE4EF;}
+  .fd-head button{flex:none;min-height:44px;padding:8px 14px;border:1px solid #8FA6C4;border-radius:8px;background:none;color:#fff;font:600 14px 'Inter',sans-serif;cursor:pointer;}
+  .fd-log{flex:1;overflow-y:auto;padding:16px;background:var(--page);}
+  .fd-log p{margin:0 0 10px;padding:10px 14px;border-radius:12px;max-width:90%;width:fit-content;overflow-wrap:anywhere;white-space:pre-line;}
+  .fd-log .a{background:#fff;border:1px solid var(--line);}.fd-log .q{background:var(--navy);color:#fff;margin-left:auto;}
+  .fd-acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;}
+  .fd-acts button,.fd-acts a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:1px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font:600 14px/1.3 'Inter',sans-serif;text-align:left;text-decoration:none;cursor:pointer;}
+  .fd-acts a.go{background:var(--navy);color:#fff;}
+  .fd form{display:flex;gap:8px;padding:12px 12px 6px;border-top:1px solid var(--line);}
+  .fd input{flex:1;min-width:0;min-height:44px;padding:8px 12px;border:1px solid #8A95A6;border-radius:8px;font:16px 'Inter',sans-serif;color:var(--charcoal);}
+  .fd form button{min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:var(--navy);color:#fff;font:600 15px 'Inter',sans-serif;cursor:pointer;}
+  .fd small{padding:0 14px 12px;font-size:12.5px;color:var(--charcoal-soft);}
+  .fd :focus-visible,.fd-open:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .fd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  @media (max-width:480px){.fd{right:12px;bottom:12px;}.fd-open{right:12px;bottom:12px;}}
+  @media print{.fd,.fd-open{display:none;}}
+</style>
+<button class="fd-open" id="fdOpen" type="button" aria-haspopup="dialog" aria-controls="fd">Ask the front desk</button>
+<div class="fd" id="fd" role="dialog" aria-labelledby="fdT" hidden>
+  <div class="fd-head"><div><h2 id="fdT">Front Desk</h2><p>Automated guide, not a live person</p></div><button type="button" id="fdX">Close</button></div>
+  <div class="fd-log" id="fdLog" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+  <form id="fdF"><label class="fd-sr" for="fdI">Your question</label><input id="fdI" maxlength="200" autocomplete="off" placeholder="Type a question"><button>Ask</button></form>
+  <small>What you type stays on this page. It is not sent or saved.</small>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const CAL = 'https://cal.com/karenkisha/intro-call', MAIL = 'karenkisha.sabaiton@gmail.com';
+  const BOOK = ['Book a 15-minute call', CAL, 1], EMAIL = ['Email Kisha', 'mailto:' + MAIL + '?subject=Question%20from%20your%20website'];
+  // To change an answer, edit the text in t. k = words that find it. b = buttons: a name from this list, or [label, link]
+  const DESK = {
+    repairs:  {l:'Repairs keep getting stuck', k:['repair','maintenance','vendor','plumber','work order','leak','follow up','follow-up','hvac','fix'],
+      t:"That's Kisha's main focus. She checks the unit's 60-day history, follows up with the vendor, updates the tenant and keeps the repair open until the fix is confirmed.\n\nYou approve spend above your cap and anything involving safety.",
+      b:['pilot',['See the repeat leak sample','work/recurring-leak.html'],BOOK]},
+    messages: {l:'Too many tenant messages', k:['message','inbox','communication','reply','replies','respond','tenant messages','email tenants','email my tenants','text tenants','message tenants'],
+      t:"Kisha logs each tenant message, replies with templates you approve and tracks it to a clear next step. Anything about rent, lease terms or legal matters goes to you.\n\nThe 30-day pilot covers maintenance only, so this would come after it.",
+      b:['pilot',BOOK]},
+    leasing:  {l:'Leasing and renewals', k:['leasing','lease','renewal','application','screening','applicant','showing','vacancy','vacant'],
+      t:"Kisha tracks applications against your written criteria and sends 90, 60 and 30-day renewal reminders. You decide on approvals, rent and lease terms.\n\nThe 30-day pilot covers maintenance only, so this would come after it.",
+      b:[['See the screening sample','work/leasing-screening.html'],BOOK]},
+    pilot:    {l:'What does the pilot cost?', k:['pilot','price','pricing','cost','rate','how much','fee','charge','package','trial','payment','contract'],
+      t:"$500 flat for 30 days. It covers maintenance follow-through for up to 25 units, 15 repairs and 20 hours of work.\n\nYou pay $250 before the start and $250 on day 30. There is no long contract.",
+      b:[['See the full scope','#pilot'],BOOK]},
+    after:    {l:'What happens after 30 days?', k:['after the pilot','after 30','monthly','retainer','long term','long-term','continue'],
+      t:"You and Kisha review the results on day 30. If it worked and you want to continue, you agree on a monthly retainer together.", b:['pilot',BOOK]},
+    appfolio: {l:'Do you know AppFolio?', k:['appfolio','software','buildium','yardi','system','tools','notion'],
+      t:"Kisha has AppFolio practice experience on a simulated property: a leasing pipeline and a maintenance ticket from intake to close-out. It is training practice, not client work.\n\nUse something else? Ask her on the call.",
+      b:[['See the case studies','#proof'],BOOK]},
+    exp:      {l:'What is your experience?', k:['experience','background','who are you','who is','hotel','client','reference','testimonial','about','resume'],
+      t:"Kisha has 5+ years in hotel operations and accounting. She was a Hotel In-Charge, and now works on property management operations.\n\nShe has not had a paid property management client yet. Her case studies are simulated, and they say so.",
+      b:[['See the case studies','#proof'],['Read about Kisha','#about'],BOOK]},
+    ai:       {l:'Do you use AI?', k:['ai','artificial intelligence','automation','automate','chatgpt','claude','privacy','data','security'],
+      t:"Only if you agree in writing. AI can help with tracking and drafts behind the scenes. Tenant messages still need your approval, or a template you already approved.\n\nThis front desk uses fixed answers, not AI.", b:['pilot',BOOK]},
+    hours:    {l:'When are you available?', k:['hour','hours','time zone','timezone','available','availability','schedule','weekend','after hours','after-hours','night','phone','call me','24/7','where','location','philippines'],
+      t:"Kisha is in the Philippines and covers Monday to Friday, 11 AM to 3 PM ET.\n\nThe pilot uses written channels only, with no phone calls. Your emergency line stays in place at all hours.", b:[BOOK]},
+    fit:      {l:'Is this right for my size?', k:['how many units','doors','units','size','portfolio','small','landlord','staff','assistant','team'],
+      t:"Kisha works best with independent US managers who have 50 to 100 doors. The pilot starts small, with up to 25 units in one building or group.\n\nIf you already have staff, she works alongside them.", b:['pilot',BOOK]},
+    book:     {l:'Book a call', k:['book','meeting','appointment','intro call','talk','speak','contact','email','hire','start','reach'],
+      t:"The intro call takes 15 minutes. You can also email " + MAIL + ".", b:[BOOK,EMAIL]},
+    tenant:   {l:'I am a tenant', k:['i am a tenant','im a tenant',"i'm a tenant",'my apartment','my landlord','my unit','my rent','my sink','my ac','my heat','my toilet','my lease','my property manager'],
+      t:"Kisha cannot take repair requests here. Please contact your property manager or their emergency line.\n\nIf anyone is in danger, leave and call 911.", b:[]},
+    danger:   {l:'', k:['gas smell','smell gas','smells like gas','gas leak','fire','smoke','carbon monoxide','sparks','flood','flooding','emergency','emergencies'],
+      t:"If this is happening now, leave if anyone is in danger and call 911 from outside. Then call your property manager's emergency line. This page cannot send help.\n\nIf you manage property and are asking about the service: the pilot keeps your own emergency line in place at all hours.", b:['hours']}
+  };
+  const log = $('fdLog'), box = $('fd'), opener = $('fdOpen');
+  const line = (c, t) => { const p = document.createElement('p'); p.className = c; p.textContent = t; log.append(p); return p; };
+  const acts = list => {
+    log.querySelectorAll('.fd-acts').forEach(x => x.remove());
+    const d = document.createElement('div'); d.className = 'fd-acts';
+    for (const x of list) {
+      let e;
+      if (typeof x === 'string') { e = document.createElement('button'); e.type = 'button'; e.textContent = x === 'menu' ? 'Other questions' : DESK[x].l; e.onclick = () => x === 'menu' ? menu(1) : answer(x, DESK[x].l); }
+      else { e = document.createElement('a'); e.textContent = x[0]; e.href = x[1]; if (x[2]) e.className = 'go';
+        if (/^https/.test(x[1])) { e.target = '_blank'; e.rel = 'noopener'; }
+        if (x[1][0] === '#') e.addEventListener('click', () => close(0)); }
+      d.append(e);
+    }
+    log.append(d);
+  };
+  const show = p => { log.scrollTop = p.offsetTop - log.offsetTop - 12; };
+  function answer(id, q) { const p = line('q', q); line('a', DESK[id].t); acts([...DESK[id].b.filter(x => x !== id), 'menu']); show(p); if (document.activeElement !== $('fdI')) log.focus({preventScroll:true}); }
+  function menu(again) { const p = line('a', again ? 'What else would you like to know?' : "Hi, welcome. I'm the front desk for Kisha's website. What would you like help with?"); acts(['repairs','messages','leasing','pilot','appfolio','exp','fit','hours','ai','tenant']); show(p); }
+  const clean = s => ' ' + s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9'\/-]+/g, ' ').trim() + ' ';
+  function find(s) {
+    const t = clean(s), has = k => t.includes(' ' + k + ' ') || t.includes(' ' + k + 's ');
+    for (const id of ['danger','tenant']) if (DESK[id].k.some(has)) return id;
+    let best = '', top = 0;
+    for (const id in DESK) { const n = DESK[id].k.filter(has).reduce((a, k) => a + k.split(' ').length, 0); if (n > top) { top = n; best = id; } }
+    return best;
+  }
+  function close(back = 1) { box.hidden = true; opener.hidden = false; if (back) opener.focus(); }
+  opener.onclick = () => { box.hidden = false; opener.hidden = true; if (!log.children.length) menu(); $('fdX').focus({preventScroll:true}); };
+  $('fdX').onclick = () => close();
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $('fdF').addEventListener('submit', e => {
+    e.preventDefault(); const q = $('fdI').value.trim(); if (!q) return; $('fdI').value = '';
+    const id = find(q); if (id) return answer(id, q);
+    const p = line('q', q); line('a', "I don't have an answer for that. Kisha can answer it by email or on a 15-minute call."); acts([EMAIL, BOOK, 'menu']); show(p);
+  });
+})();
+</script>
 </body>
 </html>
